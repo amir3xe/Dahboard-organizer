@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.neo-raised{box-shadow:6px 6px 12px rgba(0,0,0,0.06),-6px -6px 12px rgba(255,255,255,0.8);}.neo-raised-sm{box-shadow:3px 3px 8px rgba(0,0,0,0.05),-3px -3px 8px rgba(255,255,255,0.8);}.neo-inset{box-shadow:inset 3px 3px 6px rgba(0,0,0,0.06),inset -3px -3px 6px rgba(255,255,255,0.7);}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-secondary":"#ffffff","primary":"#6366f1","surface-dim":"#d4d6dc","primary-container":"#818cf8","outline-variant":"#d0d2dc","surface-container-low":"#e5e7ed","on-secondary-container":"#585a68","on-primary":"#ffffff","surface-container":"#e2e4ea","tertiary-fixed-dim":"#c4b5fd","on-secondary-fixed-variant":"#404252","secondary-fixed":"#d8dae6","surface":"#e8eaf0","surface-container-lowest":"#f0f2f8","inverse-on-surface":"#e8eaf0","on-surface-variant":"#585a68","error-container":"#fee2e2","tertiary-container":"#a78bfa","inverse-primary":"#a5b4fc","on-surface":"#2e3040","on-tertiary-fixed-variant":"#5b21b6","tertiary-fixed":"#ede9fe","surface-tint":"#6366f1","on-tertiary-container":"#3b1f63","secondary":"#6c6e7e","on-primary-fixed":"#1e1b4b","on-tertiary":"#ffffff","surface-bright":"#edeef4","surface-container-high":"#dcdee4","secondary-container":"#d8dae6","on-error-container":"#991b1b","background":"#e8eaf0","primary-fixed-dim":"#a5b4fc","error":"#dc2626","surface-container-highest":"#d6d8de","inverse-surface":"#2e3040","on-primary-container":"#e0e2ff","tertiary":"#7c3aed","on-error":"#ffffff","surface-variant":"#dcdee4","on-primary-fixed-variant":"#4338ca","on-secondary-fixed":"#1a1b26","on-tertiary-fixed":"#2e1065","on-background":"#2e3040","primary-fixed":"#e0e2ff","secondary-fixed-dim":"#b8baca","outline":"#8a8c9a"},"borderRadius":{"DEFAULT":"0.5rem","lg":"1rem","xl":"1.5rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["Plus Jakarta Sans"],"display":["Plus Jakarta Sans"],"body":["Plus Jakarta Sans"],"label":["Plus Jakarta Sans"]},"fontSize":{}}}}</script></head><body class="bg-surface font-body text-on-surface"><aside class="fixed left-0 top-0 h-full w-72 bg-surface z-50 flex flex-col justify-between p-6 select-none"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-3 py-2 neo-raised rounded-xl bg-surface"><div class="w-10 h-10 rounded-xl bg-surface flex items-center justify-center neo-inset text-primary"><span class="material-symbols-outlined text-[24px]">directions_run</span></div><div><span class="text-base font-headline font-bold tracking-tight text-on-surface block leading-tight">CourseDZ</span><span class="text-xs font-medium text-primary tracking-wide block">ORGANISATEUR</span></div></div><nav class="flex flex-col gap-2 pt-2" data-active-classes="neo-inset text-primary font-semibold rounded-xl"><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface neo-raised-sm hover:neo-inset transition-all" data-path="vue-densemble" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="text-sm font-medium">Vue d'ensemble</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface neo-raised-sm hover:neo-inset transition-all" data-path="mes-evenements" href="#"><span class="material-symbols-outlined text-[20px]">event_available</span><span class="text-sm font-medium">Mes Événements</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface neo-raised-sm hover:neo-inset transition-all" data-path="inscriptions-dossiers" href="#"><span class="material-symbols-outlined text-[20px]">assignment_ind</span><span class="text-sm font-medium">Inscriptions &amp; Dossiers</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface neo-raised-sm hover:neo-inset transition-all" data-path="jour-j-retrait" href="#"><span class="material-symbols-outlined text-[20px]">qr_code_scanner</span><span class="text-sm font-medium">Jour J &amp; Retrait</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface neo-raised-sm hover:neo-inset transition-all" data-path="finances-payout" href="#"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span class="text-sm font-medium">Finances &amp; Payout</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface neo-raised-sm hover:neo-inset transition-all" data-path="parametres" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span class="text-sm font-medium">Paramètres</span></a></nav></div><div class="p-4 rounded-xl neo-inset bg-surface flex flex-col gap-2"><div class="flex items-center justify-between text-xs text-on-surface-variant"><span class="font-medium">Support Organisateur</span><span class="material-symbols-outlined text-sm text-primary">support_agent</span></div><p class="text-[11px] text-on-surface-variant/80 leading-relaxed">Besoin d'assistance pour votre chronométrage ou vos paiements ?</p><a class="mt-1 text-center py-2 px-3 text-xs font-semibold rounded-full bg-surface neo-raised-sm text-primary hover:neo-inset transition-all" href="#">Contacter l'équipe</a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface/90 backdrop-blur-xl z-40 px-8 flex items-center justify-between"><div class="flex items-center gap-4"><div class="flex items-center gap-2 px-4 py-2 rounded-full neo-inset bg-surface text-xs font-medium text-on-surface-variant"><span class="material-symbols-outlined text-sm text-primary">shield</span><span>CourseDZ Organisateur</span><span class="text-outline">/</span><span class="text-on-surface font-semibold">Espace Gestion</span></div></div><div class="flex items-center gap-5"><div class="flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface neo-raised-sm text-xs font-medium text-on-surface"><span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span></span><span class="font-semibold text-on-surface">SATIM / BaridiMob</span><span class="text-on-surface-variant text-[11px]">Connecté</span></div><button aria-label="Notifications" class="w-10 h-10 rounded-full bg-surface neo-raised-sm hover:neo-inset flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-all relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary"></span></button><div class="flex items-center gap-3 pl-2 py-1 pr-3 rounded-full bg-surface neo-raised-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col text-left"><span class="text-xs font-semibold text-on-surface leading-tight">Rachid B.</span><span class="text-[10px] text-on-surface-variant leading-tight">Directeur de Course</span></div></div></div></header><main class="relative pt-20 bg-surface min-h-screen w-full px-8 pb-12"><div class="flex flex-col w-full gap-8">
+<!-- En-tête & Filtres contextuels -->
+<section class="flex flex-col gap-6 pt-2">
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
+<div class="space-y-1.5">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full neo-inset text-primary text-xs font-semibold tracking-wide uppercase">
+<span class="material-symbols-outlined text-[16px]">account_balance</span>
+<span>Trésorerie &amp; Opérations Financières</span>
+</div>
+<h1 class="text-3xl font-display font-semibold tracking-tight text-on-surface">Finances &amp; Reversements</h1>
+<p class="text-sm font-body text-on-surface-variant max-w-2xl leading-relaxed">
+          Suivi des encaissements en dinars algériens (DZD), conciliation bancaire et calendrier des reversements sur votre compte officiel.
+        </p>
+</div>
+<!-- Actions Rapides -->
+<div class="flex flex-wrap items-center gap-3">
+<button class="px-4 py-2.5 rounded-xl bg-surface neo-raised text-on-surface text-xs font-semibold hover:neo-inset transition-all flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">download</span>
+<span>Grand livre (CSV/Excel)</span>
+</button>
+<button class="px-4 py-2.5 rounded-xl bg-surface neo-raised text-on-surface text-xs font-semibold hover:neo-inset transition-all flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">sync_alt</span>
+<span>Rapprochement SATIM/BaridiMob</span>
+</button>
+</div>
+</div>
+<!-- Barre de Contrôles & Filtres Néomorphiques -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center p-2 rounded-2xl neo-inset bg-surface">
+<div class="md:col-span-6 flex items-center gap-3 px-3 py-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">sports_score</span>
+<div class="relative w-full">
+<label class="sr-only" for="event-select">Filtrer par événement</label>
+<select class="w-full bg-transparent text-xs font-semibold text-on-surface outline-none cursor-pointer pr-6 appearance-none" id="event-select">
+<option value="all">Tous les événements (Vue consolidée)</option>
+<option value="zianides">Semi-Marathon des Zianides 2026</option>
+<option value="djurdjura">Trail des Crêtes du Djurdjura 2027</option>
+<option value="oran10k">10K Nocturne d'Oran 2025</option>
+</select>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="hidden md:block h-6 w-[2px] bg-surface-container-high mx-auto"></div>
+<div class="md:col-span-5 flex items-center gap-3 px-3 py-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_today</span>
+<div class="relative w-full">
+<label class="sr-only" for="time-select">Période temporelle</label>
+<select class="w-full bg-transparent text-xs font-semibold text-on-surface outline-none cursor-pointer pr-6 appearance-none" id="time-select">
+<option value="season">Cette saison (2025–2026)</option>
+<option value="30d">30 derniers jours</option>
+<option value="90d">Trimestre en cours</option>
+<option value="prev">Saison passée (2024–2025)</option>
+</select>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4 KPI Cards Néomorphiques -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+<!-- KPI 1 -->
+<div class="p-6 rounded-2xl bg-surface neo-raised flex flex-col justify-between gap-4 transition-all">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider">Recettes Brutes</span>
+<div class="w-9 h-9 rounded-xl neo-inset flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+</div>
+<div>
+<div class="text-2xl font-display font-semibold text-on-surface tracking-tight">6 290 000 <span class="text-xs font-semibold text-primary">DZD</span></div>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-0.5 rounded-full neo-inset text-[10px] font-semibold text-primary inline-flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> +22% vs 2024
+          </span>
+<span class="text-xs text-on-surface-variant font-medium">3 840 dossards</span>
+</div>
+</div>
+<div class="w-full h-1.5 rounded-full neo-inset overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 82%;"></div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="p-6 rounded-2xl bg-surface neo-raised flex flex-col justify-between gap-4 transition-all">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider">Frais Plateforme</span>
+<div class="w-9 h-9 rounded-xl neo-inset flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+</div>
+<div>
+<div class="text-2xl font-display font-semibold text-on-surface tracking-tight">268 400 <span class="text-xs font-semibold text-primary">DZD</span></div>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-0.5 rounded-full neo-inset text-[10px] font-semibold text-on-surface-variant">Taux effectif ~4.2%</span>
+<span class="text-xs text-on-surface-variant font-medium">Zero frais caché</span>
+</div>
+</div>
+<div class="w-full h-1.5 rounded-full neo-inset overflow-hidden">
+<div class="h-full bg-primary/40 rounded-full" style="width: 32%;"></div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="p-6 rounded-2xl bg-surface neo-raised flex flex-col justify-between gap-4 transition-all">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider">Net Déjà Reversé</span>
+<div class="w-9 h-9 rounded-xl neo-inset flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">task_alt</span>
+</div>
+</div>
+<div>
+<div class="text-2xl font-display font-semibold text-on-surface tracking-tight">4 601 600 <span class="text-xs font-semibold text-primary">DZD</span></div>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-0.5 rounded-full neo-inset text-[10px] font-semibold text-primary">Compte BEA / CCP</span>
+<span class="text-xs text-on-surface-variant font-medium">3 tranches réglées</span>
+</div>
+</div>
+<div class="w-full h-1.5 rounded-full neo-inset overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 76%;"></div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="p-6 rounded-2xl bg-surface neo-raised flex flex-col justify-between gap-4 transition-all">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider">Prochain Payout</span>
+<div class="w-9 h-9 rounded-xl neo-inset flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+</div>
+<div>
+<div class="text-2xl font-display font-semibold text-on-surface tracking-tight">1 420 000 <span class="text-xs font-semibold text-primary">DZD</span></div>
+<div class="flex items-center gap-2 mt-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="text-xs font-semibold text-on-surface">Prévu le 05 Mars 2026</span>
+</div>
+</div>
+<div class="text-[11px] text-on-surface-variant font-medium">Exécution auto SATIM en attente</div>
+</div>
+</section>
+<!-- Section 3 & 4 : Calendrier des Reversements & Ventilation Algérie -->
+<div class="flex flex-col gap-8 w-full"><section class="p-6 rounded-2xl bg-surface neo-raised flex flex-col gap-6"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div><h2 class="text-lg font-headline font-semibold text-on-surface">Calendrier &amp; File des Reversements</h2><p class="text-xs text-on-surface-variant mt-0.5">Tranches officielles créditées sur le compte bancaire du club affilié</p></div><span class="text-xs font-medium px-3 py-1 rounded-full neo-inset text-on-surface-variant self-start sm:self-auto">Compte officiel BEA #4021</span></div><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead><tr class="text-on-surface-variant font-medium uppercase tracking-wider"><th class="py-3 px-3">Référence &amp; Date</th><th class="py-3 px-3">Événement</th><th class="py-3 px-3">Montant Net</th><th class="py-3 px-3">Statut</th><th class="py-3 px-3 text-right">Justificatif</th></tr></thead><tbody class="divide-y-0 text-on-surface"><tr class="group hover:bg-surface-container-low transition-colors rounded-xl"><td class="py-4 px-3 align-middle font-medium"><div class="font-semibold text-on-surface">#PO-2026-042</div><div class="text-[11px] text-on-surface-variant">05 Mars 2026</div></td><td class="py-4 px-3 align-middle font-medium"><div class="truncate max-w-[240px] text-on-surface font-semibold">Semi des Zianides</div><div class="text-[11px] text-on-surface-variant">Brut: 1 480 000 DZD</div></td><td class="py-4 px-3 align-middle"><div class="font-semibold text-on-surface">1 420 000 DZD</div><div class="text-[10px] text-on-surface-variant font-medium">Frais -60 000 DZD</div></td><td class="py-4 px-3 align-middle"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full neo-inset text-[11px] font-semibold text-primary"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Programmé 05 Mars</span></td><td class="py-4 px-3 align-middle text-right"><button aria-label="Avis d'opéré à venir" class="p-2 rounded-xl bg-surface neo-raised-sm hover:neo-inset text-on-surface-variant hover:text-primary transition-all inline-flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">lock_clock</span></button></td></tr><tr class="group hover:bg-surface-container-low transition-colors rounded-xl"><td class="py-4 px-3 align-middle font-medium"><div class="font-semibold text-on-surface">#PO-2026-031</div><div class="text-[11px] text-on-surface-variant">20 Fév 2026</div></td><td class="py-4 px-3 align-middle font-medium"><div class="truncate max-w-[240px] text-on-surface font-semibold">Semi des Zianides</div><div class="text-[11px] text-on-surface-variant">Brut: 2 100 000 DZD</div></td><td class="py-4 px-3 align-middle"><div class="font-semibold text-on-surface">2 010 000 DZD</div><div class="text-[10px] text-on-surface-variant font-medium">Frais -90 000 DZD</div></td><td class="py-4 px-3 align-middle"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full neo-inset text-[11px] font-semibold text-on-surface"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Versé / Réconcilié</span></td><td class="py-4 px-3 align-middle text-right"><button aria-label="Télécharger le bordereau PDF" class="p-2 rounded-xl bg-surface neo-raised-sm hover:neo-inset text-primary transition-all inline-flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">picture_as_pdf</span></button></td></tr><tr class="group hover:bg-surface-container-low transition-colors rounded-xl"><td class="py-4 px-3 align-middle font-medium"><div class="font-semibold text-on-surface">#PO-2026-018</div><div class="text-[11px] text-on-surface-variant">02 Fév 2026</div></td><td class="py-4 px-3 align-middle font-medium"><div class="truncate max-w-[240px] text-on-surface font-semibold">Trail des Crêtes Djurdjura</div><div class="text-[11px] text-on-surface-variant">Brut: 1 500 000 DZD</div></td><td class="py-4 px-3 align-middle"><div class="font-semibold text-on-surface">1 435 000 DZD</div><div class="text-[10px] text-on-surface-variant font-medium">Frais -65 000 DZD</div></td><td class="py-4 px-3 align-middle"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full neo-inset text-[11px] font-semibold text-on-surface"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Versé / Réconcilié</span></td><td class="py-4 px-3 align-middle text-right"><button aria-label="Télécharger le bordereau PDF" class="p-2 rounded-xl bg-surface neo-raised-sm hover:neo-inset text-primary transition-all inline-flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">picture_as_pdf</span></button></td></tr><tr class="group hover:bg-surface-container-low transition-colors rounded-xl"><td class="py-4 px-3 align-middle font-medium"><div class="font-semibold text-on-surface">#PO-2026-009</div><div class="text-[11px] text-on-surface-variant">15 Jan 2026</div></td><td class="py-4 px-3 align-middle font-medium"><div class="truncate max-w-[240px] text-on-surface font-semibold">10K Nocturne Oran</div><div class="text-[11px] text-on-surface-variant">Brut: 1 210 000 DZD</div></td><td class="py-4 px-3 align-middle"><div class="font-semibold text-on-surface">1 156 600 DZD</div><div class="text-[10px] text-on-surface-variant font-medium">Frais -53 400 DZD</div></td><td class="py-4 px-3 align-middle"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full neo-inset text-[11px] font-semibold text-on-surface-variant"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Clôturé</span></td><td class="py-4 px-3 align-middle text-right"><button aria-label="Télécharger le bordereau PDF" class="p-2 rounded-xl bg-surface neo-raised-sm hover:neo-inset text-primary transition-all inline-flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">picture_as_pdf</span></button></td></tr></tbody></table></div><div class="flex items-center justify-between pt-3 border-t-0 text-xs text-on-surface-variant"><span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm text-primary">verified</span>Virements direct interbancaire compensés via Banque d'Algérie</span><a class="font-semibold text-primary hover:underline" href="#">Voir l'historique complet</a></div></section><section class="p-6 rounded-2xl bg-surface neo-raised flex flex-col gap-6"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"><div><div class="inline-flex items-center gap-2 px-3 py-1 rounded-full neo-inset text-primary text-[11px] font-semibold tracking-wide uppercase"><span class="material-symbols-outlined text-[16px]">account_balance_wallet</span><span>Paiements Nationaux</span></div><h2 class="text-lg font-headline font-semibold text-on-surface mt-2">Canaux de Paiement &amp; Répartition des Flux</h2><p class="text-xs text-on-surface-variant mt-0.5">Ventilation consolidée des encaissements en Algérie (Total: 6 290 000 DZD)</p></div><div class="flex items-center gap-4 px-4 py-2 rounded-xl neo-inset"><div class="text-right"><span class="text-[10px] font-semibold text-on-surface-variant uppercase tracking-wider block">Total Encaissé</span><span class="text-lg font-display font-semibold text-on-surface">6.29M DZD</span></div><div class="w-9 h-9 rounded-xl neo-raised-sm flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">pie_chart</span></div></div></div><div class="w-full h-3 rounded-full neo-inset overflow-hidden flex"><div class="h-full bg-primary transition-all" style="width: 62%;" title="BaridiMob 62%"></div><div class="h-full bg-tertiary transition-all" style="width: 28%;" title="CIB / SATIM 28%"></div><div class="h-full bg-secondary transition-all" style="width: 10%;" title="Guichet / Espèces 10%"></div></div><div class="grid grid-cols-1 md:grid-cols-3 gap-4"><div class="p-4 rounded-xl neo-inset bg-surface flex flex-col gap-2.5"><div class="flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="w-3 h-3 rounded-full bg-primary"></div><span class="text-xs font-semibold text-on-surface">BaridiMob (Edahabia)</span></div><span class="text-[11px] font-semibold text-primary px-2 py-0.5 rounded-full bg-surface neo-raised-sm">62%</span></div><div class="flex items-baseline justify-between mt-1"><span class="text-base font-display font-semibold text-on-surface">3 900 000 <span class="text-xs font-normal text-on-surface-variant">DZD</span></span><span class="text-[11px] text-on-surface-variant font-medium">Validation temps réel</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 62%;"></div></div></div><div class="p-4 rounded-xl neo-inset bg-surface flex flex-col gap-2.5"><div class="flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="w-3 h-3 rounded-full bg-tertiary"></div><span class="text-xs font-semibold text-on-surface">Carte CIB / SATIM</span></div><span class="text-[11px] font-semibold text-tertiary px-2 py-0.5 rounded-full bg-surface neo-raised-sm">28%</span></div><div class="flex items-baseline justify-between mt-1"><span class="text-base font-display font-semibold text-on-surface">1 761 000 <span class="text-xs font-normal text-on-surface-variant">DZD</span></span><span class="text-[11px] text-on-surface-variant font-medium">Sécurisé 3D-Secure</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-tertiary rounded-full" style="width: 28%;"></div></div></div><div class="p-4 rounded-xl neo-inset bg-surface flex flex-col gap-2.5"><div class="flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="w-3 h-3 rounded-full bg-secondary"></div><span class="text-xs font-semibold text-on-surface">Guichet &amp; Espèces Club</span></div><span class="text-[11px] font-semibold text-secondary px-2 py-0.5 rounded-full bg-surface neo-raised-sm">10%</span></div><div class="flex items-baseline justify-between mt-1"><span class="text-base font-display font-semibold text-on-surface">629 000 <span class="text-xs font-normal text-on-surface-variant">DZD</span></span><span class="text-[11px] text-on-surface-variant font-medium">Déclaré sur place</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-secondary rounded-full" style="width: 10%;"></div></div></div></div></section></div>
+<!-- Section 5 : Dernières Transactions & Frais Détail -->
+<section class="p-6 rounded-2xl bg-surface neo-raised flex flex-col gap-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h2 class="text-lg font-headline font-semibold text-on-surface">Dernières Inscriptions &amp; Conciliation des Frais</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Détail des 5 derniers encaissements et commissions prélevées à la source</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<label class="sr-only" for="search-tx">Rechercher une transaction</label>
+<input class="px-4 py-2 pl-9 rounded-xl neo-inset bg-surface text-xs text-on-surface placeholder:text-on-surface-variant/70 outline-none w-56" id="search-tx" placeholder="Rechercher coureur ou TX..." type="text">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+</div>
+</div>
+</div>
+<!-- Tableau Néomorphique des Transactions -->
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="text-on-surface-variant font-medium uppercase tracking-wider">
+<th class="py-3 px-3">Participant</th>
+<th class="py-3 px-3">Épreuve &amp; Dossard</th>
+<th class="py-3 px-3">Canal &amp; Réf SATIM</th>
+<th class="py-3 px-3">Date &amp; Heure</th>
+<th class="py-3 px-3">Montant Brut</th>
+<th class="py-3 px-3">Frais CourseDZ</th>
+<th class="py-3 px-3 text-right">Net Créditeur</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface">
+<!-- TX 1 -->
+<tr class="group hover:bg-surface-container-low transition-colors rounded-xl">
+<td class="py-3.5 px-3 align-middle font-medium">
+<div class="font-semibold text-on-surface">Amine Mansouri</div>
+<div class="text-[11px] text-on-surface-variant">amine.mans@gmail.com</div>
+</td>
+<td class="py-3.5 px-3 align-middle">
+<div class="text-on-surface font-medium">Semi 21K Zianides</div>
+<div class="text-[11px] text-primary font-semibold">Dossard #0812</div>
+</td>
+<td class="py-3.5 px-3 align-middle">
+<div class="inline-flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-semibold text-on-surface">BaridiMob</span>
+</div>
+<div class="text-[10px] text-on-surface-variant">TX-BM-9482012</div>
+</td>
+<td class="py-3.5 px-3 align-middle text-on-surface-variant">
+<div>Aujourd'hui</div>
+<div class="text-[10px]">14:32:10</div>
+</td>
+<td class="py-3.5 px-3 align-middle font-semibold text-on-surface">
+              2 500 DZD
+            </td>
+<td class="py-3.5 px-3 align-middle text-on-surface-variant">
+              -100 DZD <span class="text-[10px]">(4%)</span>
+</td>
+<td class="py-3.5 px-3 align-middle text-right font-semibold text-primary">
+              +2 400 DZD
+            </td>
+</tr>
+<!-- TX 2 -->
+<tr class="group hover:bg-surface-container-low transition-colors rounded-xl">
+<td class="py-3.5 px-3 align-middle font-medium">
+<div class="font-semibold text-on-surface">Karima Hadj-Sadok</div>
+<div class="text-[11px] text-on-surface-variant">k.hadjsadok@outlook.dz</div>
+</td>
+<td class="py-3.5 px-3 align-middle">
+<div class="text-on-surface font-medium">10K Relève Zianides</div>
+<div class="text-[11px] text-primary font-semibold">Dossard #1420</div>
+</td>
+<td class="py-3.5 px-3 align-middle">
+<div class="inline-flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-semibold text-on-surface">CIB SATIM</span>
+</div>
+<div class="text-[10px] text-on-surface-variant">SAT-88319401</div>
+</td>
+<td class="py-3.5 px-3 align-middle text-on-surface-variant">
+<div>Aujourd'hui</div>
+<div class="text-[10px]">12:15:44</div>
+</td>
+<td class="py-3.5 px-3 align-middle font-semibold text-on-surface">
+              1 800 DZD
+            </td>
+<td class="py-3.5 px-3 align-middle text-on-surface-variant">
+              -75 DZD <span class="text-[10px]">(4.1%)</span>
+</td>
+<td class="py-3.5 px-3 align-middle text-right font-semibold text-primary">
+              +1 725 DZD
+            </td>
+</tr>
+<!-- TX 3 -->
+<tr class="group hover:bg-surface-container-low transition-colors rounded-xl">
+<td class="py-3.5 px-3 align-middle font-medium">
+<div class="font-semibold text-on-surface">Youcef Belkacem</div>
+<div class="text-[11px] text-on-surface-variant">y.belkacem@algerietelecom.dz</div>
+</td>
+<td class="py-3.5 px-3 align-middle">
+<div class="text-on-surface font-medium">Trail des Crêtes 45K</div>
+<div class="text-[11px] text-primary font-semibold">Dossard #0093</div>
+</td>
+<td class="py-3.5 px-3 align-middle">
+<div class="inline-flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-semibold text-on-surface">BaridiMob</span>
+</div>
+<div class="text-[10px] text-on-surface-variant">TX-BM-9481903</div>
+</td>
+<td class="py-3.5 px-3 align-middle text-on-surface-variant">
+<div>Hier</div>
+<div class="text-[10px]">19:48:02</div>
+</td>
+<td class="py-3.5 px-3 align-middle font-semibold text-on-surface">
+              4 500 DZD
+            </td>
+<td class="py-3.5 px-3 align-middle text-on-surface-variant">
+              -180 DZD <span class="text-[10px]">(4%)</span>
+</td>
+<td class="py-3.5 px-3 align-middle text-right font-semibold text-primary">
+              +4 320 DZD
+            </td>
+</tr>
+<!-- TX 4 -->
+<tr class="group hover:bg-surface-container-low transition-colors rounded-xl">
+<td class="py-3.5 px-3 align-middle font-medium">
+<div class="font-semibold text-on-surface">Samira Boumedienne</div>
+<div class="text-[11px] text-on-surface-variant">sboumedienne@gmail.com</div>
+</td>
+<td class="py-3.5 px-3 align-middle">
+<div class="text-on-surface font-medium">10K Nocturne Oran</div>
+<div class="text-[11px] text-primary font-semibold">Dossard #0514</div>
+</td>
+<td class="py-3.5 px-3 align-middle">
+<div class="inline-flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-semibold text-on-surface">Espèces Club</span>
+</div>
+<div class="text-[10px] text-on-surface-variant">REC-CLB-0041</div>
+</td>
+<td class="py-3.5 px-3 align-middle text-on-surface-variant">
+<div>Hier</div>
+<div class="text-[10px]">16:10:19</div>
+</td>
+<td class="py-3.5 px-3 align-middle font-semibold text-on-surface">
+              1 500 DZD
+            </td>
+<td class="py-3.5 px-3 align-middle text-on-surface-variant">
+              -0 DZD <span class="text-[10px]">(Guichet)</span>
+</td>
+<td class="py-3.5 px-3 align-middle text-right font-semibold text-primary">
+              +1 500 DZD
+            </td>
+</tr>
+<!-- TX 5 -->
+<tr class="group hover:bg-surface-container-low transition-colors rounded-xl">
+<td class="py-3.5 px-3 align-middle font-medium">
+<div class="font-semibold text-on-surface">Tarek Mebarki</div>
+<div class="text-[11px] text-on-surface-variant">tarek.run@yahoo.fr</div>
+</td>
+<td class="py-3.5 px-3 align-middle">
+<div class="text-on-surface font-medium">Semi 21K Zianides</div>
+<div class="text-[11px] text-primary font-semibold">Dossard #0813</div>
+</td>
+<td class="py-3.5 px-3 align-middle">
+<div class="inline-flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-semibold text-on-surface">CIB SATIM</span>
+</div>
+<div class="text-[10px] text-on-surface-variant">SAT-88318992</div>
+</td>
+<td class="py-3.5 px-3 align-middle text-on-surface-variant">
+<div>Hier</div>
+<div class="text-[10px]">10:04:12</div>
+</td>
+<td class="py-3.5 px-3 align-middle font-semibold text-on-surface">
+              2 500 DZD
+            </td>
+<td class="py-3.5 px-3 align-middle text-on-surface-variant">
+              -100 DZD <span class="text-[10px]">(4%)</span>
+</td>
+<td class="py-3.5 px-3 align-middle text-right font-semibold text-primary">
+              +2 400 DZD
+            </td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Notification d'engagement bancaire & Pied de page comptable -->
+<div class="p-4 rounded-xl neo-inset bg-surface flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface neo-raised-sm flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">security</span>
+</div>
+<div class="text-xs leading-relaxed text-on-surface-variant">
+<span class="font-semibold text-on-surface">Conformité Trésor Public &amp; Algérie Poste :</span>
+          Les fonds collectés sont cantonnés sur un compte séquestre audité. Les virements hebdomadaires s'effectuent sans délai de rétention dès validation des dossards.
+        </div>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<button class="px-4 py-2 rounded-xl bg-surface neo-raised-sm hover:neo-inset text-xs font-semibold text-primary transition-all" type="button">
+          Attestation de conformité (PDF)
+        </button>
+</div>
+</div>
+</section>
+</div></main></div>
+
+<script src="nav.js"></script></body></html>

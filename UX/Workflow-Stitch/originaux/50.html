@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.neo-raised{box-shadow:6px 6px 14px rgba(0,0,0,0.06),-6px -6px 14px rgba(255,255,255,0.7);}.neo-inset{box-shadow:inset 3px 3px 6px rgba(0,0,0,0.05),inset -3px -3px 6px rgba(255,255,255,0.6);}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-fixed-dim": "#b8baca",
+          "inverse-surface": "#2e3040",
+          "on-primary-container": "#e0e2ff",
+          "tertiary-fixed": "#ede9fe",
+          "error-container": "#fee2e2",
+          "surface-container-highest": "#d6d8de",
+          "primary-container": "#818cf8",
+          "on-background": "#2e3040",
+          "on-tertiary": "#ffffff",
+          "surface-container-low": "#e5e7ed",
+          "surface-container-lowest": "#f0f2f8",
+          "on-primary-fixed": "#1e1b4b",
+          "surface-tint": "#6366f1",
+          "on-error-container": "#991b1b",
+          "inverse-on-surface": "#e8eaf0",
+          "on-secondary-fixed-variant": "#404252",
+          "on-primary-fixed-variant": "#4338ca",
+          "secondary-fixed": "#d8dae6",
+          "inverse-primary": "#a5b4fc",
+          "on-surface": "#2e3040",
+          "tertiary-container": "#a78bfa",
+          "surface-dim": "#d4d6dc",
+          "primary": "#6366f1",
+          "surface-container": "#e2e4ea",
+          "error": "#dc2626",
+          "outline": "#8a8c9a",
+          "primary-fixed": "#e0e2ff",
+          "surface": "#e8eaf0",
+          "on-error": "#ffffff",
+          "secondary-container": "#d8dae6",
+          "on-secondary-fixed": "#1a1b26",
+          "on-secondary-container": "#585a68",
+          "on-surface-variant": "#585a68",
+          "on-primary": "#ffffff",
+          "surface-container-high": "#dcdee4",
+          "on-tertiary-fixed": "#2e1065",
+          "primary-fixed-dim": "#a5b4fc",
+          "surface-bright": "#edeef4",
+          "on-tertiary-container": "#3b1f63",
+          "on-secondary": "#ffffff",
+          "outline-variant": "#d0d2dc",
+          "background": "#e8eaf0",
+          "secondary": "#6c6e7e",
+          "on-tertiary-fixed-variant": "#5b21b6",
+          "surface-variant": "#dcdee4",
+          "tertiary-fixed-dim": "#c4b5fd",
+          "tertiary": "#7c3aed"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.5rem",
+          "lg": "1rem",
+          "xl": "1.5rem",
+          "full": "9999px"
+        },
+        "spacing": {},
+        "fontFamily": {
+          "headline": [
+            "Plus Jakarta Sans"
+          ],
+          "display": [
+            "Plus Jakarta Sans"
+          ],
+          "body": [
+            "Plus Jakarta Sans"
+          ],
+          "label": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {}
+      },
+    },
+  }</script></head><body class="bg-surface font-body text-on-surface antialiased min-h-screen flex flex-col justify-between"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_2px_12px_rgba(0,0,0,0.03)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6"><div class="flex items-center gap-3 shrink-0"><div class="w-11 h-11 rounded-xl bg-surface neo-raised flex items-center justify-center text-primary"><span class="material-symbols-outlined text-2xl">local_activity</span></div><div class="flex flex-col"><span class="text-lg font-headline font-bold tracking-tight text-on-surface leading-none">Course<span class="text-primary">DZ</span></span><span class="text-xs text-on-surface-variant font-medium mt-0.5 tracking-wider uppercase">Espace Organisateur</span></div></div><nav class="hidden md:flex items-center gap-2 p-1.5 rounded-full bg-surface neo-inset" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-inner"><a aria-current="page" class="px-4 py-2 rounded-full md:text-sm transition-all whitespace-nowrap bg-primary-container text-on-primary-container font-semibold shadow-inner" data-path="compte-structure" href="#">1. Compte &amp; Structure</a><span class="text-outline-variant text-xs">•</span><a class="px-4 py-2 rounded-full text-xs md:text-sm text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap" data-path="representation-justificatifs" href="#">2. Représentation &amp; Justificatifs</a><span class="text-outline-variant text-xs">•</span><a class="px-4 py-2 rounded-full text-xs md:text-sm text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap" data-path="verification-validation" href="#">3. Vérification</a></nav><div class="flex items-center gap-4 shrink-0"><div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface neo-raised text-on-surface-variant text-xs"><span class="material-symbols-outlined text-sm text-primary">verified_user</span><span class="font-medium">Flux Sécurisé SSL</span></div><a class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface neo-raised text-on-surface-variant hover:text-on-surface text-xs transition-all" href="#support"><span class="material-symbols-outlined text-sm text-primary">headset_mic</span><span class="font-medium hidden sm:inline">Support &amp; Aide</span></a><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrDRGaJiqmMxUE7BTYq48PLeNvm2cwZlHeQBXVv9pfqb3uCJHszkuTT46gK4MW-Dox8_6jTxF-Ok_cDOQlJGKnc59YxvLzJHE-_RmoE0mN1wkzv_EqDkA6pBaJQ7GnfmO_TVYsZVQLb-h1vLTzCyXD-oHbzpKDwcYFS5yKIfLPH6iUH7NmgKEKDMMEmXtx7gEeiVZKOvWwoeDvPzUUWYIPwUb_OwqKIrjL9D6ZvPP9s"></div></div></header><main class="w-full pt-20 bg-surface flex-grow"><div class="flex flex-col w-full relative overflow-hidden py-10 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+<!-- Subtle Ribbon Ambient Wave Backdrop inspired by source image -->
+<div class="absolute -top-24 right-0 w-[580px] h-[580px] pointer-events-none opacity-40 mix-blend-multiply blur-2xl -z-10 rounded-full bg-gradient-to-br from-primary-fixed via-tertiary-fixed to-surface-container-highest"></div>
+<div class="absolute top-1/2 -left-32 w-[420px] h-[420px] pointer-events-none opacity-30 blur-3xl -z-10 rounded-full bg-gradient-to-tr from-secondary-fixed via-primary-fixed-dim to-transparent"></div>
+<!-- Breadcrumb & Step Micro-Indicator -->
+<div class="w-full flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-surface neo-raised text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          Inscription Organisateur Certifié
+        </span>
+<span class="text-xs text-on-surface-variant font-medium">Algérie • Édition 2025</span>
+</div>
+<h1 class="text-2xl sm:text-3xl lg:text-4xl font-headline font-semibold text-on-surface tracking-tight">
+        Création de Compte &amp; Structure
+      </h1>
+<p class="text-sm text-on-surface-variant mt-1.5 max-w-xl">
+        Configurez votre profil d’organisateur en 3 minutes. Aucun justificatif bancaire immédiat requis pour créer vos premiers parcours de running.
+      </p>
+</div>
+<!-- Interactive Tactile Stepper Header -->
+<div class="flex items-center gap-2 p-2 rounded-2xl bg-surface neo-inset w-fit shrink-0">
+<div class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-surface neo-raised text-primary">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-on-primary text-xs font-bold shadow-sm">1</span>
+<div class="flex flex-col text-left">
+<span class="text-xs font-semibold leading-none">Structure &amp; Contact</span>
+<span class="text-[10px] text-primary/80 font-medium mt-0.5">En cours</span>
+</div>
+</div>
+<span class="text-outline-variant text-xs px-1">→</span>
+<div class="flex items-center gap-2 px-3 py-2 text-on-surface-variant opacity-60">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-surface-container text-on-surface-variant text-xs font-medium">2</span>
+<span class="text-xs font-medium hidden sm:inline">Justificatifs &amp; CNI</span>
+</div>
+<span class="text-outline-variant text-xs px-1">→</span>
+<div class="flex items-center gap-2 px-3 py-2 text-on-surface-variant opacity-60">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-surface-container text-on-surface-variant text-xs font-medium">3</span>
+<span class="text-xs font-medium hidden sm:inline">Validation express</span>
+</div>
+</div>
+</div>
+<!-- Main Layout Split -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+<!-- LEFT COLUMN: Main Form (8 Cols) -->
+<div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-8">
+<!-- SECTION 1: Profil Organisateur -->
+<section class="bg-surface rounded-2xl p-6 sm:p-8 neo-raised flex flex-col gap-6 relative">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface neo-inset flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">badge</span>
+</div>
+<div>
+<h2 class="text-lg font-headline font-semibold text-on-surface">1. Responsable &amp; Accès Référent</h2>
+<p class="text-xs text-on-surface-variant">Personne physique habilitée à représenter l'événement auprès de la wilaya.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<!-- Nom complet -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface flex items-center justify-between" for="full-name">
+<span>Nom complet du responsable</span>
+<span class="text-[10px] text-primary font-normal">Requis</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-12 px-4 rounded-xl bg-surface neo-inset text-sm text-on-surface placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all font-body" id="full-name" placeholder="Ex: Karim Benali" type="text">
+<span class="material-symbols-outlined absolute right-3 text-secondary text-lg pointer-events-none">person</span>
+</div>
+</div>
+<!-- Email pro -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface flex items-center justify-between" for="pro-email">
+<span>Email professionnel</span>
+<span class="text-[10px] text-on-surface-variant">Pour les notifications</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-12 px-4 rounded-xl bg-surface neo-inset text-sm text-on-surface placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all font-body" id="pro-email" placeholder="contact@club-marathon.dz" type="email">
+<span class="material-symbols-outlined absolute right-3 text-secondary text-lg pointer-events-none">mail</span>
+</div>
+</div>
+<!-- Numéro de mobile algérien -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface flex items-center justify-between" for="phone-number">
+<span>Numéro mobile (SMS de validation)</span>
+<span class="text-[10px] text-primary font-normal">+213</span>
+</label>
+<div class="relative flex items-center">
+<div class="absolute left-3 flex items-center gap-1.5 pointer-events-none text-xs font-semibold text-on-surface-variant">
+<span class="text-sm">🇩🇿</span>
+<span>+213</span>
+</div>
+<input class="w-full h-12 pl-20 pr-4 rounded-xl bg-surface neo-inset text-sm text-on-surface placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all font-body" id="phone-number" placeholder="05 50 12 34 56" type="tel">
+<span class="material-symbols-outlined absolute right-3 text-secondary text-lg pointer-events-none">smartphone</span>
+</div>
+</div>
+<!-- Mot de passe avec jauge interactive -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface flex items-center justify-between" for="password">
+<span>Mot de passe sécurisé</span>
+<span class="text-[10px] text-outline font-medium" id="strength-label">8+ caractères</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-12 px-4 rounded-xl bg-surface neo-inset text-sm text-on-surface placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all font-body" id="password" placeholder="••••••••••••" type="password">
+<button class="absolute right-3 text-secondary hover:text-on-surface p-1 transition-colors" id="toggle-pw" type="button">
+<span class="material-symbols-outlined text-lg" id="pw-icon">visibility_off</span>
+</button>
+</div>
+<!-- Dynamic Strength Bar -->
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden mt-1 neo-inset p-[1px]">
+<div class="h-full rounded-full transition-all duration-300 w-1/4 bg-primary" id="strength-bar"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: Type de Structure Organisatrice -->
+<section class="bg-surface rounded-2xl p-6 sm:p-8 neo-raised flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface neo-inset flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">account_balance</span>
+</div>
+<div>
+<h2 class="text-lg font-headline font-semibold text-on-surface">2. Statut Juridique de la Structure</h2>
+<p class="text-xs text-on-surface-variant">Adapte automatiquement les formalités d'autorisation de voirie et de billetterie.</p>
+</div>
+</div>
+<!-- 3-Way Tactical Segmented Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="org-type-container">
+<!-- Option 1: Club / Ligue FAA (Active) -->
+<button class="org-type-btn text-left p-4 rounded-2xl bg-surface neo-raised cursor-pointer transition-all duration-200 border-none group relative overflow-hidden" data-org-type="faa" style="box-shadow: inset 3px 3px 6px rgba(0,0,0,0.06), inset -3px -3px 6px rgba(255,255,255,0.7);" type="button">
+<div class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center mb-3 shadow-md">
+<span class="material-symbols-outlined text-lg">directions_run</span>
+</div>
+<div class="font-headline font-semibold text-sm text-on-surface mb-1">Club / Ligue FAA</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Fédération Algérienne d'Athlétisme ou club omnisports agréé.</p>
+<span class="absolute top-3 right-3 text-primary text-base font-bold select-none check-icon">✓</span>
+</button>
+<!-- Option 2: Association -->
+<button class="org-type-btn text-left p-4 rounded-2xl bg-surface neo-raised cursor-pointer transition-all duration-200 border-none group relative overflow-hidden" data-org-type="asso" type="button">
+<div class="w-9 h-9 rounded-xl bg-surface neo-inset text-secondary group-hover:text-primary flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-lg">volunteer_activism</span>
+</div>
+<div class="font-headline font-semibold text-sm text-on-surface mb-1">Association &amp; ONG</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Association sportive, caritative, santé ou culturelle locale.</p>
+<span class="absolute top-3 right-3 text-primary text-base font-bold select-none check-icon hidden">✓</span>
+</button>
+<!-- Option 3: Entreprise / APC -->
+<button class="org-type-btn text-left p-4 rounded-2xl bg-surface neo-raised cursor-pointer transition-all duration-200 border-none group relative overflow-hidden" data-org-type="enterprise" type="button">
+<div class="w-9 h-9 rounded-xl bg-surface neo-inset text-secondary group-hover:text-primary flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-lg">corporate_fare</span>
+</div>
+<div class="font-headline font-semibold text-sm text-on-surface mb-1">Société / APC / Wilaya</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Agence événementielle, marque sponsor ou collectivité publique.</p>
+<span class="absolute top-3 right-3 text-primary text-base font-bold select-none check-icon hidden">✓</span>
+</button>
+</div>
+</section>
+<!-- SECTION 3: Détails de la Structure -->
+<section class="bg-surface rounded-2xl p-6 sm:p-8 neo-raised flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface neo-inset flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">domain</span>
+</div>
+<div>
+<h2 class="text-lg font-headline font-semibold text-on-surface">3. Coordonnées Officielles</h2>
+<p class="text-xs text-on-surface-variant">Ces éléments figureront sur les attestations d'assurance et dossards électroniques.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<!-- Dénomination officielle -->
+<div class="sm:col-span-2 flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface flex items-center justify-between" for="org-name">
+<span>Nom officiel de l'association ou entité</span>
+<span class="text-[10px] text-outline-variant font-medium">Conforme aux statuts déposés</span>
+</label>
+<input class="w-full h-12 px-4 rounded-xl bg-surface neo-inset text-sm text-on-surface placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all font-body" id="org-name" placeholder="Ex: Club Athlétique de Béjaïa (CAB)" type="text">
+</div>
+<!-- Wilaya selector avec quick filter -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface flex items-center justify-between" for="wilaya-select">
+<span>Wilaya de rattachement</span>
+<span class="text-[10px] text-primary">58 Wilayas</span>
+</label>
+<div class="relative flex items-center">
+<select class="w-full h-12 px-4 pr-10 rounded-xl bg-surface neo-inset text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40 appearance-none font-body cursor-pointer" id="wilaya-select">
+<option value="16">16 - Alger (Capitale)</option>
+<option value="06">06 - Béjaïa</option>
+<option value="07">07 - Biskra</option>
+<option value="09">09 - Blida</option>
+<option value="15">15 - Tizi Ouzou</option>
+<option value="19">19 - Sétif</option>
+<option value="25">25 - Constantine</option>
+<option value="31">31 - Oran</option>
+<option value="35">35 - Boumerdès</option>
+<option value="47">47 - Ghardaïa</option>
+<option value="58">58 - El Meniaa</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 text-secondary text-lg pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Numéro d'agrément ou RC -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface flex items-center justify-between" for="reg-number">
+<span>Numéro d'Agrément DJS / RC</span>
+<span class="text-[10px] text-on-surface-variant">Optionnel à ce stade</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-12 px-4 rounded-xl bg-surface neo-inset text-sm text-on-surface placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all font-body" id="reg-number" placeholder="Ex: AGR/DJS/2021/048" type="text">
+<span class="material-symbols-outlined absolute right-3 text-secondary text-lg pointer-events-none">description</span>
+</div>
+</div>
+</div>
+<!-- Toggle : Rejoindre une organisation existante -->
+<div class="p-4 rounded-xl bg-surface neo-inset flex items-center justify-between gap-4 mt-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface neo-raised flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-base">group_add</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-on-surface">Rejoindre une organisation déjà référencée ?</span>
+<span class="text-[11px] text-on-surface-variant">Si votre ligue ou club a déjà un compte parent sur CourseDZ.</span>
+</div>
+</div>
+<!-- Neomorphic soft switch -->
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" id="existing-org-toggle" type="checkbox">
+<div class="w-12 h-6 bg-surface-container rounded-full peer peer-checked:bg-primary/20 neo-inset transition-colors duration-200"></div>
+<div class="absolute left-1 top-1 w-4 h-4 bg-surface rounded-full neo-raised peer-checked:translate-x-6 peer-checked:bg-primary transition-all duration-200"></div>
+</label>
+</div>
+</section>
+<!-- Trust Notice & Call to Action -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-5 p-6 rounded-2xl bg-surface neo-raised">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5">verified</span>
+<div class="text-xs text-on-surface-variant leading-relaxed">
+<span class="font-semibold text-on-surface block mb-0.5">Zéro engagement bancaire préalable.</span>
+            Vos simulations de billetterie et configurations d'épreuves sont immédiatement opérationnelles dès la validation de cette étape.
+          </div>
+</div>
+<button class="w-full sm:w-auto shrink-0 flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-surface neo-raised text-primary font-headline font-semibold text-sm hover:text-on-primary-fixed-variant active:scale-[0.98] transition-all duration-150 cursor-pointer shadow-[0_10px_25px_-5px_rgba(99,102,241,0.25)]" type="button">
+<span>Continuer vers les justificatifs (2/3)</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- RIGHT COLUMN: Sticky Reassurance & Algerian Running Community Widget (4/5 Cols) -->
+<aside class="lg:col-span-5 xl:col-span-4 flex flex-col gap-6 sticky top-28">
+<!-- Ribbon Visual Preview Card with Live Counter -->
+
+<!-- Testimonial Card with Soft Relief -->
+
+<!-- Assistance Directe Callout -->
+
+</aside>
+</div>
+</div>
+<script>
+  // Simple interactive UX enhancements for neomorphic micro-interactions
+  document.addEventListener('DOMContentLoaded', () => {
+    // Password visibility toggle
+    const pwInput = document.getElementById('password');
+    const togglePw = document.getElementById('toggle-pw');
+    const pwIcon = document.getElementById('pw-icon');
+    const strengthBar = document.getElementById('strength-bar');
+    const strengthLabel = document.getElementById('strength-label');
+
+    if (togglePw && pwInput && pwIcon) {
+      togglePw.addEventListener('click', () => {
+        const isPw = pwInput.type === 'password';
+        pwInput.type = isPw ? 'text' : 'password';
+        pwIcon.textContent = isPw ? 'visibility' : 'visibility_off';
+      });
+
+      // Password strength meter
+      pwInput.addEventListener('input', (e) => {
+        const val = e.target.value;
+        if (val.length === 0) {
+          strengthBar.style.width = '10%';
+          strengthBar.className = 'h-full rounded-full transition-all duration-300 w-1/12 bg-outline';
+          strengthLabel.textContent = '8+ caractères';
+        } else if (val.length < 6) {
+          strengthBar.style.width = '30%';
+          strengthBar.className = 'h-full rounded-full transition-all duration-300 w-1/3 bg-error';
+          strengthLabel.textContent = 'Faible';
+        } else if (val.length < 10) {
+          strengthBar.style.width = '65%';
+          strengthBar.className = 'h-full rounded-full transition-all duration-300 w-2/3 bg-primary-container';
+          strengthLabel.textContent = 'Moyen';
+        } else {
+          strengthBar.style.width = '100%';
+          strengthBar.className = 'h-full rounded-full transition-all duration-300 w-full bg-primary';
+          strengthLabel.textContent = 'Sécurisé & Fort';
+        }
+      });
+    }
+
+    // Structure selector tactical buttons
+    const orgButtons = document.querySelectorAll('.org-type-btn');
+    orgButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        orgButtons.forEach(b => {
+          b.style.boxShadow = '6px 6px 14px rgba(0,0,0,0.06), -6px -6px 14px rgba(255,255,255,0.7)';
+          const icon = b.querySelector('.material-symbols-outlined').parentElement;
+          icon.className = 'w-9 h-9 rounded-xl bg-surface neo-inset text-secondary flex items-center justify-center mb-3';
+          const check = b.querySelector('.check-icon');
+          if (check) check.classList.add('hidden');
+        });
+
+        btn.style.boxShadow = 'inset 3px 3px 6px rgba(0,0,0,0.06), inset -3px -3px 6px rgba(255,255,255,0.7)';
+        const activeIcon = btn.querySelector('.material-symbols-outlined').parentElement;
+        activeIcon.className = 'w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center mb-3 shadow-md';
+        const activeCheck = btn.querySelector('.check-icon');
+        if (activeCheck) activeCheck.classList.remove('hidden');
+      });
+    });
+  });
+</script></main><footer class="w-full bg-surface-container-low/60 mt-auto backdrop-blur-sm shadow-[0_-2px_12px_rgba(0,0,0,0.02)]"><div class="max-w-7xl mx-auto px-6 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-primary">shield</span><span>CourseDZ Algérie © 2025. Plateforme certifiée de gestion de courses.</span></div><div class="flex items-center gap-6"><a class="hover:text-on-surface transition-colors" href="#">Conditions Générales d'Adhésion</a><a class="hover:text-on-surface transition-colors" href="#">Protection des Données (RGPD/DZ)</a><a class="hover:text-on-surface transition-colors" href="#">Assistance Directe</a></div></div></footer>
+
+<script src="nav.js"></script></body></html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Tableau de bord organisateur · Nejri</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="dashboard.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Passer au contenu</a>
+    <div class="app">
+      <aside class="sidebar" aria-label="Espace organisateur">
+        <div class="brand-row">
+          <a class="brand" href="#accueil" aria-label="Nejri, tableau de bord">nejri<span>.</span></a>
+          <button id="mobile-menu" class="button secondary" type="button" aria-controls="sidebar-content" aria-expanded="false">Menu</button>
+        </div>
+        <div id="sidebar-content" class="sidebar-content">
+          <div class="club">
+            <span class="monogram" aria-hidden="true">CZ</span>
+            <div><strong>Club Zianides</strong><small>Espace organisateur</small></div>
+          </div>
+          <nav class="nav" aria-label="Navigation principale">
+            <a href="#accueil">Tableau de bord</a>
+            <a href="#evenements">Mes événements</a>
+            <a href="#statistiques">Statistiques</a>
+          </nav>
+          <div class="sidebar-footer">
+            <a class="source-link" href="../index.html#navigation">Parcours Stitch <span aria-hidden="true">↗</span></a>
+            <button class="account" type="button" data-detail="compte">
+              <span class="monogram" aria-hidden="true">RB</span>
+              <span><strong>Rachid B.</strong><small>Mon compte</small></span>
+              <span class="account-arrow" aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <p id="breadcrumb" class="breadcrumb">Espace organisateur</p>
+          <div class="top-actions">
+            <span class="demo">Données de démonstration</span>
+            <button id="open-search" class="button search-button" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+              <span class="search-icon" aria-hidden="true"></span> Recherche <kbd aria-hidden="true">Ctrl K</kbd>
+            </button>
+          </div>
+        </header>
+        <main id="contenu" tabindex="-1"></main>
+        <noscript>Activez JavaScript pour consulter le tableau de bord interactif.</noscript>
+      </div>
+    </div>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <div class="dialog-header">
+        <h2 id="detail-title"></h2>
+        <form method="dialog"><button type="submit" class="button secondary" autofocus>Fermer</button></form>
+      </div>
+      <div id="detail-body" class="dialog-body"></div>
+    </dialog>
+    <dialog id="quick-search" aria-labelledby="search-title">
+      <div class="dialog-header">
+        <h2 id="search-title">Rechercher dans l’organisation</h2>
+        <form method="dialog"><button type="submit" class="button secondary">Fermer</button></form>
+      </div>
+      <div class="dialog-body">
+        <label class="search-field">Édition, course ou destination
+          <input type="search" id="quick-query" placeholder="Ex. 10 km ou Tlemcen" autofocus>
+        </label>
+        <ul class="search-results" aria-label="Résultats"></ul>
+        <p class="empty search-empty" role="status" hidden>Aucun résultat pour cette recherche.</p>
+      </div>
+    </dialog>
+  </body>
+</html>

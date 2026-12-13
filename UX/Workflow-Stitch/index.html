@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CourseDZ · Parcours organisateur et terrain</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f6f6f1;color:#203129;font:16px/1.45 system-ui,sans-serif}header p,.intro{color:#47584e}a{color:#184f40;text-underline-offset:3px}a:focus-visible,select:focus-visible,.board:focus-visible,summary:focus-visible{outline:3px solid #c36f28;outline-offset:3px}.shell{max-width:1800px;margin:auto;padding:clamp(16px,3vw,44px)}.mast{border-bottom:1px solid #b8c6bb;padding-bottom:18px}.topline,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font:600 clamp(24px,3.4vw,45px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:0}h2{font:500 clamp(24px,2.6vw,37px)/1.12 Georgia,serif;margin:0}.intro{margin:12px 0 0}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:23px 0}.toolbar label{font-weight:650}select{font:inherit;color:inherit;background:white;padding:8px 34px 8px 10px;border:1px solid #9aada1;border-radius:4px;max-width:100%}main header p{max-width:85ch;margin:7px 0 18px}.board{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:0 2px 18px;scrollbar-color:#93a799 #e2e8e0}.step{flex:0 0 clamp(248px,23vw,360px);min-width:0}.step h3{font-size:15px;line-height:1.3;margin:0 0 10px;padding:10px 2px;border-top:2px solid #41715f;display:flex;min-height:49px;align-items:center;gap:9px}.step h3 span{font-variant-numeric:tabular-nums;color:#426d58}.step figure{margin:0 0 12px;background:#fff;border:1px solid #cdd6cd;border-radius:5px;overflow:hidden}figcaption{padding:12px 12px 10px;display:grid;gap:3px}figcaption small{font-size:12px;color:#526858}figcaption strong{font-size:14px;font-weight:600}.preview{display:block;background:#f6f7f8;border-block:1px solid #e1e6df;cursor:zoom-in}.preview img{display:block;width:100%;height:auto}.phone img{width:64%;margin:auto}.original{display:flex;justify-content:space-between;padding:9px 12px;font-size:13px}footer{justify-content:flex-start;border-top:1px solid #bdcabc;padding:15px 0}footer a{padding:4px 9px;background:#e7eee6;border-radius:3px}details{margin-top:18px;border-top:1px solid #bdcabc;padding-top:12px;font-size:14px}summary{cursor:pointer}details p{max-width:95ch}noscript{display:block;padding:1rem}
+@media(max-width:600px){.step{flex-basis:80vw}.toolbar{align-items:flex-start;flex-direction:column}.phone img{width:65%}}
+</style></head><body><div class="shell"><div class="mast"><div class="topline"><h1>CourseDZ · Parcours organisateur et terrain</h1><a href="https://stitch.google.com/projects/501540357408742841">Projet Stitch ↗</a></div>
+<p class="intro">68 écrans originaux. Lis les étapes de gauche à droite et compare les versions d’une même étape de haut en bas. Dans chaque écran, les boutons principaux ouvrent l’écran suivant du parcours.</p></div>
+<div class="toolbar"><label for="route">Parcours</label><select id="route"><option value="decouverte">Découverte et tarifs</option>
+<option value="inscription">Inscription organisateur</option>
+<option value="creation">Création et publication</option>
+<option value="navigation">Du club à une course</option>
+<option value="course">Paramétrage de la course et récompenses</option>
+<option value="logistique">Préparation du retrait</option>
+<option value="dossiers">Inscriptions et validation des dossiers</option>
+<option value="equipe">Candidatures, équipe et accès</option>
+<option value="retrait">Remise des dossards</option>
+<option value="controle">Contrôle au départ</option>
+<option value="incidents">Litige au retrait</option>
+<option value="mauvais-sas">Refus au portique</option>
+<option value="resultats">Import chrono et classements</option>
+<option value="finances">Finances et reversements</option>
+<option value="report">Report ou annulation</option>
+<option value="prototype">Prototypes de navigation</option></select></div>
+<main id="vue"></main><noscript>Active JavaScript pour parcourir la planche ou ouvre les fichiers du dossier « originaux ».</noscript>
+<details><summary>Sources et supports du projet</summary><p>Les 68 fichiers HTML proviennent du projet « Low-Fi UX Wireframe Design ». Une même slide peut servir de point d’arrivée puis de départ pour le parcours suivant. Les aperçus sont des captures locales. Certains visuels externes de la vitrine, des tarifs et de l’inscription ne se sont pas chargés pendant la capture.</p><p>Deux documents accompagnent le canevas : <a href="originaux/34.md">analyse UX de l’espace organisateur</a> et <a href="originaux/32.md">référence Wix extraite</a>. Les quatre images de référence et les deux fiches de style (Silk et Course Algérie - Organizer Space) sont référencées dans le projet Stitch.</p></details>
+<template id="parcours-decouverte">
+<section aria-labelledby="titre-decouverte"><header><h2 id="titre-decouverte">Découverte et tarifs</h2><p>De la vitrine au simulateur. Le montant net et les frais apparaissent dans le simulateur, avant la création du compte.</p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Découvrir l’offre"><h3><span>1</span>Découvrir l’offre</h3><figure data-screen="46">
+  <figcaption><small>Bureau · Version 1/6</small><strong>Devenir Organisateur - CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/46.jpg" aria-label="Agrandir l’aperçu de Devenir Organisateur - CourseDZ"><img loading="lazy" decoding="async" src="apercus/46.jpg" width="1280" height="4117" alt="Aperçu de Devenir Organisateur - CourseDZ"></a>
+  <a class="original" href="originaux/46.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="47">
+  <figcaption><small>Bureau · Version 2/6 · HTML identique à V1</small><strong>Devenir Organisateur - CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/47.jpg" aria-label="Agrandir l’aperçu de Devenir Organisateur - CourseDZ"><img loading="lazy" decoding="async" src="apercus/47.jpg" width="1280" height="4117" alt="Aperçu de Devenir Organisateur - CourseDZ"></a>
+  <a class="original" href="originaux/47.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="48">
+  <figcaption><small>Bureau · Version 3/6 · HTML identique à V1</small><strong>Devenir Organisateur - CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/48.jpg" aria-label="Agrandir l’aperçu de Devenir Organisateur - CourseDZ"><img loading="lazy" decoding="async" src="apercus/48.jpg" width="1280" height="4117" alt="Aperçu de Devenir Organisateur - CourseDZ"></a>
+  <a class="original" href="originaux/48.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="63">
+  <figcaption><small>Bureau · Version 4/6</small><strong>Devenir Organisateur - Vitrine SaaS &amp; Dashboard - CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/63.jpg" aria-label="Agrandir l’aperçu de Devenir Organisateur - Vitrine SaaS &amp; Dashboard - CourseDZ"><img loading="lazy" decoding="async" src="apercus/63.jpg" width="1280" height="4644" alt="Aperçu de Devenir Organisateur - Vitrine SaaS &amp; Dashboard - CourseDZ"></a>
+  <a class="original" href="originaux/63.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="75">
+  <figcaption><small>Bureau · Version 5/6 · HTML identique à V4</small><strong>Devenir Organisateur - Vitrine SaaS &amp; Dashboard - CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/75.jpg" aria-label="Agrandir l’aperçu de Devenir Organisateur - Vitrine SaaS &amp; Dashboard - CourseDZ"><img loading="lazy" decoding="async" src="apercus/75.jpg" width="1280" height="1024" alt="Aperçu de Devenir Organisateur - Vitrine SaaS &amp; Dashboard - CourseDZ"></a>
+  <a class="original" href="originaux/75.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="54">
+  <figcaption><small>Mobile · Version 6/6</small><strong>Devenir Organisateur - Mobile CourseDZ</strong></figcaption>
+  <a class="preview phone" href="apercus/54.jpg" aria-label="Agrandir l’aperçu de Devenir Organisateur - Mobile CourseDZ"><img loading="lazy" decoding="async" src="apercus/54.jpg" width="390" height="3247" alt="Aperçu de Devenir Organisateur - Mobile CourseDZ"></a>
+  <a class="original" href="originaux/54.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Simuler et lire le montant net"><h3><span>2</span>Simuler et lire le montant net</h3><figure data-screen="30">
+  <figcaption><small>Bureau · Version 1/5</small><strong>Abonnements &amp; Simulateur de Prix - CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/30.jpg" aria-label="Agrandir l’aperçu de Abonnements &amp; Simulateur de Prix - CourseDZ"><img loading="lazy" decoding="async" src="apercus/30.jpg" width="1280" height="3049" alt="Aperçu de Abonnements &amp; Simulateur de Prix - CourseDZ"></a>
+  <a class="original" href="originaux/30.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="19">
+  <figcaption><small>Bureau · Version 2/5 · HTML identique à V1</small><strong>Abonnements &amp; Simulateur de Prix - CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/19.jpg" aria-label="Agrandir l’aperçu de Abonnements &amp; Simulateur de Prix - CourseDZ"><img loading="lazy" decoding="async" src="apercus/19.jpg" width="1280" height="1024" alt="Aperçu de Abonnements &amp; Simulateur de Prix - CourseDZ"></a>
+  <a class="original" href="originaux/19.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="2">
+  <figcaption><small>Bureau · Version 3/5</small><strong>Abonnements &amp; Simulateur - Carrousel Éventail 3D - CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/02.jpg" aria-label="Agrandir l’aperçu de Abonnements &amp; Simulateur - Carrousel Éventail 3D - CourseDZ"><img loading="lazy" decoding="async" src="apercus/02.jpg" width="1280" height="3303" alt="Aperçu de Abonnements &amp; Simulateur - Carrousel Éventail 3D - CourseDZ"></a>
+  <a class="original" href="originaux/02.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="37">
+  <figcaption><small>Bureau · Version 4/5 · HTML identique à V3</small><strong>Abonnements &amp; Simulateur - Carrousel Éventail 3D - CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/37.jpg" aria-label="Agrandir l’aperçu de Abonnements &amp; Simulateur - Carrousel Éventail 3D - CourseDZ"><img loading="lazy" decoding="async" src="apercus/37.jpg" width="1280" height="1024" alt="Aperçu de Abonnements &amp; Simulateur - Carrousel Éventail 3D - CourseDZ"></a>
+  <a class="original" href="originaux/37.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="4">
+  <figcaption><small>Mobile · Version 5/5</small><strong>Abonnements &amp; Simulateur de Prix - Mobile CourseDZ</strong></figcaption>
+  <a class="preview phone" href="apercus/04.jpg" aria-label="Agrandir l’aperçu de Abonnements &amp; Simulateur de Prix - Mobile CourseDZ"><img loading="lazy" decoding="async" src="apercus/04.jpg" width="390" height="1961" alt="Aperçu de Abonnements &amp; Simulateur de Prix - Mobile CourseDZ"></a>
+  <a class="original" href="originaux/04.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Commencer l’inscription"><h3><span>3</span>Commencer l’inscription</h3><figure data-screen="50">
+  <figcaption><small>Bureau · Version 1/3</small><strong>Inscription Organisateur - Étape 1 : Compte &amp; Structure</strong></figcaption>
+  <a class="preview " href="apercus/50.jpg" aria-label="Agrandir l’aperçu de Inscription Organisateur - Étape 1 : Compte &amp; Structure"><img loading="lazy" decoding="async" src="apercus/50.jpg" width="1280" height="1453" alt="Aperçu de Inscription Organisateur - Étape 1 : Compte &amp; Structure"></a>
+  <a class="original" href="originaux/50.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="55">
+  <figcaption><small>Bureau · Version 2/3</small><strong>Création Compte Organisateur - Nouvelle Expérience Interactive Silk</strong></figcaption>
+  <a class="preview " href="apercus/55.jpg" aria-label="Agrandir l’aperçu de Création Compte Organisateur - Nouvelle Expérience Interactive Silk"><img loading="lazy" decoding="async" src="apercus/55.jpg" width="1280" height="1629" alt="Aperçu de Création Compte Organisateur - Nouvelle Expérience Interactive Silk"></a>
+  <a class="original" href="originaux/55.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="14">
+  <figcaption><small>Mobile · Version 3/3</small><strong>Inscription Organisateur - Étape 1 (Mobile)</strong></figcaption>
+  <a class="preview phone" href="apercus/14.jpg" aria-label="Agrandir l’aperçu de Inscription Organisateur - Étape 1 (Mobile)"><img loading="lazy" decoding="async" src="apercus/14.jpg" width="390" height="1124" alt="Aperçu de Inscription Organisateur - Étape 1 (Mobile)"></a>
+  <a class="original" href="originaux/14.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#inscription">Inscription organisateur →</a></footer></section>
+</template>
+<template id="parcours-inscription">
+<section aria-labelledby="titre-inscription"><header><h2 id="titre-inscription">Inscription organisateur</h2><p>Le formulaire mène à « Dossier transmis avec succès ! ». Cette confirmation propose de préparer une épreuve, de simuler les reversements ou d’inviter le staff.</p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Compte et structure"><h3><span>1</span>Compte et structure</h3><figure data-screen="50">
+  <figcaption><small>Bureau · Version 1/3</small><strong>Inscription Organisateur - Étape 1 : Compte &amp; Structure</strong></figcaption>
+  <a class="preview " href="apercus/50.jpg" aria-label="Agrandir l’aperçu de Inscription Organisateur - Étape 1 : Compte &amp; Structure"><img loading="lazy" decoding="async" src="apercus/50.jpg" width="1280" height="1453" alt="Aperçu de Inscription Organisateur - Étape 1 : Compte &amp; Structure"></a>
+  <a class="original" href="originaux/50.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="55">
+  <figcaption><small>Bureau · Version 2/3</small><strong>Création Compte Organisateur - Nouvelle Expérience Interactive Silk</strong></figcaption>
+  <a class="preview " href="apercus/55.jpg" aria-label="Agrandir l’aperçu de Création Compte Organisateur - Nouvelle Expérience Interactive Silk"><img loading="lazy" decoding="async" src="apercus/55.jpg" width="1280" height="1629" alt="Aperçu de Création Compte Organisateur - Nouvelle Expérience Interactive Silk"></a>
+  <a class="original" href="originaux/55.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="14">
+  <figcaption><small>Mobile · Version 3/3</small><strong>Inscription Organisateur - Étape 1 (Mobile)</strong></figcaption>
+  <a class="preview phone" href="apercus/14.jpg" aria-label="Agrandir l’aperçu de Inscription Organisateur - Étape 1 (Mobile)"><img loading="lazy" decoding="async" src="apercus/14.jpg" width="390" height="1124" alt="Aperçu de Inscription Organisateur - Étape 1 (Mobile)"></a>
+  <a class="original" href="originaux/14.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Déposer les justificatifs"><h3><span>2</span>Déposer les justificatifs</h3><figure data-screen="33">
+  <figcaption><small>Bureau · Version 1/2</small><strong>Inscription Organisateur - Étape 2 : Justificatifs &amp; CNI</strong></figcaption>
+  <a class="preview " href="apercus/33.jpg" aria-label="Agrandir l’aperçu de Inscription Organisateur - Étape 2 : Justificatifs &amp; CNI"><img loading="lazy" decoding="async" src="apercus/33.jpg" width="1280" height="1685" alt="Aperçu de Inscription Organisateur - Étape 2 : Justificatifs &amp; CNI"></a>
+  <a class="original" href="originaux/33.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="35">
+  <figcaption><small>Mobile · Version 2/2</small><strong>Inscription Organisateur - Justificatifs (Mobile)</strong></figcaption>
+  <a class="preview phone" href="apercus/35.jpg" aria-label="Agrandir l’aperçu de Inscription Organisateur - Justificatifs (Mobile)"><img loading="lazy" decoding="async" src="apercus/35.jpg" width="390" height="1291" alt="Aperçu de Inscription Organisateur - Justificatifs (Mobile)"></a>
+  <a class="original" href="originaux/35.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Confirmation et prochaines actions"><h3><span>3</span>Confirmation et prochaines actions</h3><figure data-screen="49">
+  <figcaption><small>Bureau</small><strong>Inscription Organisateur - Étape 3 : Confirmation &amp; Validation Express</strong></figcaption>
+  <a class="preview " href="apercus/49.jpg" aria-label="Agrandir l’aperçu de Inscription Organisateur - Étape 3 : Confirmation &amp; Validation Express"><img loading="lazy" decoding="async" src="apercus/49.jpg" width="1280" height="1806" alt="Aperçu de Inscription Organisateur - Étape 3 : Confirmation &amp; Validation Express"></a>
+  <a class="original" href="originaux/49.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Retrouver son espace organisateur"><h3><span>4</span>Retrouver son espace organisateur</h3><figure data-screen="39">
+  <figcaption><small>Bureau · Version 1/3</small><strong>Dashboard Organisateur - Vue d'ensemble</strong></figcaption>
+  <a class="preview " href="apercus/39.jpg" aria-label="Agrandir l’aperçu de Dashboard Organisateur - Vue d'ensemble"><img loading="lazy" decoding="async" src="apercus/39.jpg" width="1280" height="1591" alt="Aperçu de Dashboard Organisateur - Vue d'ensemble"></a>
+  <a class="original" href="originaux/39.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="38">
+  <figcaption><small>Bureau · Version 2/3</small><strong>Dashboard Organisateur - Vue Épurée &amp; Aérée</strong></figcaption>
+  <a class="preview " href="apercus/38.jpg" aria-label="Agrandir l’aperçu de Dashboard Organisateur - Vue Épurée &amp; Aérée"><img loading="lazy" decoding="async" src="apercus/38.jpg" width="1280" height="1153" alt="Aperçu de Dashboard Organisateur - Vue Épurée &amp; Aérée"></a>
+  <a class="original" href="originaux/38.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="23">
+  <figcaption><small>Bureau · Version 3/3 · HTML identique à V2</small><strong>CourseDZ Race Management Dashboard</strong></figcaption>
+  <a class="preview " href="apercus/23.jpg" aria-label="Agrandir l’aperçu de CourseDZ Race Management Dashboard"><img loading="lazy" decoding="async" src="apercus/23.jpg" width="1280" height="1024" alt="Aperçu de CourseDZ Race Management Dashboard"></a>
+  <a class="original" href="originaux/23.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#creation">Création et publication →</a><a href="#finances">Finances et reversements →</a><a href="#equipe">Candidatures, équipe et accès →</a></footer></section>
+</template>
+<template id="parcours-creation">
+<section aria-labelledby="titre-creation"><header><h2 id="titre-creation">Création et publication</h2><p>Les trois étapes du formulaire mènent à la publication. L’écran de lancement récapitule les chantiers suivants : retrait des dossards, récompenses et équipe.</p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Identité, date et jauge"><h3><span>1</span>Identité, date et jauge</h3><figure data-screen="70">
+  <figcaption><small>Bureau · Version 1/3</small><strong>Création Événement — Formulaire Étape 1 : Identité &amp; Date</strong></figcaption>
+  <a class="preview " href="apercus/70.jpg" aria-label="Agrandir l’aperçu de Création Événement — Formulaire Étape 1 : Identité &amp; Date"><img loading="lazy" decoding="async" src="apercus/70.jpg" width="1280" height="1771" alt="Aperçu de Création Événement — Formulaire Étape 1 : Identité &amp; Date"></a>
+  <a class="original" href="originaux/70.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="12">
+  <figcaption><small>Bureau · Version 2/3 · HTML identique à V1</small><strong>CourseDZ Event Management Flow</strong></figcaption>
+  <a class="preview " href="apercus/12.jpg" aria-label="Agrandir l’aperçu de CourseDZ Event Management Flow"><img loading="lazy" decoding="async" src="apercus/12.jpg" width="1280" height="1024" alt="Aperçu de CourseDZ Event Management Flow"></a>
+  <a class="original" href="originaux/12.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="51">
+  <figcaption><small>Bureau · Version 3/3</small><strong>Création Événement - Étape 1 : Identité &amp; Jauge</strong></figcaption>
+  <a class="preview " href="apercus/51.jpg" aria-label="Agrandir l’aperçu de Création Événement - Étape 1 : Identité &amp; Jauge"><img loading="lazy" decoding="async" src="apercus/51.jpg" width="1280" height="1900" alt="Aperçu de Création Événement - Étape 1 : Identité &amp; Jauge"></a>
+  <a class="original" href="originaux/51.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Formats, parcours et GPX"><h3><span>2</span>Formats, parcours et GPX</h3><figure data-screen="45">
+  <figcaption><small>Bureau · Version 1/4</small><strong>Création Événement — Formulaire Étape 2 : Formats &amp; Parcours</strong></figcaption>
+  <a class="preview " href="apercus/45.jpg" aria-label="Agrandir l’aperçu de Création Événement — Formulaire Étape 2 : Formats &amp; Parcours"><img loading="lazy" decoding="async" src="apercus/45.jpg" width="1280" height="2021" alt="Aperçu de Création Événement — Formulaire Étape 2 : Formats &amp; Parcours"></a>
+  <a class="original" href="originaux/45.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="5">
+  <figcaption><small>Bureau · Version 2/4</small><strong>Création Événement - Étape 2 : Formats &amp; Tracé GPX</strong></figcaption>
+  <a class="preview " href="apercus/05.jpg" aria-label="Agrandir l’aperçu de Création Événement - Étape 2 : Formats &amp; Tracé GPX"><img loading="lazy" decoding="async" src="apercus/05.jpg" width="1280" height="3089" alt="Aperçu de Création Événement - Étape 2 : Formats &amp; Tracé GPX"></a>
+  <a class="original" href="originaux/05.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="6">
+  <figcaption><small>Bureau · Version 3/4</small><strong>Création Événement - Étape 2 : Formats &amp; Tracé GPX</strong></figcaption>
+  <a class="preview " href="apercus/06.jpg" aria-label="Agrandir l’aperçu de Création Événement - Étape 2 : Formats &amp; Tracé GPX"><img loading="lazy" decoding="async" src="apercus/06.jpg" width="1280" height="2233" alt="Aperçu de Création Événement - Étape 2 : Formats &amp; Tracé GPX"></a>
+  <a class="original" href="originaux/06.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="27">
+  <figcaption><small>Bureau · Version 4/4</small><strong>Création Événement - Formats &amp; Dashboard Récompenses</strong></figcaption>
+  <a class="preview " href="apercus/27.jpg" aria-label="Agrandir l’aperçu de Création Événement - Formats &amp; Dashboard Récompenses"><img loading="lazy" decoding="async" src="apercus/27.jpg" width="1280" height="3283" alt="Aperçu de Création Événement - Formats &amp; Dashboard Récompenses"></a>
+  <a class="original" href="originaux/27.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="SAS et logistique"><h3><span>3</span>SAS et logistique</h3><figure data-screen="21">
+  <figcaption><small>Bureau · Version 1/5</small><strong>Création Événement — Formulaire Étape 3 : SAS &amp; Logistique</strong></figcaption>
+  <a class="preview " href="apercus/21.jpg" aria-label="Agrandir l’aperçu de Création Événement — Formulaire Étape 3 : SAS &amp; Logistique"><img loading="lazy" decoding="async" src="apercus/21.jpg" width="1280" height="1797" alt="Aperçu de Création Événement — Formulaire Étape 3 : SAS &amp; Logistique"></a>
+  <a class="original" href="originaux/21.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="64">
+  <figcaption><small>Bureau · Version 2/5</small><strong>Création Événement - Étape 3 : SAS &amp; Logistique Retrait</strong></figcaption>
+  <a class="preview " href="apercus/64.jpg" aria-label="Agrandir l’aperçu de Création Événement - Étape 3 : SAS &amp; Logistique Retrait"><img loading="lazy" decoding="async" src="apercus/64.jpg" width="1280" height="1791" alt="Aperçu de Création Événement - Étape 3 : SAS &amp; Logistique Retrait"></a>
+  <a class="original" href="originaux/64.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="68">
+  <figcaption><small>Bureau · Version 3/5</small><strong>Création Événement — Étape 3 : Vagues &amp; SAS (Prêt à Publier)</strong></figcaption>
+  <a class="preview " href="apercus/68.jpg" aria-label="Agrandir l’aperçu de Création Événement — Étape 3 : Vagues &amp; SAS (Prêt à Publier)"><img loading="lazy" decoding="async" src="apercus/68.jpg" width="1280" height="1436" alt="Aperçu de Création Événement — Étape 3 : Vagues &amp; SAS (Prêt à Publier)"></a>
+  <a class="original" href="originaux/68.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="69">
+  <figcaption><small>Bureau · Version 4/5</small><strong>Création Événement - Étape 3 : Retrait &amp; Check-in (Vue Aérée)</strong></figcaption>
+  <a class="preview " href="apercus/69.jpg" aria-label="Agrandir l’aperçu de Création Événement - Étape 3 : Retrait &amp; Check-in (Vue Aérée)"><img loading="lazy" decoding="async" src="apercus/69.jpg" width="1280" height="1452" alt="Aperçu de Création Événement - Étape 3 : Retrait &amp; Check-in (Vue Aérée)"></a>
+  <a class="original" href="originaux/69.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="73">
+  <figcaption><small>Bureau · Version 5/5</small><strong>Création Événement - Étape 3 : Retrait Dossards &amp; Check-in SAS</strong></figcaption>
+  <a class="preview " href="apercus/73.jpg" aria-label="Agrandir l’aperçu de Création Événement - Étape 3 : Retrait Dossards &amp; Check-in SAS"><img loading="lazy" decoding="async" src="apercus/73.jpg" width="1280" height="1781" alt="Aperçu de Création Événement - Étape 3 : Retrait Dossards &amp; Check-in SAS"></a>
+  <a class="original" href="originaux/73.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Valider et lancer la publication"><h3><span>4</span>Valider et lancer la publication</h3><figure data-screen="17">
+  <figcaption><small>Bureau</small><strong>Publication &amp; Lancement Officiel — Mise en Ligne Directe</strong></figcaption>
+  <a class="preview " href="apercus/17.jpg" aria-label="Agrandir l’aperçu de Publication &amp; Lancement Officiel — Mise en Ligne Directe"><img loading="lazy" decoding="async" src="apercus/17.jpg" width="1280" height="1511" alt="Aperçu de Publication &amp; Lancement Officiel — Mise en Ligne Directe"></a>
+  <a class="original" href="originaux/17.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Événement ouvert aux inscriptions"><h3><span>5</span>Événement ouvert aux inscriptions</h3><figure data-screen="18">
+  <figcaption><small>Bureau · Version 1/6</small><strong>Vue Globale Événement — Semi-Marathon des Zianides</strong></figcaption>
+  <a class="preview " href="apercus/18.jpg" aria-label="Agrandir l’aperçu de Vue Globale Événement — Semi-Marathon des Zianides"><img loading="lazy" decoding="async" src="apercus/18.jpg" width="1280" height="2464" alt="Aperçu de Vue Globale Événement — Semi-Marathon des Zianides"></a>
+  <a class="original" href="originaux/18.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="31">
+  <figcaption><small>Bureau · Version 2/6</small><strong>Gestion Événement - Semi-Marathon des Zianides</strong></figcaption>
+  <a class="preview " href="apercus/31.jpg" aria-label="Agrandir l’aperçu de Gestion Événement - Semi-Marathon des Zianides"><img loading="lazy" decoding="async" src="apercus/31.jpg" width="1280" height="2059" alt="Aperçu de Gestion Événement - Semi-Marathon des Zianides"></a>
+  <a class="original" href="originaux/31.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="10">
+  <figcaption><small>Bureau · Version 3/6</small><strong>Gestion Événement - Vue Aérée par Onglets</strong></figcaption>
+  <a class="preview " href="apercus/10.jpg" aria-label="Agrandir l’aperçu de Gestion Événement - Vue Aérée par Onglets"><img loading="lazy" decoding="async" src="apercus/10.jpg" width="1280" height="1922" alt="Aperçu de Gestion Événement - Vue Aérée par Onglets"></a>
+  <a class="original" href="originaux/10.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="76">
+  <figcaption><small>Bureau · Version 4/6</small><strong>Gestion Événement - Vue Split &amp; Master-Detail</strong></figcaption>
+  <a class="preview " href="apercus/76.jpg" aria-label="Agrandir l’aperçu de Gestion Événement - Vue Split &amp; Master-Detail"><img loading="lazy" decoding="async" src="apercus/76.jpg" width="1280" height="1736" alt="Aperçu de Gestion Événement - Vue Split &amp; Master-Detail"></a>
+  <a class="original" href="originaux/76.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="16">
+  <figcaption><small>Bureau · Version 5/6</small><strong>Vue d'ensemble de l'événement — Hub &amp; Liste des Courses</strong></figcaption>
+  <a class="preview " href="apercus/16.jpg" aria-label="Agrandir l’aperçu de Vue d'ensemble de l'événement — Hub &amp; Liste des Courses"><img loading="lazy" decoding="async" src="apercus/16.jpg" width="1280" height="1684" alt="Aperçu de Vue d'ensemble de l'événement — Hub &amp; Liste des Courses"></a>
+  <a class="original" href="originaux/16.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="11">
+  <figcaption><small>Bureau · Version 6/6 · HTML identique à V5</small><strong>CourseDZ Race Management Flow</strong></figcaption>
+  <a class="preview " href="apercus/11.jpg" aria-label="Agrandir l’aperçu de CourseDZ Race Management Flow"><img loading="lazy" decoding="async" src="apercus/11.jpg" width="1280" height="1024" alt="Aperçu de CourseDZ Race Management Flow"></a>
+  <a class="original" href="originaux/11.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#logistique">Préparation du retrait →</a><a href="#course">Paramétrage de la course et récompenses →</a><a href="#equipe">Candidatures, équipe et accès →</a></footer></section>
+</template>
+<template id="parcours-navigation">
+<section aria-labelledby="titre-navigation"><header><h2 id="titre-navigation">Du club à une course</h2><p>Depuis le tableau de bord du club, choisir un événement puis une course. Le tableau de bord de préparation récapitule les actions à traiter pour l’édition.</p><p><a href="http://localhost:3003/#vue=pilotage">Ouvrir le tableau de bord dans l’application Nejri →</a> · <a href="dashboard/">Revoir le prototype HTML</a></p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Tableau de bord du club"><h3><span>1</span>Tableau de bord du club</h3><figure data-screen="39">
+  <figcaption><small>Bureau · Version 1/3</small><strong>Dashboard Organisateur - Vue d'ensemble</strong></figcaption>
+  <a class="preview " href="apercus/39.jpg" aria-label="Agrandir l’aperçu de Dashboard Organisateur - Vue d'ensemble"><img loading="lazy" decoding="async" src="apercus/39.jpg" width="1280" height="1591" alt="Aperçu de Dashboard Organisateur - Vue d'ensemble"></a>
+  <a class="original" href="originaux/39.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="38">
+  <figcaption><small>Bureau · Version 2/3</small><strong>Dashboard Organisateur - Vue Épurée &amp; Aérée</strong></figcaption>
+  <a class="preview " href="apercus/38.jpg" aria-label="Agrandir l’aperçu de Dashboard Organisateur - Vue Épurée &amp; Aérée"><img loading="lazy" decoding="async" src="apercus/38.jpg" width="1280" height="1153" alt="Aperçu de Dashboard Organisateur - Vue Épurée &amp; Aérée"></a>
+  <a class="original" href="originaux/38.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="23">
+  <figcaption><small>Bureau · Version 3/3 · HTML identique à V2</small><strong>CourseDZ Race Management Dashboard</strong></figcaption>
+  <a class="preview " href="apercus/23.jpg" aria-label="Agrandir l’aperçu de CourseDZ Race Management Dashboard"><img loading="lazy" decoding="async" src="apercus/23.jpg" width="1280" height="1024" alt="Aperçu de CourseDZ Race Management Dashboard"></a>
+  <a class="original" href="originaux/23.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Choisir un événement"><h3><span>2</span>Choisir un événement</h3><figure data-screen="58">
+  <figcaption><small>Bureau</small><strong>Mes Événements - Carrousel &amp; Hub Organisateur</strong></figcaption>
+  <a class="preview " href="apercus/58.jpg" aria-label="Agrandir l’aperçu de Mes Événements - Carrousel &amp; Hub Organisateur"><img loading="lazy" decoding="async" src="apercus/58.jpg" width="1280" height="1568" alt="Aperçu de Mes Événements - Carrousel &amp; Hub Organisateur"></a>
+  <a class="original" href="originaux/58.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Ouvrir sa vue d’ensemble"><h3><span>3</span>Ouvrir sa vue d’ensemble</h3><figure data-screen="18">
+  <figcaption><small>Bureau · Version 1/6</small><strong>Vue Globale Événement — Semi-Marathon des Zianides</strong></figcaption>
+  <a class="preview " href="apercus/18.jpg" aria-label="Agrandir l’aperçu de Vue Globale Événement — Semi-Marathon des Zianides"><img loading="lazy" decoding="async" src="apercus/18.jpg" width="1280" height="2464" alt="Aperçu de Vue Globale Événement — Semi-Marathon des Zianides"></a>
+  <a class="original" href="originaux/18.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="31">
+  <figcaption><small>Bureau · Version 2/6</small><strong>Gestion Événement - Semi-Marathon des Zianides</strong></figcaption>
+  <a class="preview " href="apercus/31.jpg" aria-label="Agrandir l’aperçu de Gestion Événement - Semi-Marathon des Zianides"><img loading="lazy" decoding="async" src="apercus/31.jpg" width="1280" height="2059" alt="Aperçu de Gestion Événement - Semi-Marathon des Zianides"></a>
+  <a class="original" href="originaux/31.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="10">
+  <figcaption><small>Bureau · Version 3/6</small><strong>Gestion Événement - Vue Aérée par Onglets</strong></figcaption>
+  <a class="preview " href="apercus/10.jpg" aria-label="Agrandir l’aperçu de Gestion Événement - Vue Aérée par Onglets"><img loading="lazy" decoding="async" src="apercus/10.jpg" width="1280" height="1922" alt="Aperçu de Gestion Événement - Vue Aérée par Onglets"></a>
+  <a class="original" href="originaux/10.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="76">
+  <figcaption><small>Bureau · Version 4/6</small><strong>Gestion Événement - Vue Split &amp; Master-Detail</strong></figcaption>
+  <a class="preview " href="apercus/76.jpg" aria-label="Agrandir l’aperçu de Gestion Événement - Vue Split &amp; Master-Detail"><img loading="lazy" decoding="async" src="apercus/76.jpg" width="1280" height="1736" alt="Aperçu de Gestion Événement - Vue Split &amp; Master-Detail"></a>
+  <a class="original" href="originaux/76.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="16">
+  <figcaption><small>Bureau · Version 5/6</small><strong>Vue d'ensemble de l'événement — Hub &amp; Liste des Courses</strong></figcaption>
+  <a class="preview " href="apercus/16.jpg" aria-label="Agrandir l’aperçu de Vue d'ensemble de l'événement — Hub &amp; Liste des Courses"><img loading="lazy" decoding="async" src="apercus/16.jpg" width="1280" height="1684" alt="Aperçu de Vue d'ensemble de l'événement — Hub &amp; Liste des Courses"></a>
+  <a class="original" href="originaux/16.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="11">
+  <figcaption><small>Bureau · Version 6/6 · HTML identique à V5</small><strong>CourseDZ Race Management Flow</strong></figcaption>
+  <a class="preview " href="apercus/11.jpg" aria-label="Agrandir l’aperçu de CourseDZ Race Management Flow"><img loading="lazy" decoding="async" src="apercus/11.jpg" width="1280" height="1024" alt="Aperçu de CourseDZ Race Management Flow"></a>
+  <a class="original" href="originaux/11.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Choisir une course"><h3><span>4</span>Choisir une course</h3><figure data-screen="36">
+  <figcaption><small>Bureau · Version 1/3</small><strong>Vue d'une Course — Contexte Course, SAS Dépliables &amp; Récompenses</strong></figcaption>
+  <a class="preview " href="apercus/36.jpg" aria-label="Agrandir l’aperçu de Vue d'une Course — Contexte Course, SAS Dépliables &amp; Récompenses"><img loading="lazy" decoding="async" src="apercus/36.jpg" width="1280" height="2237" alt="Aperçu de Vue d'une Course — Contexte Course, SAS Dépliables &amp; Récompenses"></a>
+  <a class="original" href="originaux/36.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="62">
+  <figcaption><small>Bureau · Version 2/3</small><strong>Navigation Granulaire — Événement &gt; Courses &gt; Gestion Propre (10 km)</strong></figcaption>
+  <a class="preview " href="apercus/62.jpg" aria-label="Agrandir l’aperçu de Navigation Granulaire — Événement &gt; Courses &gt; Gestion Propre (10 km)"><img loading="lazy" decoding="async" src="apercus/62.jpg" width="1280" height="1284" alt="Aperçu de Navigation Granulaire — Événement &gt; Courses &gt; Gestion Propre (10 km)"></a>
+  <a class="original" href="originaux/62.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="15">
+  <figcaption><small>Bureau · Version 3/3</small><strong>Navigation Granulaire &amp; Workflows Interactifs — CourseDZ (10 km &amp; Semi)</strong></figcaption>
+  <a class="preview " href="apercus/15.jpg" aria-label="Agrandir l’aperçu de Navigation Granulaire &amp; Workflows Interactifs — CourseDZ (10 km &amp; Semi)"><img loading="lazy" decoding="async" src="apercus/15.jpg" width="1280" height="1297" alt="Aperçu de Navigation Granulaire &amp; Workflows Interactifs — CourseDZ (10 km &amp; Semi)"></a>
+  <a class="original" href="originaux/15.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Suivre la préparation de l’édition"><h3><span>5</span>Suivre la préparation de l’édition</h3><figure data-screen="56">
+  <figcaption><small>Bureau</small><strong>Wireframe UX - Dashboard Organisateur (Phase Préparation)</strong></figcaption>
+  <a class="preview " href="apercus/56.jpg" aria-label="Agrandir l’aperçu de Wireframe UX - Dashboard Organisateur (Phase Préparation)"><img loading="lazy" decoding="async" src="apercus/56.jpg" width="1280" height="1394" alt="Aperçu de Wireframe UX - Dashboard Organisateur (Phase Préparation)"></a>
+  <a class="original" href="originaux/56.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#course">Paramétrage de la course et récompenses →</a><a href="#dossiers">Inscriptions et validation des dossiers →</a><a href="#logistique">Préparation du retrait →</a></footer></section>
+</template>
+<template id="parcours-course">
+<section aria-labelledby="titre-course"><header><h2 id="titre-course">Paramétrage de la course et récompenses</h2><p>Les dotations sont définies au niveau du format. La fiche de course réunit ensuite les SAS, les catégories d’âge et la grille des récompenses.</p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Ouvrir le hub de configuration"><h3><span>1</span>Ouvrir le hub de configuration</h3><figure data-screen="9">
+  <figcaption><small>Bureau</small><strong>Wireframe UX - Hub Création &amp; Configuration Événement</strong></figcaption>
+  <a class="preview " href="apercus/09.jpg" aria-label="Agrandir l’aperçu de Wireframe UX - Hub Création &amp; Configuration Événement"><img loading="lazy" decoding="async" src="apercus/09.jpg" width="1280" height="2405" alt="Aperçu de Wireframe UX - Hub Création &amp; Configuration Événement"></a>
+  <a class="original" href="originaux/09.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Configurer le format et les récompenses"><h3><span>2</span>Configurer le format et les récompenses</h3><figure data-screen="27">
+  <figcaption><small>Bureau</small><strong>Création Événement - Formats &amp; Dashboard Récompenses</strong></figcaption>
+  <a class="preview " href="apercus/27.jpg" aria-label="Agrandir l’aperçu de Création Événement - Formats &amp; Dashboard Récompenses"><img loading="lazy" decoding="async" src="apercus/27.jpg" width="1280" height="3283" alt="Aperçu de Création Événement - Formats &amp; Dashboard Récompenses"></a>
+  <a class="original" href="originaux/27.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Retrouver la grille de la course"><h3><span>3</span>Retrouver la grille de la course</h3><figure data-screen="36">
+  <figcaption><small>Bureau · Version 1/3</small><strong>Vue d'une Course — Contexte Course, SAS Dépliables &amp; Récompenses</strong></figcaption>
+  <a class="preview " href="apercus/36.jpg" aria-label="Agrandir l’aperçu de Vue d'une Course — Contexte Course, SAS Dépliables &amp; Récompenses"><img loading="lazy" decoding="async" src="apercus/36.jpg" width="1280" height="2237" alt="Aperçu de Vue d'une Course — Contexte Course, SAS Dépliables &amp; Récompenses"></a>
+  <a class="original" href="originaux/36.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="62">
+  <figcaption><small>Bureau · Version 2/3</small><strong>Navigation Granulaire — Événement &gt; Courses &gt; Gestion Propre (10 km)</strong></figcaption>
+  <a class="preview " href="apercus/62.jpg" aria-label="Agrandir l’aperçu de Navigation Granulaire — Événement &gt; Courses &gt; Gestion Propre (10 km)"><img loading="lazy" decoding="async" src="apercus/62.jpg" width="1280" height="1284" alt="Aperçu de Navigation Granulaire — Événement &gt; Courses &gt; Gestion Propre (10 km)"></a>
+  <a class="original" href="originaux/62.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="15">
+  <figcaption><small>Bureau · Version 3/3</small><strong>Navigation Granulaire &amp; Workflows Interactifs — CourseDZ (10 km &amp; Semi)</strong></figcaption>
+  <a class="preview " href="apercus/15.jpg" aria-label="Agrandir l’aperçu de Navigation Granulaire &amp; Workflows Interactifs — CourseDZ (10 km &amp; Semi)"><img loading="lazy" decoding="async" src="apercus/15.jpg" width="1280" height="1297" alt="Aperçu de Navigation Granulaire &amp; Workflows Interactifs — CourseDZ (10 km &amp; Semi)"></a>
+  <a class="original" href="originaux/15.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Vue opérationnelle par format"><h3><span>4</span>Vue opérationnelle par format</h3><figure data-screen="56">
+  <figcaption><small>Bureau</small><strong>Wireframe UX - Dashboard Organisateur (Phase Préparation)</strong></figcaption>
+  <a class="preview " href="apercus/56.jpg" aria-label="Agrandir l’aperçu de Wireframe UX - Dashboard Organisateur (Phase Préparation)"><img loading="lazy" decoding="async" src="apercus/56.jpg" width="1280" height="1394" alt="Aperçu de Wireframe UX - Dashboard Organisateur (Phase Préparation)"></a>
+  <a class="original" href="originaux/56.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#logistique">Préparation du retrait →</a><a href="#resultats">Import chrono et classements →</a></footer></section>
+</template>
+<template id="parcours-logistique">
+<section aria-labelledby="titre-logistique"><header><h2 id="titre-logistique">Préparation du retrait</h2><p>Depuis la publication, organiser les guichets et les documents exigés. La matrice SAS–guichets récapitule les attributions. La console prend le relais le jour de la course.</p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Choisir le flux de retrait"><h3><span>1</span>Choisir le flux de retrait</h3><figure data-screen="17">
+  <figcaption><small>Bureau</small><strong>Publication &amp; Lancement Officiel — Mise en Ligne Directe</strong></figcaption>
+  <a class="preview " href="apercus/17.jpg" aria-label="Agrandir l’aperçu de Publication &amp; Lancement Officiel — Mise en Ligne Directe"><img loading="lazy" decoding="async" src="apercus/17.jpg" width="1280" height="1511" alt="Aperçu de Publication &amp; Lancement Officiel — Mise en Ligne Directe"></a>
+  <a class="original" href="originaux/17.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Attribuer les guichets et relire la matrice"><h3><span>2</span>Attribuer les guichets et relire la matrice</h3><figure data-screen="20">
+  <figcaption><small>Bureau</small><strong>Flux Opérationnel — Logistique &amp; Retrait des Dossards par SAS</strong></figcaption>
+  <a class="preview " href="apercus/20.jpg" aria-label="Agrandir l’aperçu de Flux Opérationnel — Logistique &amp; Retrait des Dossards par SAS"><img loading="lazy" decoding="async" src="apercus/20.jpg" width="1280" height="1787" alt="Aperçu de Flux Opérationnel — Logistique &amp; Retrait des Dossards par SAS"></a>
+  <a class="original" href="originaux/20.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Ouvrir la console de retrait"><h3><span>3</span>Ouvrir la console de retrait</h3><figure data-screen="26">
+  <figcaption><small>Bureau · Version 1/2</small><strong>Jour J — Retrait Dossards &amp; Console Direct</strong></figcaption>
+  <a class="preview " href="apercus/26.jpg" aria-label="Agrandir l’aperçu de Jour J — Retrait Dossards &amp; Console Direct"><img loading="lazy" decoding="async" src="apercus/26.jpg" width="1280" height="1549" alt="Aperçu de Jour J — Retrait Dossards &amp; Console Direct"></a>
+  <a class="original" href="originaux/26.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="66">
+  <figcaption><small>Bureau · Version 2/2</small><strong>Wireframe UX - Console Jour J &amp; Retrait Dossards</strong></figcaption>
+  <a class="preview " href="apercus/66.jpg" aria-label="Agrandir l’aperçu de Wireframe UX - Console Jour J &amp; Retrait Dossards"><img loading="lazy" decoding="async" src="apercus/66.jpg" width="1280" height="1461" alt="Aperçu de Wireframe UX - Console Jour J &amp; Retrait Dossards"></a>
+  <a class="original" href="originaux/66.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#retrait">Remise des dossards →</a><a href="#controle">Contrôle au départ →</a></footer></section>
+</template>
+<template id="parcours-dossiers">
+<section aria-labelledby="titre-dossiers"><header><h2 id="titre-dossiers">Inscriptions et validation des dossiers</h2><p>Ouvrir un dossier depuis la liste, vérifier les pièces et prendre une décision. La fiche contient le journal d’audit. La file permet ensuite de traiter le coureur suivant.</p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Lister les inscrits"><h3><span>1</span>Lister les inscrits</h3><figure data-screen="43">
+  <figcaption><small>Bureau</small><strong>Inscriptions &amp; Dossiers — Table Globale des Participants</strong></figcaption>
+  <a class="preview " href="apercus/43.jpg" aria-label="Agrandir l’aperçu de Inscriptions &amp; Dossiers — Table Globale des Participants"><img loading="lazy" decoding="async" src="apercus/43.jpg" width="1280" height="1429" alt="Aperçu de Inscriptions &amp; Dossiers — Table Globale des Participants"></a>
+  <a class="original" href="originaux/43.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Prendre un dossier dans la file"><h3><span>2</span>Prendre un dossier dans la file</h3><figure data-screen="3">
+  <figcaption><small>Bureau</small><strong>Wireframe UX - File de Traitement &amp; Validation Rapide</strong></figcaption>
+  <a class="preview " href="apercus/03.jpg" aria-label="Agrandir l’aperçu de Wireframe UX - File de Traitement &amp; Validation Rapide"><img loading="lazy" decoding="async" src="apercus/03.jpg" width="1280" height="1295" alt="Aperçu de Wireframe UX - File de Traitement &amp; Validation Rapide"></a>
+  <a class="original" href="originaux/03.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Vérifier, décider et consulter le journal"><h3><span>3</span>Vérifier, décider et consulter le journal</h3><figure data-screen="28">
+  <figcaption><small>Bureau</small><strong>Consultation Fiche Coureur &amp; Validation Certificat</strong></figcaption>
+  <a class="preview " href="apercus/28.jpg" aria-label="Agrandir l’aperçu de Consultation Fiche Coureur &amp; Validation Certificat"><img loading="lazy" decoding="async" src="apercus/28.jpg" width="1280" height="1651" alt="Aperçu de Consultation Fiche Coureur &amp; Validation Certificat"></a>
+  <a class="original" href="originaux/28.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Revenir à la file des dossiers restants"><h3><span>4</span>Revenir à la file des dossiers restants</h3><figure data-screen="3">
+  <figcaption><small>Bureau</small><strong>Wireframe UX - File de Traitement &amp; Validation Rapide</strong></figcaption>
+  <a class="preview " href="apercus/03.jpg" aria-label="Agrandir l’aperçu de Wireframe UX - File de Traitement &amp; Validation Rapide"><img loading="lazy" decoding="async" src="apercus/03.jpg" width="1280" height="1295" alt="Aperçu de Wireframe UX - File de Traitement &amp; Validation Rapide"></a>
+  <a class="original" href="originaux/03.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#retrait">Remise des dossards →</a><a href="#navigation">Du club à une course →</a></footer></section>
+</template>
+<template id="parcours-equipe">
+<section aria-labelledby="titre-equipe"><header><h2 id="titre-equipe">Candidatures, équipe et accès</h2><p>La sélection des bénévoles alimente la gestion du personnel. La page Équipe regroupe l’invitation, les rôles et le registre. L’agent dispose ensuite de son propre accès terrain.</p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Examiner et sélectionner les candidatures"><h3><span>1</span>Examiner et sélectionner les candidatures</h3><figure data-screen="57">
+  <figcaption><small>Bureau</small><strong>Candidatures Bénévoles — Sélection &amp; Actions Groupées</strong></figcaption>
+  <a class="preview " href="apercus/57.jpg" aria-label="Agrandir l’aperçu de Candidatures Bénévoles — Sélection &amp; Actions Groupées"><img loading="lazy" decoding="async" src="apercus/57.jpg" width="1280" height="1997" alt="Aperçu de Candidatures Bénévoles — Sélection &amp; Actions Groupées"></a>
+  <a class="original" href="originaux/57.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Affecter les rôles et consulter le registre"><h3><span>2</span>Affecter les rôles et consulter le registre</h3><figure data-screen="8">
+  <figcaption><small>Bureau</small><strong>Équipe &amp; Bénévoles — Gestion des Rôles &amp; Accès</strong></figcaption>
+  <a class="preview " href="apercus/08.jpg" aria-label="Agrandir l’aperçu de Équipe &amp; Bénévoles — Gestion des Rôles &amp; Accès"><img loading="lazy" decoding="async" src="apercus/08.jpg" width="1280" height="1829" alt="Aperçu de Équipe &amp; Bénévoles — Gestion des Rôles &amp; Accès"></a>
+  <a class="original" href="originaux/08.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Accès de l’agent terrain"><h3><span>3</span>Accès de l’agent terrain</h3><figure data-screen="40">
+  <figcaption><small>Bureau</small><strong>Connexion &amp; Création Compte Express — Agent Terrain CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/40.jpg" aria-label="Agrandir l’aperçu de Connexion &amp; Création Compte Express — Agent Terrain CourseDZ"><img loading="lazy" decoding="async" src="apercus/40.jpg" width="1280" height="1024" alt="Aperçu de Connexion &amp; Création Compte Express — Agent Terrain CourseDZ"></a>
+  <a class="original" href="originaux/40.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#retrait">Remise des dossards →</a><a href="#controle">Contrôle au départ →</a></footer></section>
+</template>
+<template id="parcours-retrait">
+<section aria-labelledby="titre-retrait"><header><h2 id="titre-retrait">Remise des dossards</h2><p>Au guichet, l’agent identifie le coureur et valide la remise. La console conserve les derniers retraits. Un dossard déjà remis déclenche un parcours de litige.</p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Accéder au poste agent"><h3><span>1</span>Accéder au poste agent</h3><figure data-screen="40">
+  <figcaption><small>Bureau</small><strong>Connexion &amp; Création Compte Express — Agent Terrain CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/40.jpg" aria-label="Agrandir l’aperçu de Connexion &amp; Création Compte Express — Agent Terrain CourseDZ"><img loading="lazy" decoding="async" src="apercus/40.jpg" width="1280" height="1024" alt="Aperçu de Connexion &amp; Création Compte Express — Agent Terrain CourseDZ"></a>
+  <a class="original" href="originaux/40.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Identifier le coureur et remettre le dossard"><h3><span>2</span>Identifier le coureur et remettre le dossard</h3><figure data-screen="72">
+  <figcaption><small>Bureau</small><strong>Agent Terrain — Remise de Dossard (Simple)</strong></figcaption>
+  <a class="preview " href="apercus/72.jpg" aria-label="Agrandir l’aperçu de Agent Terrain — Remise de Dossard (Simple)"><img loading="lazy" decoding="async" src="apercus/72.jpg" width="1280" height="1245" alt="Aperçu de Agent Terrain — Remise de Dossard (Simple)"></a>
+  <a class="original" href="originaux/72.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Retrouver la remise dans le suivi du guichet"><h3><span>3</span>Retrouver la remise dans le suivi du guichet</h3><figure data-screen="66">
+  <figcaption><small>Bureau · Version 1/2</small><strong>Wireframe UX - Console Jour J &amp; Retrait Dossards</strong></figcaption>
+  <a class="preview " href="apercus/66.jpg" aria-label="Agrandir l’aperçu de Wireframe UX - Console Jour J &amp; Retrait Dossards"><img loading="lazy" decoding="async" src="apercus/66.jpg" width="1280" height="1461" alt="Aperçu de Wireframe UX - Console Jour J &amp; Retrait Dossards"></a>
+  <a class="original" href="originaux/66.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="26">
+  <figcaption><small>Bureau · Version 2/2</small><strong>Jour J — Retrait Dossards &amp; Console Direct</strong></figcaption>
+  <a class="preview " href="apercus/26.jpg" aria-label="Agrandir l’aperçu de Jour J — Retrait Dossards &amp; Console Direct"><img loading="lazy" decoding="async" src="apercus/26.jpg" width="1280" height="1549" alt="Aperçu de Jour J — Retrait Dossards &amp; Console Direct"></a>
+  <a class="original" href="originaux/26.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#incidents">Litige au retrait →</a><a href="#controle">Contrôle au départ →</a></footer></section>
+</template>
+<template id="parcours-controle">
+<section aria-labelledby="titre-controle"><header><h2 id="titre-controle">Contrôle au départ</h2><p>Au portique, l’agent vérifie le SAS avant de confirmer l’entrée. Le pass enregistré affiche l’heure et le quota actualisé, puis invite à scanner le coureur suivant.</p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Contrôler le pass au portique"><h3><span>1</span>Contrôler le pass au portique</h3><figure data-screen="24">
+  <figcaption><small>Bureau</small><strong>Agent Terrain — Check-in SAS (Simple)</strong></figcaption>
+  <a class="preview " href="apercus/24.jpg" aria-label="Agrandir l’aperçu de Agent Terrain — Check-in SAS (Simple)"><img loading="lazy" decoding="async" src="apercus/24.jpg" width="1280" height="1234" alt="Aperçu de Agent Terrain — Check-in SAS (Simple)"></a>
+  <a class="original" href="originaux/24.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Entrée enregistrée et quota actualisé"><h3><span>2</span>Entrée enregistrée et quota actualisé</h3><figure data-screen="13">
+  <figcaption><small>Mobile</small><strong>Agent Mobile — Scan Valide Plein Écran Vert</strong></figcaption>
+  <a class="preview phone" href="apercus/13.jpg" aria-label="Agrandir l’aperçu de Agent Mobile — Scan Valide Plein Écran Vert"><img loading="lazy" decoding="async" src="apercus/13.jpg" width="390" height="934" alt="Aperçu de Agent Mobile — Scan Valide Plein Écran Vert"></a>
+  <a class="original" href="originaux/13.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Suivi de la journée"><h3><span>3</span>Suivi de la journée</h3><figure data-screen="26">
+  <figcaption><small>Bureau</small><strong>Jour J — Retrait Dossards &amp; Console Direct</strong></figcaption>
+  <a class="preview " href="apercus/26.jpg" aria-label="Agrandir l’aperçu de Jour J — Retrait Dossards &amp; Console Direct"><img loading="lazy" decoding="async" src="apercus/26.jpg" width="1280" height="1549" alt="Aperçu de Jour J — Retrait Dossards &amp; Console Direct"></a>
+  <a class="original" href="originaux/26.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#mauvais-sas">Refus au portique →</a><a href="#resultats">Import chrono et classements →</a></footer></section>
+</template>
+<template id="parcours-incidents">
+<section aria-labelledby="titre-incidents"><header><h2 id="titre-incidents">Litige au retrait</h2><p>Si le dossard a déjà été remis, l’alerte indique l’heure et le guichet du premier retrait. L’agent peut signaler le litige et consulter l’historique.</p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Identifier le coureur au guichet"><h3><span>1</span>Identifier le coureur au guichet</h3><figure data-screen="72">
+  <figcaption><small>Bureau</small><strong>Agent Terrain — Remise de Dossard (Simple)</strong></figcaption>
+  <a class="preview " href="apercus/72.jpg" aria-label="Agrandir l’aperçu de Agent Terrain — Remise de Dossard (Simple)"><img loading="lazy" decoding="async" src="apercus/72.jpg" width="1280" height="1245" alt="Aperçu de Agent Terrain — Remise de Dossard (Simple)"></a>
+  <a class="original" href="originaux/72.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Dossard déjà remis"><h3><span>2</span>Dossard déjà remis</h3><figure data-screen="65">
+  <figcaption><small>Mobile</small><strong>Agent Mobile — Remise Dossard &amp; Alerte Doublon</strong></figcaption>
+  <a class="preview phone" href="apercus/65.jpg" aria-label="Agrandir l’aperçu de Agent Mobile — Remise Dossard &amp; Alerte Doublon"><img loading="lazy" decoding="async" src="apercus/65.jpg" width="390" height="884" alt="Aperçu de Agent Mobile — Remise Dossard &amp; Alerte Doublon"></a>
+  <a class="original" href="originaux/65.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Historique et orientation des litiges"><h3><span>3</span>Historique et orientation des litiges</h3><figure data-screen="67">
+  <figcaption><small>Mobile</small><strong>Agent Mobile — Alerte QR Non Reconnu &amp; Litiges</strong></figcaption>
+  <a class="preview phone" href="apercus/67.jpg" aria-label="Agrandir l’aperçu de Agent Mobile — Alerte QR Non Reconnu &amp; Litiges"><img loading="lazy" decoding="async" src="apercus/67.jpg" width="390" height="1277" alt="Aperçu de Agent Mobile — Alerte QR Non Reconnu &amp; Litiges"></a>
+  <a class="original" href="originaux/67.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#retrait">Remise des dossards →</a><a href="#controle">Contrôle au départ →</a></footer></section>
+</template>
+<template id="parcours-mauvais-sas">
+<section aria-labelledby="titre-mauvais-sas"><header><h2 id="titre-mauvais-sas">Refus au portique</h2><p>L’alerte indique le SAS attendu et la porte vers laquelle orienter le coureur. L’historique récapitule les alertes de la matinée.</p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Contrôler le pass"><h3><span>1</span>Contrôler le pass</h3><figure data-screen="24">
+  <figcaption><small>Bureau</small><strong>Agent Terrain — Check-in SAS (Simple)</strong></figcaption>
+  <a class="preview " href="apercus/24.jpg" aria-label="Agrandir l’aperçu de Agent Terrain — Check-in SAS (Simple)"><img loading="lazy" decoding="async" src="apercus/24.jpg" width="1280" height="1234" alt="Aperçu de Agent Terrain — Check-in SAS (Simple)"></a>
+  <a class="original" href="originaux/24.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Accès refusé et orientation"><h3><span>2</span>Accès refusé et orientation</h3><figure data-screen="1">
+  <figcaption><small>Mobile</small><strong>Agent Mobile — Check-in &amp; Alerte Mauvais SAS</strong></figcaption>
+  <a class="preview phone" href="apercus/01.jpg" aria-label="Agrandir l’aperçu de Agent Mobile — Check-in &amp; Alerte Mauvais SAS"><img loading="lazy" decoding="async" src="apercus/01.jpg" width="390" height="884" alt="Aperçu de Agent Mobile — Check-in &amp; Alerte Mauvais SAS"></a>
+  <a class="original" href="originaux/01.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Retrouver l’alerte dans l’historique"><h3><span>3</span>Retrouver l’alerte dans l’historique</h3><figure data-screen="67">
+  <figcaption><small>Mobile</small><strong>Agent Mobile — Alerte QR Non Reconnu &amp; Litiges</strong></figcaption>
+  <a class="preview phone" href="apercus/67.jpg" aria-label="Agrandir l’aperçu de Agent Mobile — Alerte QR Non Reconnu &amp; Litiges"><img loading="lazy" decoding="async" src="apercus/67.jpg" width="390" height="1277" alt="Aperçu de Agent Mobile — Alerte QR Non Reconnu &amp; Litiges"></a>
+  <a class="original" href="originaux/67.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#controle">Contrôle au départ →</a></footer></section>
+</template>
+<template id="parcours-resultats">
+<section aria-labelledby="titre-resultats"><header><h2 id="titre-resultats">Import chrono et classements</h2><p>L’écran d’import enchaîne fichier CSV ou Excel, correspondance des colonnes, contrôle d’intégrité et publication. Le classement officiel donne le résultat côté organisateur.</p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Importer, contrôler et publier"><h3><span>1</span>Importer, contrôler et publier</h3><figure data-screen="53">
+  <figcaption><small>Bureau</small><strong>Résultats &amp; Import Chrono — Importation CSV / Excel</strong></figcaption>
+  <a class="preview " href="apercus/53.jpg" aria-label="Agrandir l’aperçu de Résultats &amp; Import Chrono — Importation CSV / Excel"><img loading="lazy" decoding="async" src="apercus/53.jpg" width="1280" height="1927" alt="Aperçu de Résultats &amp; Import Chrono — Importation CSV / Excel"></a>
+  <a class="original" href="originaux/53.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Consulter le classement et les podiums"><h3><span>2</span>Consulter le classement et les podiums</h3><figure data-screen="44">
+  <figcaption><small>Bureau</small><strong>Résultats &amp; Classements en Direct — CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/44.jpg" aria-label="Agrandir l’aperçu de Résultats &amp; Classements en Direct — CourseDZ"><img loading="lazy" decoding="async" src="apercus/44.jpg" width="1280" height="2025" alt="Aperçu de Résultats &amp; Classements en Direct — CourseDZ"></a>
+  <a class="original" href="originaux/44.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#navigation">Du club à une course →</a><a href="#finances">Finances et reversements →</a></footer></section>
+</template>
+<template id="parcours-finances">
+<section aria-labelledby="titre-finances"><header><h2 id="titre-finances">Finances et reversements</h2><p>Le profil regroupe les coordonnées de reversement. La page Finances présente ensuite le calendrier, les canaux de paiement et la conciliation des inscriptions.</p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Coordonnées bancaires et profil du club"><h3><span>1</span>Coordonnées bancaires et profil du club</h3><figure data-screen="74">
+  <figcaption><small>Bureau</small><strong>Édition du Profil &amp; Organisation - CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/74.jpg" aria-label="Agrandir l’aperçu de Édition du Profil &amp; Organisation - CourseDZ"><img loading="lazy" decoding="async" src="apercus/74.jpg" width="1280" height="2063" alt="Aperçu de Édition du Profil &amp; Organisation - CourseDZ"></a>
+  <a class="original" href="originaux/74.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Calendrier et récapitulatif des reversements"><h3><span>2</span>Calendrier et récapitulatif des reversements</h3><figure data-screen="29">
+  <figcaption><small>Bureau</small><strong>Finances &amp; Reversements (Payout) - CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/29.jpg" aria-label="Agrandir l’aperçu de Finances &amp; Reversements (Payout) - CourseDZ"><img loading="lazy" decoding="async" src="apercus/29.jpg" width="1280" height="1890" alt="Aperçu de Finances &amp; Reversements (Payout) - CourseDZ"></a>
+  <a class="original" href="originaux/29.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#navigation">Du club à une course →</a></footer></section>
+</template>
+<template id="parcours-report">
+<section aria-labelledby="titre-report"><header><h2 id="titre-report">Report ou annulation</h2><p>Deux versions de la même procédure regroupent la décision, ses conséquences financières, la communication et la double validation. Le projet ne contient pas de page distincte confirmant son exécution.</p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Ouvrir l’événement concerné"><h3><span>1</span>Ouvrir l’événement concerné</h3><figure data-screen="18">
+  <figcaption><small>Bureau</small><strong>Vue Globale Événement — Semi-Marathon des Zianides</strong></figcaption>
+  <a class="preview " href="apercus/18.jpg" aria-label="Agrandir l’aperçu de Vue Globale Événement — Semi-Marathon des Zianides"><img loading="lazy" decoding="async" src="apercus/18.jpg" width="1280" height="2464" alt="Aperçu de Vue Globale Événement — Semi-Marathon des Zianides"></a>
+  <a class="original" href="originaux/18.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Décider, relire les impacts et valider"><h3><span>2</span>Décider, relire les impacts et valider</h3><figure data-screen="41">
+  <figcaption><small>Bureau · Version 1/2</small><strong>Annulation &amp; Report — Style 1 : Console Séquentielle</strong></figcaption>
+  <a class="preview " href="apercus/41.jpg" aria-label="Agrandir l’aperçu de Annulation &amp; Report — Style 1 : Console Séquentielle"><img loading="lazy" decoding="async" src="apercus/41.jpg" width="1280" height="3070" alt="Aperçu de Annulation &amp; Report — Style 1 : Console Séquentielle"></a>
+  <a class="original" href="originaux/41.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="42">
+  <figcaption><small>Bureau · Version 2/2</small><strong>Annulation &amp; Report — Style 2 : Vue Scindée &amp; Prévisualisation Live</strong></figcaption>
+  <a class="preview " href="apercus/42.jpg" aria-label="Agrandir l’aperçu de Annulation &amp; Report — Style 2 : Vue Scindée &amp; Prévisualisation Live"><img loading="lazy" decoding="async" src="apercus/42.jpg" width="1280" height="2016" alt="Aperçu de Annulation &amp; Report — Style 2 : Vue Scindée &amp; Prévisualisation Live"></a>
+  <a class="original" href="originaux/42.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#finances">Finances et reversements →</a><a href="#navigation">Du club à une course →</a></footer></section>
+</template>
+<template id="parcours-prototype">
+<section aria-labelledby="titre-prototype"><header><h2 id="titre-prototype">Prototypes de navigation</h2><p>Ces écrans permettent d’explorer le passage de l’événement à la course et au SAS, ainsi que les actions disponibles à chaque niveau.</p></header>
+<div class="board" tabindex="0" aria-label="Étapes de gauche à droite"><section class="step" aria-label="Tester le changement de contexte"><h3><span>1</span>Tester le changement de contexte</h3><figure data-screen="25">
+  <figcaption><small>Bureau · Version 1/2</small><strong>Simulateur de Navigation &amp; Architecture Contextuelle — CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/25.jpg" aria-label="Agrandir l’aperçu de Simulateur de Navigation &amp; Architecture Contextuelle — CourseDZ"><img loading="lazy" decoding="async" src="apercus/25.jpg" width="1280" height="2342" alt="Aperçu de Simulateur de Navigation &amp; Architecture Contextuelle — CourseDZ"></a>
+  <a class="original" href="originaux/25.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="52">
+  <figcaption><small>Bureau · Version 2/2 · HTML identique à V1</small><strong>Simulateur de Navigation &amp; Architecture Contextuelle — CourseDZ</strong></figcaption>
+  <a class="preview " href="apercus/52.jpg" aria-label="Agrandir l’aperçu de Simulateur de Navigation &amp; Architecture Contextuelle — CourseDZ"><img loading="lazy" decoding="async" src="apercus/52.jpg" width="1280" height="1024" alt="Aperçu de Simulateur de Navigation &amp; Architecture Contextuelle — CourseDZ"></a>
+  <a class="original" href="originaux/52.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section>
+<section class="step" aria-label="Explorer les actions d’une course"><h3><span>2</span>Explorer les actions d’une course</h3><figure data-screen="62">
+  <figcaption><small>Bureau · Version 1/2</small><strong>Navigation Granulaire — Événement &gt; Courses &gt; Gestion Propre (10 km)</strong></figcaption>
+  <a class="preview " href="apercus/62.jpg" aria-label="Agrandir l’aperçu de Navigation Granulaire — Événement &gt; Courses &gt; Gestion Propre (10 km)"><img loading="lazy" decoding="async" src="apercus/62.jpg" width="1280" height="1284" alt="Aperçu de Navigation Granulaire — Événement &gt; Courses &gt; Gestion Propre (10 km)"></a>
+  <a class="original" href="originaux/62.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure>
+<figure data-screen="15">
+  <figcaption><small>Bureau · Version 2/2</small><strong>Navigation Granulaire &amp; Workflows Interactifs — CourseDZ (10 km &amp; Semi)</strong></figcaption>
+  <a class="preview " href="apercus/15.jpg" aria-label="Agrandir l’aperçu de Navigation Granulaire &amp; Workflows Interactifs — CourseDZ (10 km &amp; Semi)"><img loading="lazy" decoding="async" src="apercus/15.jpg" width="1280" height="1297" alt="Aperçu de Navigation Granulaire &amp; Workflows Interactifs — CourseDZ (10 km &amp; Semi)"></a>
+  <a class="original" href="originaux/15.html">Ouvrir l’écran original <span aria-hidden="true">↗</span></a>
+</figure></section></div>
+<footer><b>Continuer vers</b><a href="#navigation">Du club à une course →</a><a href="#course">Paramétrage de la course et récompenses →</a></footer></section>
+</template>
+</div><script>
+const menu = document.getElementById('route');
+const view = document.getElementById('vue');
+function afficherParcours() {
+  const id = location.hash.slice(1);
+  const template = document.getElementById('parcours-' + id) || document.getElementById('parcours-decouverte');
+  menu.value = template.id.slice('parcours-'.length);
+  view.replaceChildren(template.content.cloneNode(true));
+}
+menu.addEventListener('change', () => { location.hash = menu.value; });
+window.addEventListener('hashchange', () => { afficherParcours(); window.scrollTo(0, 0); });
+afficherParcours();
+</script></body></html>

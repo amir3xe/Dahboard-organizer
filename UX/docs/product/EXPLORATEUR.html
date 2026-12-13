@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEJRI · Explorateur des scénarios</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      --paper: #fcfbf8;
+      --canvas: #efeee9;
+      --ink: #191919;
+      --muted: #585754;
+      --line: #d4d2cb;
+      --focus: #535353;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); }
+    button, select, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .52; }
+    a { color: inherit; text-underline-offset: .23em; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .dark :focus-visible { outline-color: white; }
+    .wrap { width: min(100% - 72px, 1280px); margin-inline: auto; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; gap: 14px; align-items: baseline; }
+    .brand strong { font-size: 1.18rem; font-weight: 850; letter-spacing: -.055em; }
+    .brand span, .links { font-size: .84rem; color: var(--muted); }
+    .intro { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 34px 0 23px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(1.9rem, 4.65vw, 3.8rem); line-height: 1.02; letter-spacing: -.065em; font-weight: 720; }
+    .intro p { color: var(--muted); font-size: .93rem; white-space: nowrap; margin-bottom: 4px; }
+    .map { background: #1c1c1c; color: #f8f7f4; padding: 15px 25px 11px; border-radius: 16px; }
+    .map-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #d3d1cd; font-size: .84rem; padding: 0 3px; }
+    .map-head strong { color: #fff; font-weight: 600; }
+    .reset-family { border: 0; background: transparent; color: #d3d1cd; min-height: 44px; padding: 0 7px; text-underline-offset: 5px; }
+    .reset-family[aria-pressed="true"], .reset-family:hover { text-decoration: underline; color: #fff; }
+    .map-rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; isolation: isolate; }
+    .map-rail::before { content: ""; position: absolute; top: 22px; inset-inline: 10%; border-top: 1px solid #757470; z-index: -1; }
+    .family { min-height: 86px; background: transparent; color: #deddd8; border: 0; padding: 4px 4px 10px; display: grid; justify-items: center; align-content: start; gap: 8px; font-weight: 570; line-height: 1.17; }
+    .family b { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #85837e; border-radius: 100%; background: #1c1c1c; font-size: .84rem; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .15s, color .15s; }
+    .family:hover b, .family[aria-pressed="true"] b { background: #f8f7f4; color: var(--ink); border-color: #f8f7f4; }
+    .family[aria-pressed="true"] span { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+    .workspace { display: grid; grid-template-columns: minmax(256px, 32%) minmax(0, 1fr); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; margin: 17px 0 22px; overflow: hidden; min-height: 512px; }
+    .index { border-right: 1px solid var(--line); min-width: 0; }
+    .index-controls { padding: 16px 17px 10px; display: grid; gap: 9px; }
+    .index h2 { font-size: .96rem; font-weight: 700; }
+    .index-meta { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+    .index-meta output { color: var(--muted); font-size: .81rem; font-variant-numeric: tabular-nums; }
+    .index input, .index select, .flow-select { width: 100%; min-height: 44px; border: 1px solid #c4c2bb; border-radius: 7px; background: var(--paper); padding: 8px 10px; font-size: .89rem; }
+    .case-list { position: relative; margin: 0; padding: 0 10px 14px; list-style: none; max-height: min(388px, 52vh); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+    .case-list button { width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid #e7e5df; min-height: 57px; display: grid; grid-template-columns: 56px 1fr; gap: 9px; align-items: baseline; padding: 13px 8px; font-size: .9rem; line-height: 1.35; }
+    .case-list button small, .mono { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .035em; }
+    .case-list button:hover { background: #efeee9; }
+    .case-list button[aria-current="true"] { background: #222; color: white; border-radius: 7px; border-color: transparent; }
+    .case-list button[aria-current="true"] small { color: #d6d4cf; }
+    .case-list button:focus-visible { outline-offset: -3px; }
+    .empty { display: grid; gap: 12px; padding: 18px 8px; color: var(--muted); font-size: .9rem; }
+    .inspector { padding: 20px clamp(20px, 4vw, 48px) 28px; min-width: 0; }
+    .viewbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+    .switcher { display: flex; gap: 20px; }
+    .switcher button { min-height: 44px; border: 0; border-bottom: 2px solid transparent; padding: 0 2px; background: transparent; color: var(--muted); font-size: .9rem; }
+    .switcher button[aria-pressed="true"] { border-bottom-color: var(--ink); color: var(--ink); font-weight: 650; }
+    .case-position { white-space: nowrap; color: var(--muted); font-size: .8rem; }
+    #surface { min-height: 341px; padding-top: 23px; }
+    .arrive { animation: reveal .19s ease-out both; }
+    @keyframes reveal { from { transform: translateY(4px); } to { transform: translateY(0); } }
+    .case-context { display: flex; flex-wrap: wrap; gap: 5px 9px; align-items: center; margin-bottom: 8px; font-size: .8rem; color: var(--muted); }
+    .case-context .tag { border: 1px solid #bdbbb5; border-radius: 20px; padding: 3px 8px; font-size: .73rem; }
+    .case-context .tag:first-of-type { margin-left: 2px; }
+    .inspector h2 { margin-bottom: 7px; font-size: clamp(1.32rem, 2.9vw, 2.15rem); letter-spacing: -.047em; line-height: 1.1; }
+    .lead { color: #373735; font-size: 1rem; max-width: 68ch; line-height: 1.5; }
+    .mini-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; padding: 0; margin: 23px 0 17px; list-style: none; }
+    .mini-flow li { position: relative; border-top: 1px solid #8d8b85; padding-top: 11px; color: #242422; line-height: 1.4; font-size: .89rem; }
+    .mini-flow li::before { content: ""; position: absolute; left: 0; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+    .mini-flow li:nth-child(2)::before { rotate: 45deg; border-radius: 1px; }
+    .mini-flow li:last-child::before { border: 1px solid var(--ink); background: var(--paper); }
+    .mini-flow strong { display: block; margin-bottom: 3px; font-size: .76rem; }
+    details { font-size: .89rem; line-height: 1.5; }
+    summary { cursor: pointer; width: fit-content; font-weight: 640; min-height: 44px; align-content: center; }
+    details p + p { margin-top: 8px; }
+    details p:last-child { margin-bottom: 10px; }
+    .flow-links, .actions, .flow-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .actions { justify-content: space-between; margin-top: 13px; }
+    .pagination { display: flex; gap: 5px; }
+    .btn, .flow-links button { min-height: 44px; padding: 8px 12px; border-radius: 7px; background: transparent; border: 1px solid #c4c2bb; font-size: .86rem; font-weight: 570; }
+    .btn:hover:not(:disabled), .flow-links button:hover { background: #efeee9; }
+    .btn.primary { background: #222; color: white; border-color: #222; }
+    .btn.primary:hover { background: #434342; }
+    .flow-controls { justify-content: space-between; margin-bottom: 14px; }
+    .flow-select { flex: 1 1 210px; width: auto; max-width: 455px; }
+    .flow-counter { color: var(--muted); font-size: .81rem; }
+    .trail { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 0 0 11px; font-size: .81rem; color: var(--muted); }
+    .trail li + li::before { content: "›"; padding-right: 7px; }
+    .choices { list-style: none; padding: 0; margin: 14px 0 8px; display: grid; gap: 6px; }
+    .choose { width: 100%; text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; min-height: 44px; padding: 9px 13px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; line-height: 1.35; }
+    .choose:hover { background: #efeee9; }
+    .choose strong { display: block; font-size: .88rem; }
+    .choose span { font-size: .83rem; color: var(--muted); }
+    .node { padding: 14px 16px 13px; background: #edebe5; border-radius: 8px; border-left: 3px solid var(--ink); }
+    .node h2 { margin: 5px 0 0; font-size: clamp(1.14rem, 2.8vw, 1.65rem); }
+    .flow-links button { text-align: left; }
+    .point-list { padding-left: 20px; }
+    .point-list li + li { margin-top: 7px; }
+    footer { padding-bottom: 20px; font-size: .81rem; color: var(--muted); display: flex; align-items: center; flex-wrap: wrap; column-gap: 16px; }
+    footer a { display: inline-flex; align-items: center; min-height: 44px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 32px); }
+      .intro { align-items: start; flex-direction: column; gap: 8px; padding: 22px 0 15px; }
+      .map { padding: 7px 9px 2px; }
+      .map-head { padding-inline: 5px; }
+      .family { font-size: .78rem; min-height: 80px; }
+      .workspace { grid-template-columns: 1fr; }
+      .index { border-right: 0; border-bottom: 1px solid var(--line); }
+      .index-controls { grid-template-columns: minmax(0, 1fr) minmax(131px, .85fr); }
+      .index-meta { grid-column: span 2; }
+      .case-list { max-height: 177px; }
+      .inspector { padding-top: 8px; }
+    }
+    @media (max-width: 410px) {
+      .brand { gap: 8px; }
+      .links { font-size: .73rem; }
+      .family { font-size: .7rem; }
+      .mini-flow { grid-template-columns: 1fr; gap: 9px; margin: 17px 0 8px; }
+      .mini-flow li { border: 0; border-left: 1px solid #8d8b85; padding: 0 0 2px 13px; }
+      .mini-flow li::before { left: -4px; top: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead wrap">
+    <div class="brand"><strong>NEJRI</strong><span>Produit · Organisateur</span></div>
+    <a class="links" href="SCENARIOS.md">Catalogue Markdown</a>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Création d’événement</h1>
+      <p id="overview-count"></p>
+    </div>
+    <nav class="map dark" aria-label="Carte des familles de scénarios">
+      <div class="map-head"><strong>Carte des scénarios</strong><button class="reset-family" id="all" type="button" aria-pressed="true">Toutes les familles</button></div>
+      <div class="map-rail" id="families"></div>
+    </nav>
+    <div class="workspace">
+      <aside class="index" aria-label="Index des scénarios">
+        <div class="index-controls">
+          <div class="index-meta"><h2>Scénarios</h2><output id="matching" aria-live="polite"></output></div>
+          <label class="sr-only" for="search">Rechercher un scénario</label>
+          <input type="search" id="search" placeholder="Rechercher…">
+          <label class="sr-only" for="status">Filtrer par statut</label>
+          <select id="status">
+            <option value="">Tous les statuts</option>
+            <option value="C">Compatible</option>
+            <option value="H">À valider</option>
+            <option value="X">Avec exclusion</option>
+          </select>
+        </div>
+        <ul id="case-list" class="case-list"></ul>
+      </aside>
+      <section class="inspector" aria-label="Scénario et parcours">
+        <div class="viewbar">
+          <div class="switcher" role="group" aria-label="Vue">
+            <button id="case-view" type="button" aria-pressed="true" aria-controls="surface">Scénario</button>
+            <button id="flow-view" type="button" aria-pressed="false" aria-controls="surface">Parcours pas à pas</button>
+          </div>
+          <span id="case-position" class="case-position"></span>
+        </div>
+        <div id="surface"></div>
+      </section>
+    </div>
+    <noscript>Activez JavaScript pour explorer les scénarios. Le <a href="SCENARIOS.md">catalogue Markdown</a> reste disponible.</noscript>
+  </main>
+  <footer class="wrap" aria-label="Sources du référentiel">
+    <a href="SCENARIOS.md">Catalogue</a>
+    <a href="USER-FLOWS.md">Diagrammes Mermaid</a>
+    <a href="COVERAGE.md">Règles et questions ouvertes</a>
+  </footer>
+
+  <script type="application/json" id="reference-data">{"scenarios":[{"id":"ORG-01","title":"Commencer avec ce que j’ai","family":"ORG","status":["C","H"],"detail":[["Situation.","« Notre club lance un 10 km à Oran. J’ai un nom et une distance envisagée. Je renseignerai la date et le lieu après la réunion de la mairie. »"],["But et contraintes.","Garder une trace exploitable, reprendre la semaine prochaine et conserver les choix qui restent provisoires. L’affiche verticale du sponsor arrivera plus tard."],["Décisions.","Créer une édition, noter la course pressentie, laisser date, lieu, visuels, retrait et staff à renseigner, puis reprendre quand les confirmations arrivent."],["Divergence et parcours.","Le premier résultat attendu est un brouillon identifiable. Il faut distinguer la conservation du travail, l’état public et les prérequis propres à une action future. Le minimum nécessaire à l’enregistrement reste à arbitrer."]],"flows":["F01","F00"]},{"id":"ORG-02","title":"Annoncer une édition au calendrier avant les inscriptions","family":"ORG","status":["C","H"],"detail":[["Situation.","« Le semi reviendra en avril. Je dois annoncer le mois au club et aux coureurs. L’arrêté, le prix et les distances définitives sont encore en discussion. »"],["But et contraintes.","Rendre visible le degré de certitude réel et donner un repère aux personnes qui suivent l’événement."],["Décisions.","Choisir mois, plage ou date officielle selon ce qui est confirmé. Décider quelles courses sont présentables, quand activer une action d’inscription et quand informer les abonnés."],["Divergence et parcours.","La publication et l’ouverture peuvent avoir lieu à des moments différents. Les données minimales d’une annonce sans affiche, sans distance confirmée ou sans course finalisée sont à valider. La maquette actuelle exige une affiche et des distances valides pour cette action."]],"flows":["F04"]},{"id":"ORG-03","title":"Créer l’édition suivante en réutilisant la précédente","family":"ORG","status":["C","H","X"],"detail":[["Situation.","« Je prépare la quatrième édition. Le semi reste identique, le 10 km change de parcours et notre partenaire de retrait a changé. Je veux repartir des réglages de l’an dernier. »"],["But et contraintes.","Réduire la saisie et préserver l’historique. Les engagements et les personnes de l’ancienne édition ont leur propre contexte."],["Décisions.","Associer la série et le numéro, vérifier les valeurs reprises et revalider date, parcours, prix, créneaux et affectations. Déterminer si la nouvelle édition part d’un brouillon complet ou de paramètres choisis."],["Divergence et parcours.","L’organisateur a besoin de voir la provenance des paramètres et ce qui demande sa confirmation. Les dossiers, paiements, résultats et états opérationnels appartiennent à l’ancienne édition. La politique exacte de reprise des réglages et des postes reste ouverte."]],"flows":["F01","F08"]},{"id":"ORG-04","title":"Reprendre une édition déjà référencée","family":"ORG","status":["C","H","X"],"detail":[["Situation.","« NEJRI affiche déjà mon club et notre prochaine course. J’arrive sur la plateforme pour gérer l’édition et des coureurs connaissent déjà sa fiche publique. »"],["But et contraintes.","Reprendre la bonne présence après vérification du droit de représentation. Garder une information publique fiable pendant l’instruction."],["Décisions.","Identifier la fiche, demander la revendication, répondre à une demande de preuve ou à un refus, puis relire l’édition reprise avant de changer sa publication ou son inscription."],["Divergence et parcours.","L’entrée est une reprise de contrôle. La fiche reste indiquée comme non revendiquée avant validation. La conservation exacte de l’URL, des abonnés et du lien externe pendant la reprise doit être confirmée."]],"flows":["F01"]},{"id":"ORG-05","title":"Préparer malgré une validation ou une limite d’offre","family":"ORG","status":["C","H"],"detail":[["Situation.","« Notre organisation attend encore sa validation, et je dois préparer l’édition d’automne. Plus tard, notre offre pourrait manquer d’un événement ou d’un agent actif pour la tenir. »"],["But et contraintes.","Identifier précisément si la prochaine action dépend d’une habilitation, d’une validation administrative ou des droits liés à l’offre."],["Décisions.","Confirmer l’organisation qui porte l’événement, compléter le dossier ou gérer l’offre au point concerné. Si l’abonnement expire avant l’événement, clarifier la continuité des opérations déjà engagées."],["Divergence et parcours.","Le responsable peut connaître la cause, l’action de résolution et le travail conservé. Le droit au brouillon pendant validation, le moment où une édition consomme une place et les droits après expiration sont des hypothèses."]],"flows":["F01","F04","F05"]},{"id":"FMT-01","title":"Programmer plusieurs courses avec des structures différentes","family":"FMT","status":["C","H"],"detail":[["Situation.","« Le 10 km part samedi en une fois. Dimanche, le semi part en trois SAS. La petite course familiale peut encore changer de jour. »"],["But et contraintes.","Tenir un programme commun et configurer chaque départ sans répliquer les contraintes du semi aux autres courses. Des postes peuvent être partagés."],["Décisions.","Créer les courses indépendamment, choisir les départs et les fenêtres de check-in, puis vérifier les chevauchements de postes et de lieux."],["Divergence et parcours.","Le périmètre actif doit rester lisible quand on passe d’une course à l’autre. Un départ unique peut se gérer sans SAS visible. Les conflits de ressources sont à étudier séparément des départs simultanés autorisés."]],"flows":["F02","F05","F08"]},{"id":"FMT-02","title":"Répartir les départs et réserver un SAS","family":"FMT","status":["C","X"],"detail":[["Situation.","« Au semi, je veux deux SAS publics par niveau et un départ privé pour les élites. Certains temps cibles sont indicatifs, mais le SAS rapide demande une preuve. »"],["But et contraintes.","Respecter capacité et éligibilité, conserver des places pour les personnes invitées et prévenir l’aiguillage au mauvais départ."],["Décisions.","Choisir les heures, capacités, places et numéros de dossard réservés. Définir un niveau conseillé ou un critère obligatoire, la visibilité du SAS et les conditions d’une réaffectation."],["Divergence et parcours.","La feuille de route du coureur, la condition effectivement appliquée et le périmètre terrain dépendent du SAS. Il faut pouvoir vérifier un exemple de coureur et calculer ce qui reste accessible au public. Le SAS privé est exclu de la sélection directe."]],"flows":["F02","F03","F04"]},{"id":"FMT-03","title":"Documenter un parcours à partir de données incomplètes","family":"FMT","status":["C","H","X"],"detail":[["Situation.","« Je connais la distance et le départ du trail. Le GPX viendra après la reconnaissance, l’arrivée est en discussion et j’ai une affiche portrait. Un partenaire voudrait déjà écrire “parcours certifié”. »"],["But et contraintes.","Préparer une fiche honnête avec des informations manuelles et actualiser le tracé ensuite."],["Décisions.","Saisir ce qui est connu, préciser départ et arrivée identiques si utile, importer plus tard ou conserver la saisie manuelle. N’activer la certification qu’avec sa preuve."],["Divergence et parcours.","Il faut distinguer inconnue, estimation et valeur confirmée, préserver les corrections manuelles lors de l’import et respecter le format de l’affiche. Le traitement d’un conflit entre anciennes valeurs et GPX est à valider."]],"flows":["F02","F04"]},{"id":"FMT-04","title":"Réutiliser les règles communes avec des exceptions locales","family":"FMT","status":["C","H","X"],"detail":[["Situation.","« Mon trail impose un règlement commun. Le 50 km exige du matériel et une preuve de performance. Pour le 12 km, l’âge et un autre document suffisent. Deux catégories se recouvrent. »"],["But et contraintes.","Demander le strict nécessaire, répartir les validations et maîtriser les effets d’un changement de règle générale."],["Décisions.","Fixer la portée des conditions, des catégories, des équipements et des documents. Définir les preuves admises et les exceptions. Tester un dossier qui nécessite un contrôle humain si sa source est indisponible ou si la preuve est une image."],["Divergence et parcours.","Montrer la règle effective, sa source et les dossiers qui en découlent. Le système détermine le mode de vérification par dossier. L’arbitrage entre catégories compatibles et la portée définitive des prix au SAS restent ouverts."]],"flows":["F02","F04","F06"]},{"id":"FMT-05","title":"Associer plusieurs efforts à une seule participation","family":"FMT","status":["C","H","X"],"detail":[["Situation.","« Mon challenge comporte trois étapes en deux jours. Je veux un engagement unique, un dossard et un classement cumulé. Un partenaire propose à la place trois inscriptions sous la même édition. »"],["But et contraintes.","Respecter le lien entre un coureur, une inscription et une seule course dans l’événement."],["Décisions.","Déterminer si les efforts constituent des étapes d’une seule épreuve ou trois courses autonomes. Examiner le seul format multi-étapes cible avant de promettre l’inscription, les départs ou les résultats associés."],["Divergence et parcours.","Trois inscriptions d’un même coureur à l’événement sont incompatibles. Une unique course composée d’étapes est une piste avancée P3. Une édition avec plusieurs courses au choix reste compatible et relève de FMT-01."]],"flows":["F02"]},{"id":"INS-01","title":"Ouvrir un 10 km gratuit et intégré","family":"INS","status":["C","H"],"detail":[["Situation.","« La commune finance notre 10 km. Je veux une liste de participants et des dossards, avec un départ unique et 250 places. Le coureur ne paie rien. »"],["But et contraintes.","Obtenir des inscriptions nominatives et un suivi terrain avec un paramétrage court."],["Décisions.","Choisir l’inscription intégrée et gratuite pour le coureur, définir les informations nécessaires, le quota et la fenêtre. Vérifier les frais éventuels de plateforme séparément."],["Divergence et parcours.","Le prix nul laisse subsister les règles d’éligibilité, la confirmation et les suites terrain. Le détail de la facturation d’une inscription publique gratuite est à confirmer avec l’offre actuelle."]],"flows":["F03","F04"]},{"id":"INS-02","title":"Ouvrir des inscriptions publiques payantes","family":"INS","status":["C","H","X"],"detail":[["Situation.","« Je vends des places pour le semi. Un tarif réduit se termine dans dix jours. Je veux que les règlements arrivent sur le compte de cette édition. Mon compte SATIM n’est pas encore prêt. »"],["But et contraintes.","Préparer prix et calendrier tout en conservant la possibilité d’annoncer l’édition."],["Décisions.","Choisir le compte par défaut ou dédié, définir prix et dates applicables, vérifier l’état du paiement et décider quand ouvrir. Après un paiement incertain, vérifier son résultat réel avant de demander une nouvelle tentative."],["Divergence et parcours.","Le compte, le tarif effectif et SATIM deviennent déterminants à l’ouverture payante. Le processus de validation du compte est ouvert. Une preuve de virement en libre-service pour une inscription publique est incompatible."]],"flows":["F03","F04"]},{"id":"INS-03","title":"Publier une course qui s’inscrit ailleurs","family":"INS","status":["H","X"],"detail":[["Situation.","« Ma fédération reçoit déjà les inscriptions et les paiements. Je veux rendre ma course visible sur NEJRI et envoyer les coureurs vers notre portail. »"],["But et contraintes.","Garder le canal contractuel en place et éviter deux registres pour la même course."],["Décisions.","Choisir l’URL, l’autorité qui communique les places et les ouvertures, puis prévoir quoi faire d’un lien indisponible ou du changement de prestataire."],["Divergence et parcours.","L’action publique mène au tiers. Le scénario historique de redirection exclut quotas opposables, paiements, dossards, Pass et frais de dossards intégrés pour ces inscriptions. Un usage dissocié de résultats ou de services terrain nécessiterait un autre périmètre à valider."]],"flows":["F03","F04"]},{"id":"INS-04","title":"Combiner une course intégrée et une course externe","family":"INS","status":["H"],"detail":[["Situation.","« Le 10 km de mon club s’inscrit sur NEJRI. Pour le semi, la ligue impose son portail. On partage le même événement, un retrait sur le même site et un programme commun. »"],["But et contraintes.","Présenter une seule édition avec deux autorités d’inscription et éviter d’agréger des chiffres de nature différente."],["Décisions.","Confirmer le canal par course, préparer des consignes de guichet adaptées et décider ce qui peut être partagé entre les deux listes. Identifier qui traite une demande reçue au mauvais endroit."],["Divergence et parcours.","Préciser l’origine des dossiers et qui détient les données. L’ensemble hybride et l’application de la règle « une seule course par événement » à une liste externe non intégrée doivent être validés."]],"flows":["F03","F04","F05","F07"]},{"id":"INS-05","title":"Distribuer des places privées ou prises en charge","family":"INS","status":["C","X"],"detail":[["Situation.","« Je garde vingt places pour les invités du partenaire et j’organise une épreuve scolaire fermée. Les invités ordinaires remplissent leur dossier et je saisis quelques cas exceptionnels. »"],["But et contraintes.","Préserver les places publiques restantes et savoir à qui incombent les frais."],["Décisions.","Définir le périmètre privé et les places réservées. Choisir invitation avec paiement par le coureur ou prise en charge, ou création manuelle autorisée selon le cas. Prévoir qui contrôle le dossier."],["Divergence et parcours.","En plus de l’inscription publique éventuelle, deux entrées coexistent. L’invitation garde le parcours normal et l’inscription manuelle est une action explicite du responsable ou du superadmin."]],"flows":["F03","F04"]},{"id":"INS-06","title":"Accueillir des personnes sans inscription","family":"INS","status":["H"],"detail":[["Situation.","« À côté du 10 km, j’organise une marche de quartier ouverte. Je veux annoncer l’heure et le lieu. Certains habitants viennent avec leurs enfants spontanément. »"],["But et contraintes.","Garder une information claire sur l’accès et prévoir le comptage ou l’accueil dont le site a besoin."],["Décisions.","Distinguer une marche sans inscription d’une course gratuite avec quota et dossier. Définir si la marche offre un accueil libre seul, un pointage ou des résultats."],["Divergence et parcours.","Il faut pouvoir expliquer ce qui est accessible sans dossier, dossard ni Pass. Le statut des personnes, le traitement d’un classement et la coexistence éventuelle avec une inscription facultative restent à arbitrer."]],"flows":["F03","F04"]},{"id":"INS-07","title":"Changer de canal après l’avoir choisi","family":"INS","status":["C","H","X"],"detail":[["Situation.","« Le portail retenu par mon partenaire tombe à l’eau. Je veux reprendre les inscriptions sur NEJRI. Certaines personnes ont peut-être déjà payé. L’inverse peut aussi arriver si un contrat change. »"],["But et contraintes.","Conserver les engagements pris et éviter le double paiement ou la disparition d’un dossier."],["Décisions.","Distinguer un brouillon intact, un lien déjà publié, des dossiers engagés ou des paiements confirmés. Déterminer l’autorité sur chaque dossier et la marche à suivre avant une nouvelle ouverture."],["Divergence et parcours.","Avant exposition ou engagement, reconfigurer les choix est envisageable. Une bascule publiée requiert une révision et un traitement des dossiers. L’import, la coexistence et les transitions après engagement sont à valider. Effacer les transactions en changeant de canal est incompatible."]],"flows":["F06","F03","F04"]},{"id":"INS-08","title":"Ouvrir par périodes et ajuster des places","family":"INS","status":["C","H"],"detail":[["Situation.","« J’ouvre d’abord le 10 km. Le semi ouvrira quand le départ est validé. Au semi, je prévois une fenêtre partenaires, puis le public et peut-être des places libérées. »"],["But et contraintes.","Faire correspondre dates, accès, tarifs, quotas réels et messages tout en restant libre d’avancer sur chaque course."],["Décisions.","Choisir périodes et capacité par périmètre, réserver une part du total, fermer ou rouvrir une fenêtre et traiter les places qui se libèrent selon les règles retenues. Si une course est ajoutée après l’annonce, vérifier son effet sur la capacité et les postes communs avant de l’exposer."],["Divergence et parcours.","Une édition visible peut réunir une course ouverte, une autre annoncée et un SAS réservé. Complet, fermé et à venir demandent des actions distinctes. Liste d’attente, libération automatique et réouverture en présence de dossiers en cours sont à cadrer."]],"flows":["F04","F02","F06"]},{"id":"OPS-01","title":"Prévoir un retrait commun, parfois le matin même","family":"OPS","status":["C"],"detail":[["Situation.","« Un guichet remet tous les dossards dimanche matin. Une deuxième équipe contrôle l’entrée au départ un peu plus loin. »"],["But et contraintes.","Organiser une remise simple avec un lieu, un créneau et les éléments à remettre. Savoir ensuite qui s’est présenté au départ."],["Décisions.","Fixer le lieu et les consignes, configurer une session commune, puis préparer le poste de check-in distinct et les habilitations."],["Divergence et parcours.","Un même jour et un même site déclenchent deux gestes distincts. La remise reste dans Dossards. Jour J enregistre la présence au départ, y compris lorsqu’un coureur équipé la veille ne se présente pas."]],"flows":["F05","F08"]},{"id":"OPS-02","title":"Répartir les retraits entre plusieurs lieux et populations","family":"OPS","status":["C","H"],"detail":[["Situation.","« Les locaux retirent vendredi au club, les coureurs de loin samedi près du départ, et le SAS élite reçoit une puce spécifique. Je n’ai qu’une adresse textuelle pour le deuxième site. »"],["But et contraintes.","Éviter un aller-retour et prévoir le matériel requis en respectant les populations concernées."],["Décisions.","Définir horaires, filtres, matériels, possibilités de procuration et consignes géographiques. Déterminer si un coureur peut choisir parmi plusieurs sessions admissibles."],["Divergence et parcours.","Repérer les groupes sans accueil ou ceux qui disposent de plusieurs options. Une destination précise rend la carte utile. Les règles de priorité entre sessions et la capture de pièces sont à valider."]],"flows":["F05","F08"]},{"id":"OPS-03","title":"Affecter le staff au moment où il devient disponible","family":"OPS","status":["C","H","X"],"detail":[["Situation.","« Lina tient le retrait général vendredi, puis le check-in du SAS B dimanche. Elle aide aussi sur un autre événement. Une personne annule au dernier moment. »"],["But et contraintes.","Garder chaque poste identifiable, anticiper les conflits et donner uniquement les accès nécessaires."],["Décisions.","Prévoir les missions, inviter des agents, choisir leurs habilitations et périmètres, remplacer un agent et retrouver son contact depuis sa course ou son poste."],["Divergence et parcours.","Une personne peut avoir plusieurs affectations. La portée événement est établie et les portées course/SAS relèvent du raffinement à valider. Un agent sans habilitation terrain ou hors de son périmètre ne peut opérer le poste."]],"flows":["F05","F01","F08"]},{"id":"OPS-04","title":"Choisir dès la préparation comment identifier les résultats","family":"OPS","status":["C","H"],"detail":[["Situation.","« Le semi a un chronométreur, le petit trail sera saisi par le club. Je veux donner les départs et vérifier les listes même si le réseau est médiocre. »"],["But et contraintes.","Retrouver la bonne course au check-in, au départ puis au rapprochement des résultats. Les courses évoluent en parallèle et peuvent finir dans un autre ordre que prévu."],["Décisions.","Choisir la source des résultats par course, le périmètre des dossards et le responsable de validation. Préparer un fonctionnement dégradé et les besoins d’export ou de contact."],["Divergence et parcours.","La preuve de départ, le temps chronométré et la publication du résultat sont des informations différentes. Les modes saisie, import Excel et import MYLAPS sont spécifiés. L’origine des résultats de dossiers externes, la portée de l’export et l’offline avancé nécessitent un cadrage."]],"flows":["F08","F02","F05"]},{"id":"VIE-01","title":"Réviser les règles après la publication","family":"VIE","status":["C","H","X"],"detail":[["Situation.","« Après l’ouverture, la mairie réduit la capacité. Le sponsor change aussi le tarif futur et je dois remplacer une consigne. Des coureurs ont commencé, payé ou déjà reçu leur dossard. »"],["But et contraintes.","Corriger les informations et connaître l’impact avant diffusion. Une autre course de l’édition continue normalement."],["Décisions.","Identifier le périmètre, vérifier la règle héritée, la capacité déjà engagée, la date d’effet et les personnes à informer. Préparer une révision avant diffusion d’un changement important."],["Divergence et parcours.","La version publique reste consultable pendant le travail. Les règles pour dossiers en cours, réductions de capacité sous l’occupation et nouvelles acceptations doivent être arbitrées. Réécrire des paiements déjà réalisés ou masquer leur historique est incompatible."]],"flows":["F06","F04"]},{"id":"VIE-02","title":"Reporter et garder l’historique","family":"VIE","status":["C","H"],"detail":[["Situation.","« Une alerte météo nous oblige à décaler l’événement. Certains coureurs ont retiré leur dossard. Je n’ai pas encore de nouvelle date ferme. »"],["But et contraintes.","Arrêter de communiquer l’ancien horaire comme valable, préserver l’identité de l’édition et préparer les conséquences."],["Décisions.","Identifier les courses et créneaux touchés, préserver date et communications précédentes, définir quand communiquer une nouvelle date et traiter les dossiers ou frais selon la politique retenue."],["Divergence et parcours.","Le report est un changement de date qui conserve l’historique. Le cas sans nouvelle date, le sort des créneaux déjà proposés et les options offertes aux coureurs restent à préciser."]],"flows":["F04","F05","F07"]},{"id":"VIE-03","title":"Annuler toute l’édition","family":"VIE","status":["C","H","X"],"detail":[["Situation.","« Le site n’est plus disponible. J’annule l’édition qui comprend des participants gratuits, des invités et des paiements SATIM. Une course pouvait être suivie par un prestataire distinct. »"],["But et contraintes.","Informer chacun, éviter de nouveaux engagements et suivre les remboursements selon leur source."],["Décisions.","Confirmer portée et motif, recenser paiements et dossiers, déclencher le traitement prévu et suivre les cas en attente, échoués ou à clôturer manuellement."],["Divergence et parcours.","L’état d’annulation de l’édition est distinct du résultat des remboursements. L’organisation porte leur coût. Le remboursement des inscriptions externes, si ce canal est retenu, doit rester sous l’autorité compétente."]],"flows":["F07"]},{"id":"VIE-04","title":"Annuler une seule course ou réorganiser un SAS","family":"VIE","status":["C","H"],"detail":[["Situation.","« La partie montagne est impraticable. Je dois annuler le trail 35 km et je peux garder le 12 km. Une autre fois, c’est un guichet de départ qui ferme et je dois regrouper deux SAS. »"],["But et contraintes.","Maintenir les courses et opérations viables et informer les seules populations touchées."],["Décisions.","Choisir entre annulation de course et réaffectation de SAS, identifier les dossards et tâches touchés, puis vérifier les capacités de destination et les consignes."],["Divergence et parcours.","Le périmètre de changement est la course ou le SAS. La course a un état annulé prévu. Les modalités de remboursement partiel et la disponibilité d’une commande de fermeture ou fusion de SAS restent à définir."]],"flows":["F05","F06","F07","F08"]},{"id":"VIE-05","title":"Recevoir une demande de changement de course","family":"VIE","status":["C","H","X"],"detail":[["Situation.","« Une participante inscrite au semi me demande le 10 km. Elle a payé plus cher et son dossard semi est déjà attribué. »"],["But et contraintes.","Traiter la demande en préservant le paiement, le quota et la traçabilité, avec une seule participation active à l’édition."],["Décisions.","Identifier si la demande concerne un SAS de la même course ou une autre course. Dans ce dernier cas, vérifier les chemins autorisés, l’éligibilité et les conséquences financières avant de s’engager."],["Divergence et parcours.","La réaffectation de SAS est prévue. Le changement direct de course est exclu de la V1 historique et nécessite une décision produit actuelle. Une deuxième participation à l’édition est incompatible."]],"flows":["F06","F02"]},{"id":"VIE-06","title":"Terminer l’édition et capitaliser pour la suivante","family":"VIE","status":["C","H"],"detail":[["Situation.","« L’édition est terminée sur le terrain. Je dois encore corriger un temps, transmettre les résultats au club et préparer l’année prochaine. Je souhaite libérer les agents qui n’ont plus de mission. »"],["But et contraintes.","Garder les résultats et l’historique consultables pendant que les dernières opérations se terminent. Une autre édition peut déjà être en préparation."],["Décisions.","Vérifier quels résultats et exports sont prêts, quels accès retirer et quels réglages reprendre. Définir ce que la clôture opérationnelle permet encore de corriger."],["Divergence et parcours.","La fin des départs, la clôture d’une course, la publication des résultats et le lancement de la prochaine édition peuvent se produire à des moments distincts. La conservation des accès après la dernière opération, la visibilité après clôture et les conditions de correction sont à préciser."]],"flows":["F08","F01"]}],"flows":{"F00":{"title":"Entrer, préparer, revenir, engager","start":"A","nodes":{"A":{"kind":"","label":"Je veux préparer une édition"},"B":{"kind":"","label":"F01 · Identifier ou reprendre l’édition"},"C":{"kind":"","label":"Édition de travail et périmètre actuel"},"D":{"kind":"?","label":"Quelle est ma prochaine intention ?"},"E":{"kind":"","label":"F02 · Courses, départs et règles"},"F":{"kind":"","label":"F03 · Canal et accès de la course"},"G":{"kind":"","label":"F05 · Retraits et staff"},"H":{"kind":"","label":"F04 · Contrôler cette action seulement"},"I":{"kind":"","label":"Enregistrer le travail"},"J":{"kind":"","label":"F06 · Réviser la version ou changer de canal"},"K":{"kind":"","label":"F07 · Traiter le changement de calendrier"},"L":{"kind":"","label":"F08 · Check-in, départ et résultats"},"M":{"kind":"?","label":"Enregistrement confirmé ?"},"N":{"kind":"","label":"Reprendre plus tard la même édition"},"O":{"kind":"","label":"Conserver la saisie et permettre de réessayer · H01"},"P":{"kind":"?","label":"Édition encore en préparation ou maintenue ?"},"Q":{"kind":"","label":"Consulter l’édition et suivre le traitement"}},"edges":{"A":[["B",""]],"B":[["C",""]],"C":[["D",""]],"D":[["E","Construire le programme"],["F","Décider de la participation"],["G","Organiser le terrain"],["H","Montrer l’annonce ou ouvrir"],["I","Quitter pour reprendre"],["J","Modifier des engagements"],["K","Décaler ou annuler"],["L","Passer aux opérations"]],"E":[["C",""]],"F":[["C",""]],"G":[["C",""]],"H":[["C",""]],"J":[["C",""]],"I":[["M",""]],"M":[["N","Oui"],["O","Erreur"]],"O":[["I",""]],"N":[["C",""]],"K":[["P",""]],"P":[["C","Oui"],["Q","Annulée"]]}},"F01":{"title":"Partir de zéro, dupliquer ou revendiquer","start":"A","nodes":{"A":{"kind":"","label":"Identifier l’organisation porteuse et l’édition"},"B":{"kind":"?","label":"Même édition déjà référencée ?"},"C":{"kind":"?","label":"Partir d’une édition précédente ?"},"D":{"kind":"","label":"Reprendre la fiche existante"},"E":{"kind":"","label":"Déposer une demande avec identité et habilitation"},"F":{"kind":"?","label":"Décision de NEJRI"},"G":{"kind":"","label":"Présence non revendiquée, suivre le dossier"},"H":{"kind":"","label":"Voir le motif et compléter le dossier"},"I":{"kind":"","label":"Créer à partir de l’identité connue · H01"},"J":{"kind":"","label":"Sélectionner l’édition source et la série"},"K":{"kind":"","label":"Revalider paramètres repris, dates, lieux, tarifs et postes · H03"},"L":{"kind":"","label":"Vérifier droits du responsable et statut de l’organisation"},"M":{"kind":"?","label":"L’action demandée est-elle permise ?"},"N":{"kind":"","label":"Identifier les décisions restantes dans l’édition"},"O":{"kind":"","label":"Résoudre la demande et préciser le périmètre disponible · H04"},"P":{"kind":"","label":"Identifier la limite et revoir les droits ou l’offre · H04"},"Q":{"kind":"","label":"F00 · Point de reprise"}},"edges":{"A":[["B",""]],"B":[["C","Non"],["D","Oui, déjà contrôlée"],["E","Oui, non revendiquée"]],"E":[["F",""]],"F":[["G","En cours"],["H","Refus ou demande de preuve"],["D","Acceptée"]],"G":[["F",""]],"H":[["E",""]],"C":[["I","Nouvelle édition"],["J","Réutiliser"]],"J":[["K",""]],"D":[["L",""]],"I":[["L",""]],"K":[["L",""]],"L":[["M",""]],"M":[["N","Oui"],["O","Droit ou validation manquante"],["P","Limite d’offre"]],"O":[["L",""]],"P":[["L",""]],"N":[["Q",""]]}},"F02":{"title":"Structurer l’édition et tester la règle effective","start":"A","nodes":{"A":{"kind":"","label":"Sélectionner ou créer une course"},"B":{"kind":"?","label":"Quelle unité de participation ?"},"C":{"kind":"","label":"Poser identité, date, départ et check-in connus"},"D":{"kind":"","label":"Vérifier le format avancé et l’engagement unique · H15"},"X":{"kind":"","label":"Combinaison exclue · X01"},"E":{"kind":"?","label":"Combien de départs pour la course ?"},"F":{"kind":"","label":"Départ unique, aucun SAS à configurer"},"G":{"kind":"","label":"Définir les SAS, heures, accès et capacités"},"H":{"kind":"?","label":"Le niveau annoncé est-il une condition ?"},"I":{"kind":"","label":"Donner un repère de niveau"},"J":{"kind":"","label":"Préciser preuves et personnes éligibles"},"K":{"kind":"","label":"Passer en revue les règles effectives par portée"},"L":{"kind":"?","label":"Exception à la règle commune ?"},"M":{"kind":"","label":"Définir la règle locale et vérifier sa source"},"N":{"kind":"","label":"Conserver l’héritage"},"O":{"kind":"","label":"Éprouver un dossier, une catégorie et la filière de vérification · H07"},"P":{"kind":"?","label":"Quelles données de tracé sont disponibles ?"},"Q":{"kind":"","label":"Saisir les valeurs connues"},"R":{"kind":"","label":"Importer et vérifier les écarts · H05"},"S":{"kind":"","label":"Conserver les données confirmées et reprendre plus tard"},"T":{"kind":"?","label":"Certification annoncée ?"},"U":{"kind":"","label":"Joindre la preuve"},"V":{"kind":"","label":"Poursuivre sans certification"},"W":{"kind":"?","label":"Une autre course à préparer ?"},"Z":{"kind":"","label":"F00 · Point de reprise"}},"edges":{"A":[["B",""]],"B":[["C","Une course autonome"],["D","Une course à plusieurs étapes"],["X","Plusieurs inscriptions pour la même personne"]],"D":[["C","Format retenu"],["A","Format indisponible"]],"X":[["A",""]],"C":[["E",""]],"E":[["F","Un"],["G","Plusieurs"]],"G":[["H",""]],"H":[["I","Indicatif"],["J","Obligatoire"]],"I":[["K",""]],"J":[["K",""]],"F":[["K",""]],"K":[["L",""]],"L":[["M","Oui"],["N","Non"]],"M":[["O",""]],"N":[["O",""]],"O":[["P",""]],"P":[["Q","Valeurs manuelles disponibles"],["R","GPX disponible"],["S","Tracé à confirmer"]],"Q":[["T",""]],"R":[["T",""]],"S":[["T",""]],"T":[["U","Oui, preuve disponible"],["V","Non ou preuve manquante"]],"U":[["W",""]],"V":[["W",""]],"W":[["A","Oui"],["Z","Plus tard"]]}},"F03":{"title":"Définir l’accès et le canal par course","start":"A","nodes":{"A":{"kind":"","label":"Sélectionner une course et décider de son accès"},"B":{"kind":"?","label":"Participation avec dossier d’inscription ?"},"C":{"kind":"","label":"Prévoir consignes, accueil et comptage éventuel · H09"},"D":{"kind":"?","label":"Qui reçoit les inscriptions ?"},"E":{"kind":"","label":"Définir URL, disponibilité et autorité sur le registre · H08"},"F":{"kind":"?","label":"Accès public, privé ou places réservées ?"},"G":{"kind":"?","label":"Prix pour le coureur ?"},"H":{"kind":"","label":"Confirmer 0 DZD et préciser les frais de service · H06"},"I":{"kind":"","label":"Définir tarif, périodes et compte SATIM · H06 H07"},"J":{"kind":"?","label":"Comment la place est-elle donnée ?"},"K":{"kind":"","label":"Choisir paiement SATIM par le coureur ou prise en charge"},"L":{"kind":"","label":"Le coureur suit le parcours normal et les vérifications"},"M":{"kind":"","label":"Responsable ou superadmin saisit le cas et son financement"},"N":{"kind":"","label":"Contrôler quota, réserves, conditions et pièces applicables"},"O":{"kind":"","label":"Préparer le lien public et ses consignes"},"P":{"kind":"","label":"Préparer l’information d’accès libre"},"Q":{"kind":"","label":"Conserver la configuration du registre intégré"},"R":{"kind":"?","label":"Autre course, éventuellement avec un autre canal ?"},"S":{"kind":"","label":"F04 · Vérifier l’action publique par course"}},"edges":{"A":[["B",""]],"B":[["C","Non, accueil libre"],["D","Oui"]],"D":[["E","Organisateur externe"],["F","NEJRI"]],"F":[["G","Public possible"],["J","Accès nominatif ou places réservées"]],"G":[["H","Gratuit"],["I","Payant"]],"J":[["K","Invitation"],["M","Création manuelle"]],"K":[["L",""]],"H":[["N",""]],"I":[["N",""]],"L":[["N",""]],"M":[["N",""]],"E":[["O",""]],"C":[["P",""]],"N":[["Q",""]],"O":[["R",""]],"P":[["R",""]],"Q":[["R",""]],"R":[["A","Oui"],["S","Prêt à examiner"]]}},"F04":{"title":"Publier une annonce et ouvrir les accès","start":"A","nodes":{"A":{"kind":"","label":"Édition et courses, version de travail"},"B":{"kind":"?","label":"Quelle action engager maintenant ?"},"C":{"kind":"","label":"F00 · Brouillon et reprise"},"D":{"kind":"?","label":"Droits et minimum d’annonce atteints ? · H02 H04"},"H":{"kind":"?","label":"La visibilité nécessaire est-elle en place ? · H02"},"E":{"kind":"","label":"Indiquer la donnée ou le droit nécessaire à la publication"},"F":{"kind":"","label":"Vérifier le degré de certitude de la date et les informations exposées"},"G":{"kind":"","label":"Publier l’annonce, accès selon état de chaque course"},"I":{"kind":"?","label":"Canal et périmètre visés ?"},"J":{"kind":"?","label":"Destination et consignes fiables ? · H08"},"K":{"kind":"","label":"Activer le renvoi selon la disponibilité annoncée"},"L":{"kind":"","label":"Garder la course informative et corriger la destination"},"M":{"kind":"","label":"Rendre l’accès compréhensible, selon H09"},"N":{"kind":"?","label":"Conditions, prix et quota cohérents ?"},"O":{"kind":"","label":"Reprendre F02 ou F03 avec le réglage en cause"},"P":{"kind":"?","label":"Paiement public requis ?"},"Q":{"kind":"?","label":"Compte et service SATIM utilisables ? · H06"},"R":{"kind":"","label":"Différer l’ouverture payante et conserver l’annonce"},"S":{"kind":"?","label":"Fenêtre d’inscription et accès de ce public ?"},"T":{"kind":"","label":"Conserver la fenêtre prévue"},"U":{"kind":"","label":"Ouvrir l’accès public ou nominatif prévu"},"V":{"kind":"","label":"Revoir la fenêtre et les dossiers pendants avant de rouvrir · H10"},"X":{"kind":"","label":"Vérifier occupation et places réservées avant tout ajustement · H10"},"Y":{"kind":"","label":"Relire l’accès privé ou les conditions sans détourner les réserves"},"W":{"kind":"","label":"Relire ce que voit le coureur, puis examiner les autres courses"}},"edges":{"A":[["B",""]],"B":[["C","Sauvegarder"],["D","Publier l’annonce ou sa révision"],["H","Activer un accès"]],"D":[["E","Non"],["F","Oui"]],"E":[["A",""]],"F":[["G",""]],"G":[["B",""]],"H":[["D","Non"],["I","Oui"]],"I":[["J","Externe"],["M","Libre"],["N","Intégré"]],"J":[["K","Oui"],["L","Non"]],"N":[["O","Non"],["P","Oui"]],"P":[["Q","Oui"],["S","Non"]],"Q":[["R","Non"],["S","Oui"]],"S":[["T","Future"],["U","Active et places disponibles"],["V","Fermée"],["X","Complète"],["Y","Public non admissible"]],"O":[["A",""]],"R":[["A",""]],"T":[["S","À la prochaine échéance"]],"K":[["W",""]],"L":[["W",""]],"M":[["W",""]],"U":[["W",""]],"V":[["W",""]],"X":[["W",""]],"Y":[["W",""]],"W":[["B",""]]}},"F05":{"title":"Préparer Dossards, Staff et les postes de Jour J","start":"A","nodes":{"A":{"kind":"","label":"Préparer un lieu ou un poste pour l’édition"},"B":{"kind":"?","label":"Que faut-il organiser ?"},"C":{"kind":"?","label":"Session commune ou retraits répartis ?"},"D":{"kind":"","label":"Fixer lieu, créneaux et matériel pour tous"},"E":{"kind":"","label":"Relier lieux et créneaux aux populations, courses ou SAS"},"F":{"kind":"","label":"Préciser l’adresse, les consignes et le repère de carte si fiable"},"G":{"kind":"?","label":"Chaque groupe concerné a-t-il accès à un retrait ?"},"H":{"kind":"","label":"Ajuster populations ou clarifier le choix de session · H11"},"I":{"kind":"","label":"Vérifier matériel, procuration et pièces selon la politique · H11"},"J":{"kind":"","label":"Identifier missions et plages par poste"},"K":{"kind":"?","label":"Agent disponible et habilité dans le périmètre ?"},"L":{"kind":"","label":"Affecter événement et portée fine proposée · H12"},"M":{"kind":"","label":"Inviter, remplacer ou garder le poste vacant · H04 H12"},"N":{"kind":"","label":"Associer check-in, départ et suivi des résultats à la cible"},"O":{"kind":"","label":"Prévoir contacts et choix de rapprochement des résultats · H16"},"P":{"kind":"","label":"Revoir la couverture pour le poste ou la course sélectionnés"},"Q":{"kind":"?","label":"Manque-t-il une information pour l’action terrain envisagée ?"},"R":{"kind":"","label":"F00 · Reprendre la préparation ou F08 · Opérer"}},"edges":{"A":[["B",""]],"B":[["C","Dossards"],["J","Staff"],["N","Jour J"]],"C":[["D","Commun"],["E","Répartis"]],"D":[["F",""]],"E":[["F",""]],"F":[["G",""]],"G":[["H","Absence ou chevauchement"],["I","Couvert"]],"H":[["C",""]],"J":[["K",""]],"K":[["L","Oui"],["M","Non"]],"M":[["K","Réessayer"],["P","À compléter ultérieurement"]],"N":[["O",""]],"I":[["P",""]],"L":[["P",""]],"O":[["P",""]],"P":[["Q",""]],"Q":[["B","Oui"],["R","Non ou décision reportée"]]}},"F06":{"title":"Réviser, changer de canal, traiter une demande de transfert","start":"A","nodes":{"A":{"kind":"","label":"Choisir le changement et sa portée"},"B":{"kind":"?","label":"Quel changement ?"},"C":{"kind":"","label":"Calculer les effets sur chaque course ou SAS concerné"},"D":{"kind":"","label":"Identifier les autorités, dossiers, paiements et éventuels Pass"},"E":{"kind":"?","label":"Nouveau SAS ou autre course ?"},"F":{"kind":"","label":"Vérifier accès, capacité, dossard et conséquences terrain"},"G":{"kind":"","label":"Appliquer la politique autorisée, avec unicité et contrôle financier · H13 X01"},"H":{"kind":"?","label":"Version visible ou engagements existants ?"},"I":{"kind":"","label":"Reconfigurer, sauvegarder et recalculer les prérequis"},"J":{"kind":"","label":"Préparer la révision et relire les informations déjà exposées"},"K":{"kind":"","label":"Inventorier les dossiers commencés, confirmés, payés et déjà équipés"},"L":{"kind":"?","label":"Traitement et date d’effet définis pour chaque groupe ? · H13"},"M":{"kind":"","label":"Conserver les engagements et escalader la décision"},"N":{"kind":"","label":"Préserver la version visible et préparer la suite par dossier"},"O":{"kind":"?","label":"Le changement modifie-t-il le contenu public ?"},"P":{"kind":"","label":"Appliquer l’action autorisée et mettre à jour le périmètre touché"},"Q":{"kind":"?","label":"Contrôles de diffusion et de réouverture satisfaits ?"},"R":{"kind":"","label":"Diffuser la révision et informer les populations concernées"},"S":{"kind":"","label":"F04 · Revoir les accès et F05 · Réaligner les postes"}},"edges":{"A":[["B",""]],"B":[["C","Règle, prix, capacité ou consigne"],["D","Canal d’inscription"],["E","Demande d’une personne"]],"E":[["F","SAS de la même course"],["G","Autre course"]],"C":[["H",""]],"D":[["H",""]],"F":[["H",""]],"G":[["H",""]],"H":[["I","Brouillon seul"],["J","Visible, aucun engagement identifié"],["K","Engagements présents ou inconnus"]],"K":[["L",""]],"L":[["M","Non"],["N","Oui"]],"N":[["O",""]],"O":[["J","Oui"],["P","Dossier ou opération individuelle"]],"J":[["Q",""]],"Q":[["M","Non"],["R","Oui"]],"M":[["A","Après arbitrage"]],"R":[["S",""]],"I":[["S",""]],"P":[["S",""]]}},"F07":{"title":"Reporter, annuler ou réduire le périmètre","start":"A","nodes":{"A":{"kind":"","label":"Identifier le motif, la date et les courses concernées"},"B":{"kind":"?","label":"Quelle action engageante ?"},"C":{"kind":"","label":"Consigner l’ancienne date et rechercher le nouveau repère"},"D":{"kind":"?","label":"Nouvelle date établie ?"},"E":{"kind":"","label":"Préparer les dates mises à jour et les notifications"},"F":{"kind":"","label":"Définir le message provisoire et les accès applicables · H14"},"G":{"kind":"","label":"Confirmer état annulé et motif visible, arrêter les nouveaux accès"},"H":{"kind":"","label":"Isoler la course annulée et garder les autres courses actives · H14"},"I":{"kind":"","label":"Vérifier les options de réaffectation avant tout regroupement · H14"},"J":{"kind":"","label":"Identifier invitations, gratuités, paiements et source de chaque dossier"},"K":{"kind":"?","label":"Qui traite les dossiers ou transactions affectés ?"},"L":{"kind":"","label":"Suivre l’issue réelle et les exceptions autorisées"},"M":{"kind":"","label":"Coordonner les consignes et l’autorité de remboursement · H08 H14"},"N":{"kind":"","label":"Informer et traiter le statut ou la prise en charge applicable"},"O":{"kind":"","label":"Revoir inscriptions, retraits, dossards et horaires staff"},"P":{"kind":"","label":"Suivre les cas ouverts ou clôturés et conserver l’historique"},"Q":{"kind":"","label":"F04 et F05 · Revoir accès, avis aux personnes affectées et postes"},"R":{"kind":"","label":"Prévenir les participants, abonnés et équipes concernés"}},"edges":{"A":[["B",""]],"B":[["C","Report de l’édition"],["G","Annulation totale"],["H","Annulation d’une course"],["I","SAS indisponible"]],"C":[["D",""]],"D":[["E","Oui"],["F","Non"]],"G":[["J",""],["R",""]],"H":[["J",""],["Q",""]],"J":[["K",""]],"K":[["L","Flux SATIM applicable"],["M","Prestataire externe"],["N","Pas de transaction coureur"]],"E":[["O",""]],"F":[["O",""]],"I":[["O",""]],"L":[["P",""]],"M":[["P",""]],"N":[["P",""]],"O":[["Q",""]],"Q":[["R",""]]}},"F08":{"title":"Contrôler ce que la création rend opérable","start":"A","nodes":{"A":{"kind":"","label":"Sélectionner événement, course ou SAS et poste"},"B":{"kind":"?","label":"Quelle opération ?"},"C":{"kind":"","label":"Dossards · Identifier la personne ou le mandataire et la session"},"D":{"kind":"?","label":"Remise admissible et disponible ?"},"E":{"kind":"","label":"Enregistrer les éléments effectivement remis"},"F":{"kind":"","label":"Afficher le retrait déjà enregistré ou la raison de l’exception"},"G":{"kind":"","label":"Jour J · Vérifier habilitation, identité et départ ciblé"},"H":{"kind":"?","label":"Contrôle accepté ?"},"I":{"kind":"","label":"Enregistrer le passage au départ"},"J":{"kind":"","label":"Conserver le motif et orienter vers le poste, staff ou contact concerné"},"X":{"kind":"","label":"Vérifier si le passage a été enregistré avant de réessayer · H16"},"K":{"kind":"","label":"Vérifier la course ou le SAS cible et son état opérationnel"},"L":{"kind":"?","label":"Quel est l’état du départ pour cette cible ?"},"M":{"kind":"","label":"Enregistrer l’heure réelle de départ"},"N":{"kind":"","label":"Maintenir le statut et traiter l’obstacle éventuel"},"Y":{"kind":"","label":"Consulter l’heure enregistrée de ce départ"},"O":{"kind":"","label":"Saisir ou importer depuis la source préparée"},"P":{"kind":"?","label":"Résultats vérifiés dans le bon périmètre ?"},"Q":{"kind":"","label":"Corriger les identifiants, données ou statuts"},"R":{"kind":"","label":"Publier selon le flux et exporter selon le périmètre retenu · H16"},"S":{"kind":"","label":"Contacter la personne ou le poste dans le périmètre actif · H12 H16"},"T":{"kind":"","label":"Revenir à la vue de la cible"},"U":{"kind":"?","label":"Édition terminée sur le terrain ?"},"V":{"kind":"","label":"Vérifier résultats, accès staff et corrections encore permises · H16"},"W":{"kind":"","label":"F01 · Repartir de l’édition précédente"}},"edges":{"A":[["B",""]],"B":[["C","Remettre dossard ou matériel"],["G","Check-in au départ"],["K","Donner le départ"],["O","Résultats"],["S","Coordonner"]],"C":[["D",""]],"D":[["E","Oui"],["F","Non, par exemple double scan"]],"G":[["H",""]],"H":[["I","Oui"],["J","Non ou mauvais poste"],["X","Connexion incertaine"]],"K":[["L",""]],"L":[["M","Prêt, départ confirmé"],["N","Pas encore donné ou reporté"],["Y","Déjà parti"]],"O":[["P",""]],"P":[["Q","Non"],["R","Oui"]],"Q":[["P",""]],"E":[["T",""]],"F":[["T",""]],"I":[["T",""]],"J":[["T",""]],"X":[["T",""]],"M":[["T",""]],"N":[["T",""]],"Y":[["T",""]],"R":[["T",""]],"S":[["T",""]],"T":[["U",""]],"U":[["V","Oui, suivi restant"],["A","Opérations en cours"]],"V":[["O","Correction à traiter"],["W","Préparer la prochaine"]]}}},"questions":{"H01":"Quel minimum permet d’enregistrer une première ébauche, et que retrouve-t-on après sortie, interruption ou échec d’enregistrement ?","H02":"Que faut-il pour annoncer une édition avec mois ou plage, sans affiche, avant les parcours ou sans course finalisée ? Quelle visibilité est nécessaire pour activer un accès privé ?","H03":"Quels paramètres dupliquer et lesquels faire revalider ? Lors d’une revendication, quels liens, abonnements et éléments exposés sont conservés ?","H04":"Peut-on préparer un brouillon avant validation ? Quand une édition ou un agent consomme-t-il une limite et que peut-on faire sur les éditions engagées après expiration ou suspension ?","H05":"En cas de GPX tardif ou corrigé, quelle valeur reste effective si la distance ou le D+ calculé diffère du descriptif saisi ?","H06":"Quels frais s’appliquent à une inscription publique gratuite ? Qui confirme qu’un compte SATIM est utilisable et comment l’ouverture se comporte-t-elle si SATIM devient indisponible ?","H07":"En cas de catégories compatibles, qui arbitre ? Les prix de SAS sont-ils permis et, si oui, comment priment-ils sur catégorie et période ?","H08":"Redirection et hybride sont-ils retenus, avec quels services et quelle autorité sur les données ? Peut-on opérer retraits, résultats ou imports sur des dossiers externes et appliquer l’unicité intercanal ?","H09":"Pour une épreuve sans inscription obligatoire, quels participants peut-on compter, identifier ou classer ? Autorise-t-on une inscription facultative à la même épreuve ?","H10":"Comment fermer ou rouvrir une fenêtre avec des dossiers en cours, réduire un quota sous l’occupation, traiter les réserves inutilisées ou ajouter une course après publication ?","H11":"Quel lieu suffit à annoncer ou opérer un retrait ? Qui choisit entre plusieurs sessions compatibles et quelles pièces le personnel peut-il consulter ou capturer ?","H12":"Comment combiner portées course/SAS, missions, créneaux et habilitations ? Que devient un poste après révocation et quelles coordonnées sont visibles depuis ce poste ?","H13":"À partir de quel engagement encadrer ou interdire une bascule de canal ou de course ? Quels dossiers conservent la règle ou le tarif d’origine, et lesquels nécessitent une nouvelle acceptation ?","H14":"Comment publier un report sans date ferme ? Quelle politique après annulation d’une seule course, fermeture d’un SAS, retrait déjà effectué ou paiement externe ?","H15":"Une seule course à étapes peut-elle partager un engagement, un dossard et des classements par étape et cumulés ?","H16":"Comment enregistrer un départ et rapprocher résultats, export et contacts par course ou SAS ? Pendant une coupure, que montrent les postes et que peut-on reprendre ? Après clôture, qui peut corriger et republier un résultat ou consulter un export ?"}}</script>
+  <script>
+    'use strict';
+    const data = JSON.parse(document.querySelector('#reference-data').textContent);
+    const families = {
+      ORG: 'Préparation',
+      FMT: 'Courses et SAS',
+      INS: 'Inscriptions',
+      OPS: 'Terrain et staff',
+      VIE: 'Évolutions'
+    };
+    const statuses = { C: 'Compatible', H: 'À valider', X: 'Avec exclusion' };
+    const summaries = {
+      'ORG-01': ['Je connais le nom et la distance, le reste viendra après la réunion.', 'Lancer une première édition', 'Garder date, lieu et visuels à compléter', 'Reprendre le brouillon enregistré', 'À préciser · le minimum nécessaire pour sauvegarder.'],
+      'ORG-02': ['Je veux annoncer le retour du semi même si sa date et son prix restent provisoires.', 'Donner un mois ou une période', 'Choisir les informations déjà fiables', 'Publier l’annonce et ouvrir plus tard', 'À préciser · ce qui suffit à publier, avec ou sans affiche.'],
+      'ORG-03': ['Je repars de l’édition précédente. Le 10 km et le lieu du retrait changent.', 'Choisir une édition source', 'Relire les dates, tarifs et postes repris', 'Créer une nouvelle édition dans la série', 'Les dossiers et résultats restent attachés à leur édition d’origine.'],
+      'ORG-04': ['Les coureurs connaissent déjà ma course sur NEJRI. Je veux reprendre sa fiche.', 'Retrouver l’édition référencée', 'Faire vérifier le droit de représentation', 'Relire la fiche après la reprise', 'À préciser · le devenir des liens publics et des abonnés.'],
+      'ORG-05': ['Je dois avancer alors que mon organisation attend sa validation ou atteint une limite.', 'Identifier l’action souhaitée', 'Vérifier les droits et la limite en cause', 'Résoudre le blocage et reprendre', 'À préciser · les opérations possibles avant validation ou après expiration.'],
+      'FMT-01': ['Le 10 km part une fois le samedi. Le semi a trois SAS le dimanche.', 'Créer des épreuves indépendantes', 'Choisir les horaires et les départs de chacune', 'Vérifier les postes et lieux partagés', 'Les réglages du semi restent propres à ses départs.'],
+      'FMT-02': ['Je veux deux SAS publics et une vague privée pour les élites.', 'Définir les groupes de départ', 'Choisir accès, capacités et preuves', 'Vérifier les places et les consignes par SAS', 'Un SAS privé ne se sélectionne pas directement par le public.'],
+      'FMT-03': ['J’ai la distance et le départ. Le tracé GPX viendra après la reconnaissance.', 'Saisir les données connues', 'Compléter ou rapprocher le GPX plus tard', 'Joindre une preuve pour annoncer une certification', 'Distinguer une donnée inconnue, estimée et confirmée.'],
+      'FMT-04': ['Le 50 km impose une preuve et du matériel. Le 12 km a d’autres conditions.', 'Préparer un règlement commun', 'Définir les exceptions par course ou SAS', 'Tester ce que voit un coureur', 'Le système calcule quand un contrôle humain est nécessaire.'],
+      'FMT-05': ['Je prépare trois étapes en deux jours avec un dossard et un classement cumulé.', 'Identifier l’unité de participation', 'Vérifier le support d’une course à étapes', 'Préparer les départs et le classement', 'Un coureur participe à une seule course par événement. Le format à étapes reste à cadrer.'],
+      'INS-01': ['La commune finance le 10 km. Les coureurs s’inscrivent gratuitement.', 'Choisir une inscription intégrée', 'Définir le quota et les données demandées', 'Ouvrir à 0 DZD pour le coureur', 'Le dossier, la confirmation et le suivi terrain existent toujours.'],
+      'INS-02': ['Je veux ouvrir le semi payant et appliquer un premier tarif réduit.', 'Choisir un compte SATIM', 'Définir le calendrier des tarifs', 'Ouvrir quand le paiement est disponible', 'Une annonce peut être visible avant l’ouverture payante.'],
+      'INS-03': ['Ma fédération reçoit déjà les inscriptions. Je veux rendre la course visible sur NEJRI.', 'Choisir une destination externe', 'Vérifier qui gère places et paiements', 'Activer le renvoi s’il est retenu', 'Le périmètre historique de redirection pure ne fournit pas de Pass NEJRI.'],
+      'INS-04': ['Mon 10 km s’inscrit sur NEJRI et le semi sur le portail de la ligue.', 'Définir le canal de chaque course', 'Identifier qui tient chaque registre', 'Coordonner l’accueil et les retraits', 'À préciser · ce que les deux registres peuvent partager.'],
+      'INS-05': ['Je réserve des places à mon partenaire et je saisis quelques cas particuliers.', 'Fixer le nombre de places réservées', 'Inviter ou saisir un dossier manuellement', 'Préciser qui paie et qui valide', 'Une invitation conserve les vérifications du parcours normal.'],
+      'INS-06': ['Je propose une marche ouverte au quartier à côté du 10 km.', 'Définir l’accès sans inscription', 'Préparer les consignes d’accueil', 'Préciser les possibilités de comptage', 'À préciser · la liste et les résultats éventuels des participants sans dossier.'],
+      'INS-07': ['Le portail de mon partenaire tombe à l’eau. Des coureurs ont peut-être déjà payé.', 'Identifier les dossiers et paiements qui existent', 'Attribuer un gestionnaire à chaque dossier', 'Réviser le canal avant de rouvrir', 'Un changement de canal doit préserver les engagements et leur historique.'],
+      'INS-08': ['J’ouvre le 10 km dès maintenant. Le semi attend son autorisation de départ.', 'Fixer les fenêtres et places par périmètre', 'Prévoir réserves et capacité publique', 'Ouvrir, fermer ou rouvrir la bonne course', 'Un événement publié peut réunir des courses ouvertes, à venir et complètes.'],
+      'OPS-01': ['Le retrait des dossards et le contrôle du départ se font le même matin.', 'Fixer la session et le guichet', 'Enregistrer le dossard réellement remis', 'Enregistrer le check-in au poste de départ', 'Un coureur peut retirer son dossard et être absent au départ.'],
+      'OPS-02': ['Les coureurs retirent dans deux lieux et les élites récupèrent une puce.', 'Définir lieux, créneaux et populations', 'Prévoir matériel, accès et pièces nécessaires', 'Vérifier que tous les groupes sont couverts', 'Une adresse exploitable est utile dès que le coureur doit s’orienter.'],
+      'OPS-03': ['Lina tient le retrait vendredi puis le SAS B dimanche. Un agent annule.', 'Lister missions et postes', 'Vérifier habilitations et périmètres', 'Affecter ou remplacer depuis le poste', 'Les affectations au niveau course ou SAS restent à valider.'],
+      'OPS-04': ['Mon semi utilise un chronométreur. Pour le petit trail, le club saisit les temps.', 'Associer une source à chaque course', 'Relier dossards, départs et résultats', 'Vérifier les données avant de publier', 'Le départ, le check-in et les temps restent accessibles séparément.'],
+      'VIE-01': ['La mairie réduit la capacité alors que des coureurs ont déjà payé.', 'Identifier la règle et la portée touchées', 'Vérifier les dossiers déjà engagés', 'Préparer puis diffuser la révision', 'La version visible reste disponible pendant la préparation.'],
+      'VIE-02': ['Je dois décaler la course. Des dossards sont remis et la nouvelle date manque.', 'Conserver l’ancienne date dans l’historique', 'Préparer les nouvelles consignes', 'Réviser accès, retraits et horaires staff', 'À préciser · l’avis public et les inscriptions lorsque la date reste inconnue.'],
+      'VIE-03': ['J’annule toute l’édition avec des inscrits gratuits, invités et payants.', 'Confirmer le motif et fermer les accès', 'Prévenir les personnes concernées', 'Suivre les remboursements par dossier', 'Le statut annulé et l’avancement du remboursement sont distincts.'],
+      'VIE-04': ['J’annule le trail de montagne, mais le 12 km reste possible.', 'Isoler la course ou le SAS touché', 'Vérifier places, dossards et postes', 'Maintenir les autres opérations', 'À préciser · les remboursements partiels et la fusion éventuelle de SAS.'],
+      'VIE-05': ['Une participante du semi a payé et demande à courir le 10 km.', 'Distinguer changement de SAS et de course', 'Vérifier l’éligibilité, la place et le paiement', 'Appliquer la politique autorisée au dossier', 'Deux participations à la même édition sont incompatibles.'],
+      'VIE-06': ['La course est finie. Je dois corriger un temps et préparer la prochaine édition.', 'Vérifier résultats et exports', 'Revoir les accès du staff', 'Réutiliser les paramètres utiles', 'La clôture terrain, les corrections et la préparation suivante ont leurs propres échéances.']
+    };
+    const byId = new Map(data.scenarios.map(scenario => [scenario.id, scenario]));
+    const get = id => document.getElementById(id);
+    const surface = get('surface');
+    const search = get('search');
+    const status = get('status');
+    const caseList = get('case-list');
+    const openingId = location.hash.slice(1).toUpperCase();
+    let activeId = byId.has(openingId) ? openingId : data.scenarios[0].id;
+    let family = '';
+    let view = 'case';
+    let visible = [];
+    let route = [startOf('F00')];
+
+    function el(tag, content, className) {
+      const node = document.createElement(tag);
+      if (content !== undefined) node.textContent = content;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function button(text, action, className = 'btn') {
+      const node = el('button', text, className);
+      node.type = 'button';
+      node.addEventListener('click', action);
+      return node;
+    }
+
+    function normalize(text) {
+      return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+    }
+
+    function startOf(flow) {
+      return { flow, node: data.flows[flow].start, via: '' };
+    }
+
+    function startRoute(flow, focus = true) {
+      route = [startOf(flow)];
+      setView('flow', focus);
+    }
+
+    function focusHeading() {
+      const heading = surface.querySelector('h2');
+      if (!heading) return;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'nearest' });
+    }
+
+    function setView(next, focus = false) {
+      view = next;
+      get('case-view').setAttribute('aria-pressed', view === 'case');
+      get('flow-view').setAttribute('aria-pressed', view === 'flow');
+      renderSurface();
+      if (focus) focusHeading();
+    }
+
+    function setActive(id, focus = false) {
+      activeId = id;
+      const scenario = byId.get(id);
+      route = [startOf(scenario.flows[0])];
+      history.replaceState(null, '', '#' + id);
+      markSelection();
+      setView('case', focus);
+    }
+
+    function markSelection() {
+      let selected;
+      caseList.querySelectorAll('[data-case]').forEach(node => {
+        if (node.dataset.case === activeId) {
+          node.setAttribute('aria-current', 'true');
+          selected = node;
+        } else node.removeAttribute('aria-current');
+      });
+      if (selected) {
+        const top = selected.offsetTop;
+        const bottom = top + selected.offsetHeight;
+        if (top < caseList.scrollTop) caseList.scrollTop = top;
+        else if (bottom > caseList.scrollTop + caseList.clientHeight) caseList.scrollTop = bottom - caseList.clientHeight;
+      }
+      const position = visible.findIndex(scenario => scenario.id === activeId);
+      get('case-position').textContent = position < 0 ? '' : (position + 1) + ' / ' + visible.length;
+    }
+
+    function applyFilters() {
+      const query = normalize(search.value.trim());
+      visible = data.scenarios.filter(scenario =>
+        (!family || scenario.family === family) &&
+        (!status.value || scenario.status.includes(status.value)) &&
+        (!query || scenario.search.includes(query))
+      );
+      get('matching').textContent = visible.length + (visible.length === 1 ? ' résultat' : ' résultats');
+      caseList.replaceChildren();
+      for (const scenario of visible) {
+        const item = el('li');
+        const control = button('', () => setActive(scenario.id, true), 'case-button');
+        control.dataset.case = scenario.id;
+        control.append(el('small', scenario.id), el('span', scenario.title));
+        item.append(control);
+        caseList.append(item);
+      }
+      if (!visible.length) {
+        const empty = el('li', 'Aucun scénario ne correspond.', 'empty');
+        empty.append(button('Réinitialiser les filtres', () => {
+          search.value = '';
+          status.value = '';
+          chooseFamily('');
+          search.focus();
+        }));
+        caseList.append(empty);
+      }
+      if (visible.length && !visible.some(scenario => scenario.id === activeId)) setActive(visible[0].id);
+      else {
+        markSelection();
+        renderSurface();
+      }
+    }
+
+    function chooseFamily(key) {
+      family = key;
+      get('all').setAttribute('aria-pressed', !family);
+      get('families').querySelectorAll('[data-family]').forEach(node => {
+        node.setAttribute('aria-pressed', node.dataset.family === family);
+      });
+      applyFilters();
+    }
+
+    function renderSurface() {
+      surface.replaceChildren();
+      const content = el('div', undefined, 'arrive');
+      surface.append(content);
+      if (view === 'flow') {
+        renderFlow(content);
+        return;
+      }
+      if (!visible.length) {
+        content.append(el('h2', 'Aucun scénario à afficher'));
+        return;
+      }
+      renderCase(content, byId.get(activeId));
+    }
+
+    function renderCase(content, scenario) {
+      const [setup, initial, decision, outcome, takeaway] = summaries[scenario.id];
+      const context = el('div', undefined, 'case-context');
+      context.append(el('span', families[scenario.family] + ' · ' + scenario.id, 'mono'));
+      for (const code of scenario.status) context.append(el('span', statuses[code], 'tag'));
+      content.append(context, el('h2', scenario.title), el('p', setup, 'lead'));
+      const steps = el('ol', undefined, 'mini-flow');
+      const stepText = [['Je commence', initial], ['Je décide', decision], ['Je poursuis', outcome]];
+      for (const [label, value] of stepText) {
+        const item = el('li');
+        item.append(el('strong', label), document.createTextNode(value));
+        steps.append(item);
+      }
+      content.append(steps, el('p', takeaway, 'lead'));
+
+      const details = el('details');
+      details.append(el('summary', 'Voir le scénario complet'));
+      for (const [label, text] of scenario.detail) {
+        const paragraph = el('p');
+        paragraph.append(el('strong', label + ' '), document.createTextNode(text));
+        details.append(paragraph);
+      }
+      const flowLinks = el('div', undefined, 'flow-links');
+      for (const id of scenario.flows) {
+        flowLinks.append(button(id + ' · ' + data.flows[id].title, () => startRoute(id)));
+      }
+      details.append(flowLinks);
+      content.append(details);
+
+      const position = visible.findIndex(item => item.id === scenario.id);
+      const pagination = el('div', undefined, 'pagination');
+      const previous = button('← Précédent', () => setActive(visible[position - 1].id, true));
+      const next = button('Suivant →', () => setActive(visible[position + 1].id, true));
+      previous.disabled = position <= 0;
+      next.disabled = position >= visible.length - 1;
+      pagination.append(previous, next);
+      const actions = el('div', undefined, 'actions');
+      actions.append(
+        button('Suivre le parcours →', () => startRoute(scenario.flows[0]), 'btn primary'),
+        pagination
+      );
+      content.append(actions);
+    }
+
+    function renderFlow(content) {
+      const current = route.at(-1);
+      const flow = data.flows[current.flow];
+      const node = flow.nodes[current.node];
+      const controls = el('div', undefined, 'flow-controls');
+      const selector = el('select', undefined, 'flow-select');
+      selector.setAttribute('aria-label', 'Choisir un parcours');
+      for (const [id, value] of Object.entries(data.flows)) {
+        const option = el('option', id + ' · ' + value.title);
+        option.value = id;
+        selector.add(option);
+      }
+      selector.value = current.flow;
+      selector.addEventListener('change', () => startRoute(selector.value));
+      controls.append(selector, el('span', 'Étape ' + route.length, 'flow-counter'));
+      content.append(controls);
+
+      const visited = route.slice(1).filter(step => step.via).slice(-3);
+      if (visited.length) {
+        const trail = el('ol', undefined, 'trail');
+        trail.setAttribute('aria-label', 'Derniers choix');
+        for (const step of visited) trail.append(el('li', step.via));
+        content.append(trail);
+      }
+
+      const card = el('div', undefined, 'node');
+      card.append(el('span', current.flow + ' · ' + (node.kind === '?' ? 'Décision' : 'Action'), 'mono'), el('h2', node.label));
+      content.append(card);
+      const outgoing = flow.edges[current.node] || [];
+      const choices = el('ul', undefined, 'choices');
+      for (const [target, label] of outgoing) {
+        const destination = flow.nodes[target];
+        const item = el('li');
+        const choice = button('', () => moveTo(current.flow, target, label), 'choose');
+        const description = el('div');
+        if (label) description.append(el('strong', label));
+        description.append(el(label ? 'span' : 'strong', destination.label));
+        const arrow = el('span', '→');
+        arrow.setAttribute('aria-hidden', 'true');
+        choice.append(description, arrow);
+        item.append(choice);
+        choices.append(item);
+      }
+      const crossFlows = [...new Set(node.label.match(/\bF\d{2}\b/g) || [])]
+        .filter(id => id !== current.flow && data.flows[id]);
+      for (const id of crossFlows) {
+        const item = el('li');
+        const choice = button('', () => moveTo(id, data.flows[id].start, id), 'choose');
+        choice.append(el('strong', 'Ouvrir ' + id + ' · ' + data.flows[id].title), el('span', '↗'));
+        item.append(choice);
+        choices.append(item);
+      }
+      if (choices.children.length) content.append(choices);
+      else content.append(el('p', 'Fin de cette branche.', 'lead'));
+
+      const related = [...new Set(node.label.match(/\bH\d{2}\b/g) || [])].filter(id => data.questions[id]);
+      if (related.length) {
+        const notes = el('details');
+        notes.append(el('summary', 'Questions à valider pour cette étape'));
+        const points = el('ul', undefined, 'point-list');
+        for (const id of related) points.append(el('li', id + ' · ' + data.questions[id]));
+        notes.append(points);
+        content.append(notes);
+      }
+
+      const actions = el('div', undefined, 'actions');
+      const back = button('← Retour d’une étape', () => {
+        route.pop();
+        setView('flow', true);
+      });
+      back.disabled = route.length === 1;
+      actions.append(back, button('Recommencer', () => startRoute(route[0].flow)));
+      content.append(actions);
+    }
+
+    function moveTo(flow, node, via) {
+      route.push({ flow, node, via });
+      setView('flow', true);
+    }
+
+    for (const [key, label] of Object.entries(families)) {
+      const count = data.scenarios.filter(scenario => scenario.family === key).length;
+      const control = button('', () => chooseFamily(family === key ? '' : key), 'family');
+      control.dataset.family = key;
+      control.setAttribute('aria-pressed', 'false');
+      control.setAttribute('aria-label', label + ' · ' + count + ' scénarios');
+      control.append(el('b', String(count)), el('span', label));
+      get('families').append(control);
+    }
+    for (const scenario of data.scenarios) {
+      scenario.search = normalize([scenario.id, scenario.title, summaries[scenario.id].join(' '), ...scenario.detail.flat()].join(' '));
+    }
+    get('overview-count').textContent = data.scenarios.length + ' scénarios · ' + Object.keys(data.flows).length + ' parcours';
+    get('case-view').addEventListener('click', () => setView('case'));
+    get('flow-view').addEventListener('click', () => setView('flow'));
+    get('all').addEventListener('click', () => chooseFamily(''));
+    search.addEventListener('input', applyFilters);
+    status.addEventListener('change', applyFilters);
+    route = [startOf(byId.get(activeId).flows[0])];
+    applyFilters();
+  </script>
+</body>
+</html>

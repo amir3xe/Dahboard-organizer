@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<!-- Copie noir et blanc de Workflow-Stitch/originaux/36.html. L'original n'est pas modifie. -->
+
+<html lang="fr"><head><meta charset="utf-8"/><title>Semi-Marathon 21.1 km — Paramétrage et Flux Opérationnel — copie noir &amp; blanc | Nejri</title><meta name="description" content="Copie noir et blanc de originaux/36.html"/><link rel="icon" href="data:,"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.neo-raised{box-shadow:6px 6px 14px rgba(0,0,0,0.07),-6px -6px 14px rgba(255,255,255,0.7);}.neo-raised-sm{box-shadow:4px 4px 8px rgba(0,0,0,0.06),-4px -4px 8px rgba(255,255,255,0.65);}.neo-inset{box-shadow:inset 3px 3px 6px rgba(0,0,0,0.06),inset -3px -3px 6px rgba(255,255,255,0.6);}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-fixed-variant": "#505050","surface-container": "#ececec","tertiary": "#505050","on-secondary": "#ffffff","on-tertiary-container": "#181818","surface-container-low": "#f2f2f2","primary-fixed-dim": "#d6d6d6","on-primary-container": "#181818","on-tertiary-fixed": "#181818","secondary-fixed-dim": "#d6d6d6","secondary-container": "#e8e8e8","on-secondary-fixed": "#181818","inverse-primary": "#d6d6d6","tertiary-container": "#e8e8e8","surface": "#f7f7f7","error-container": "#ededed","outline-variant": "#d6d6d6","surface-dim": "#e8e8e8","inverse-surface": "#181818","surface-container-highest": "#e4e4e4","primary-fixed": "#e8e8e8","background": "#f7f7f7","on-secondary-container": "#505050","on-background": "#181818","tertiary-fixed-dim": "#d6d6d6","surface-container-high": "#eeeeee","on-tertiary": "#ffffff","on-surface": "#181818","on-primary": "#ffffff","tertiary-fixed": "#f0f0f0","on-surface-variant": "#505050","on-primary-fixed": "#181818","primary": "#181818","outline": "#737373","on-primary-fixed-variant": "#505050","surface-variant": "#ededed","surface-tint": "#181818","secondary-fixed": "#e8e8e8","primary-container": "#e8e8e8","inverse-on-surface": "#f7f7f7","secondary": "#505050","surface-bright": "#ffffff","on-error": "#ffffff","error": "#181818","on-error-container": "#181818","on-secondary-fixed-variant": "#505050","surface-container-lowest": "#ffffff",slate:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},gray:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},zinc:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},neutral:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},stone:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},red:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},orange:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},amber:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},yellow:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},lime:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},green:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},emerald:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},teal:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},cyan:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},sky:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},blue:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},indigo:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},violet:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},purple:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},fuchsia:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},pink:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},rose:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"}},borderRadius:{"DEFAULT":"0.5rem","lg":"1rem","xl":"1.5rem","full":"9999px"},spacing:{},fontFamily:{headline:["Segoe UI"],display:["Segoe UI"],body:["Segoe UI"],label:["Segoe UI"]},fontSize:{}}}}</script><style id="nb-overrides">
+/* Couche N&B appliquee apres Tailwind : surfaces plates, aucune couleur. */
+html,body{max-width:100%}
+body{font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.neo-raised,.neo-raised-sm{box-shadow:none!important;border:1px solid #d6d6d6!important;background-color:#ffffff!important}
+.neo-inset{box-shadow:none!important}
+[class*="shadow-"]{box-shadow:none!important}
+[class*="brightness-"] , [class*="hover\:brightness"]{filter:none!important}
+.animate-pulse,.animate-ping,.animate-bounce{animation:none!important}
+.rounded-3xl,.rounded-2xl{border-radius:10px!important}
+:focus-visible{outline:2px solid #181818;outline-offset:2px}
+input[type="checkbox"],input[type="radio"],input[type="range"],progress{accent-color:#181818}
+::selection{background:#d6d6d6;color:#181818}
+[class*="bg-error-container"]{border-inline-start:3px solid #181818!important}
+[class*="bg-amber-500/10"],[class*="bg-amber-100"]{border-inline-start:3px dashed #505050!important}
+.text-\[9px\]{font-size:10px!important}.text-\[10px\]{font-size:11px!important}.text-\[11px\]{font-size:12px!important}
+.nb-badge{position:fixed;left:14px;bottom:14px;z-index:60;display:none;gap:8px;align-items:center;padding:7px 10px;border:1px solid #d6d6d6;border-radius:8px;background:#ffffff;color:#505050;font:600 11px/1 "Segoe UI",Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.nb-badge a{color:#181818;text-decoration:none}.nb-badge a:hover{text-decoration:underline}
+@media (min-width:1024px){.nb-badge{display:flex}}
+@media (max-width:1024px){
+aside.fixed{position:static!important;width:100%!important;height:auto!important;padding:16px!important}
+.pl-72{padding-left:0!important}
+header.fixed{position:static!important;left:auto!important;right:auto!important;height:auto!important;flex-wrap:wrap;gap:10px;padding:12px 16px!important}
+main.pt-16{padding-top:0!important;padding-left:16px!important;padding-right:16px!important}
+nav[data-active-classes]{flex-direction:row!important;flex-wrap:wrap;gap:4px!important}
+nav[data-active-classes] a{white-space:nowrap}
+}
+</style>
+</head><body class="bg-surface font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface flex flex-col justify-between z-40 select-none"><div class="flex flex-col h-full"><div class="p-6 pb-4"><div class="flex items-center gap-3.5 mb-6"><div class="w-11 h-11 rounded-2xl bg-surface neo-raised flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[24px]">directions_run</span></div><div><span class="font-headline font-bold text-lg tracking-tight text-on-surface block leading-none">CourseDZ</span><span class="text-[11px] font-semibold text-primary uppercase tracking-widest">Organizer Space</span></div></div><div class="p-3.5 rounded-2xl bg-surface neo-raised flex flex-col gap-2.5"><div class="flex items-center justify-between text-xs font-semibold text-on-surface-variant"><span>Événement Actif</span><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span></div><div class="flex items-center justify-between"><span class="text-xs font-bold text-on-surface truncate pr-2">Semi-Marathon des Zianides</span><span class="material-symbols-outlined text-secondary text-[18px]">expand_more</span></div><a class="inline-flex items-center gap-1.5 text-[11px] font-medium text-secondary hover:text-primary transition-colors pt-1" data-path="espace-global" href="#"><span class="material-symbols-outlined text-[14px]">arrow_back</span><span>Tous les événements</span></a></div></div><div class="flex-1 overflow-y-auto px-4 py-2 space-y-1"><nav class="space-y-1.5" data-active-classes="neo-inset text-primary font-semibold"><a class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" data-path="vue-densemble" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Vue d'ensemble</span></a><a class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" data-path="epreuves-parcours" href="#"><span class="material-symbols-outlined text-[20px]">route</span><span>Épreuves &amp; Parcours</span></a><a class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" data-path="inscriptions-dossiers" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span>Inscriptions &amp; Dossiers</span></a><a class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" data-path="retrait-dossards-logistique" href="#"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>Retrait Dossards &amp; Logistique</span></a><a class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" data-path="recompenses-dotations" href="#"><span class="material-symbols-outlined text-[20px]">military_tech</span><span>Récompenses &amp; Dotations</span></a><a class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" data-path="equipe-benevoles" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Équipe &amp; Bénévoles</span></a><a class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" data-path="jour-j-scan" href="#"><span class="material-symbols-outlined text-[20px]">qr_code_scanner</span><span>Jour J &amp; Scan</span></a><a class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" data-path="resultats-chrono" href="#"><span class="material-symbols-outlined text-[20px]">timer</span><span>Résultats &amp; Chrono</span></a><a class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" data-path="finances-payout" href="#"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span>Finances &amp; Payout</span></a></nav></div><div class="p-4 mx-4 mb-5 rounded-2xl bg-surface neo-raised flex flex-col gap-3"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span></span><span class="text-[11px] font-semibold text-on-surface">Édition en direct</span></div><span class="text-[11px] font-bold text-primary px-2 py-0.5 rounded-full bg-surface neo-inset">J-42</span></div><div class="pt-2 flex items-center justify-between text-xs text-on-surface-variant"><a class="inline-flex items-center gap-1.5 hover:text-primary transition-colors text-[11px] font-medium" data-path="centre-daide" href="#"><span class="material-symbols-outlined text-[15px]">headset_mic</span><span>Support DZ</span></a><span class="text-[10px] text-secondary">v2.4</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface/90 backdrop-blur-xl z-30 px-8 flex items-center justify-between"><div class="flex items-center gap-6 flex-1 max-w-xl"><div class="flex items-center gap-2 text-xs"><span class="font-medium text-on-surface-variant">Organisateur</span><span class="text-secondary">/</span><div class="px-3 py-1.5 rounded-xl bg-surface neo-raised-sm flex items-center gap-2 cursor-pointer"><span class="font-semibold text-on-surface text-xs">Semi-Marathon des Zianides 2026</span><span class="material-symbols-outlined text-secondary text-[16px]">unfold_more</span></div></div><div class="flex-1 relative"><div class="flex items-center w-full rounded-xl bg-surface neo-inset px-3.5 py-2"><span class="material-symbols-outlined text-secondary text-[18px] mr-2.5">search</span><input class="bg-transparent border-0 outline-none w-full text-xs text-on-surface placeholder:text-on-surface-variant font-medium" placeholder="Rechercher dossard, coureur, bénévole..." type="text"/></div></div></div><div class="flex items-center gap-4"><a class="h-10 px-3.5 rounded-xl bg-surface neo-raised-sm flex items-center gap-2 text-xs font-semibold text-on-surface-variant hover:text-primary transition-all" data-path="aide-rapide" href="#"><span class="material-symbols-outlined text-[18px]">help</span><span class="hidden xl:inline">Guide Organisateur</span></a><button class="relative w-10 h-10 rounded-xl bg-surface neo-raised-sm flex items-center justify-center text-on-surface-variant hover:text-primary transition-all"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span></button><div class="h-8 w-[1px] bg-surface-container mx-1"></div><div class="flex items-center gap-3 pl-1"><div class="flex flex-col text-right"><span class="text-xs font-bold text-on-surface leading-tight">Rachid B.</span><span class="text-[10px] font-medium text-on-surface-variant leading-tight">Directeur de Course</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center neo-raised-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 px-8 pb-12 bg-surface"><div class="flex flex-col w-full space-y-8">
+<!-- 1. Fil d'Ariane Dynamique & Statut Global -->
+<section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex items-center flex-wrap gap-2 text-xs font-medium text-on-surface-variant">
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface neo-raised-sm hover:text-primary transition-all" data-path="vue-densemble" href="#">
+<span class="material-symbols-outlined text-[16px] text-primary">arrow_back</span>
+<span class="text-on-surface font-semibold">Semi-Marathon des Zianides 2026</span>
+</a>
+<span class="material-symbols-outlined text-[14px] text-secondary">chevron_right</span>
+<span class="px-2.5 py-1 rounded-lg text-secondary">Courses &amp; Épreuves</span>
+<span class="material-symbols-outlined text-[14px] text-secondary">chevron_right</span>
+<!-- Dropdown Sélecteur d'Épreuve -->
+<div class="relative inline-block" id="dropdown-course-container">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface neo-raised text-primary font-semibold text-xs transition-all hover:text-on-primary-fixed-variant" id="course-switcher-btn" type="button">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>Semi-Marathon 21.1 km (Chrono FFA)</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<div class="hidden absolute left-0 mt-2 w-72 rounded-2xl bg-surface neo-raised p-2 z-20 space-y-1" id="course-dropdown-menu">
+<a class="flex items-center justify-between px-3 py-2 rounded-xl bg-surface neo-inset text-primary font-semibold text-xs" href="#">
+<span>Semi-Marathon 21.1 km</span>
+<span class="text-[10px] px-1.5 py-0.5 rounded bg-surface neo-raised text-primary">Actif</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-surface-container text-on-surface-variant text-xs transition-colors" href="#">
+<span>10 km Foulée Populaire</span>
+<span class="text-[10px] text-secondary">Sans SAS</span>
+</a>
+<div class="h-[1px] bg-surface-container my-1"></div>
+<button class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-primary hover:bg-surface-container text-xs font-semibold transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<span>Ajouter une nouvelle course</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Badge État Opérationnel -->
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-surface neo-raised-sm">
+<span class="flex h-2.5 w-2.5 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-60"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+</span>
+<span class="text-xs font-medium text-on-surface">Épreuve Active</span>
+<span class="text-secondary text-[10px] font-bold">•</span>
+<span class="text-xs font-semibold text-primary">Inscriptions 85%</span>
+<span class="text-secondary text-[10px] font-bold">•</span>
+<span class="text-xs text-on-surface-variant">2 SAS configurés</span>
+</div>
+</div>
+</section>
+<!-- 2. Barre d'Onglets Contextuels (Continuité Shell) -->
+<section class="overflow-x-auto pb-1">
+<div class="flex items-center gap-2 min-w-max p-1.5 rounded-2xl bg-surface neo-inset text-xs">
+<a class="px-4 py-2 rounded-xl font-medium text-on-surface-variant hover:text-on-surface transition-all" data-path="vue-densemble" href="#">Vue d'ensemble</a>
+<a class="px-4 py-2 rounded-xl font-semibold bg-surface neo-raised text-primary" data-path="epreuves-parcours" href="#">Épreuves &amp; Parcours (Actif)</a>
+<a class="px-4 py-2 rounded-xl font-medium text-on-surface-variant hover:text-on-surface transition-all" data-path="inscriptions-dossiers" href="#">Inscriptions &amp; Dossiers</a>
+<a class="px-4 py-2 rounded-xl font-medium text-on-surface-variant hover:text-on-surface transition-all" data-path="retrait-dossards-logistique" href="#">Retrait Dossards &amp; SAS</a>
+<a class="px-4 py-2 rounded-xl font-medium text-on-surface-variant hover:text-on-surface transition-all" data-path="recompenses-dotations" href="#">Récompenses &amp; Primes</a>
+<a class="px-4 py-2 rounded-xl font-medium text-on-surface-variant hover:text-on-surface transition-all" data-path="equipe-benevoles" href="#">Équipe &amp; Bénévoles</a>
+<a class="px-4 py-2 rounded-xl font-medium text-on-surface-variant hover:text-on-surface transition-all" data-path="finances-payout" href="#">Paramètres &amp; Payout</a>
+</div>
+</section>
+<!-- 3. En-tête Course & Switcher Pillules Rapide -->
+<section class="p-6 md:p-8 rounded-2xl bg-surface neo-raised space-y-6">
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+<div class="space-y-2">
+<div class="flex items-center gap-2.5">
+<span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-surface neo-inset text-primary">Label Fédéral FFA</span>
+<span class="text-xs text-secondary font-medium">Circuit Intra-Muros &amp; Plateau Lalla Setti</span>
+</div>
+<h1 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface">Semi-Marathon 21.1 km — Paramétrage et Flux Opérationnel</h1>
+</div>
+<!-- Quick Switcher Tabs -->
+<div class="flex items-center gap-2.5 p-1.5 rounded-2xl bg-surface neo-inset self-start xl:self-center">
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface neo-raised text-primary font-semibold text-xs shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Semi-Marathon 21.1 km (2 SAS)</span>
+<span class="text-[10px] text-primary/70 font-medium ml-1">Actif</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl text-on-surface-variant hover:text-on-surface font-medium text-xs transition-colors" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>10 km Populaire (Sans SAS)</span>
+</button>
+</div>
+</div>
+<!-- Métadonnées Techniques & Jauge Bento Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 pt-2">
+<div class="p-3.5 rounded-xl bg-surface neo-raised-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-1">
+<span class="text-[11px] font-medium">Distance</span>
+<span class="material-symbols-outlined text-[16px]">straighten</span>
+</div>
+<div class="text-sm font-bold text-on-surface">21.097 km</div>
+<span class="text-[10px] text-on-surface-variant">Homologué</span>
+</div>
+<div class="p-3.5 rounded-xl bg-surface neo-raised-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-1">
+<span class="text-[11px] font-medium">Dénivelé</span>
+<span class="material-symbols-outlined text-[16px]">landscape</span>
+</div>
+<div class="text-sm font-bold text-on-surface">+240m / -110m</div>
+<span class="text-[10px] text-on-surface-variant">Profil vallonné</span>
+</div>
+<div class="p-3.5 rounded-xl bg-surface neo-raised-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-1">
+<span class="text-[11px] font-medium">Top Départ</span>
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+</div>
+<div class="text-sm font-bold text-on-surface">07:30</div>
+<span class="text-[10px] text-on-surface-variant">SAS échelonnés</span>
+</div>
+<div class="p-3.5 rounded-xl bg-surface neo-raised-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-1">
+<span class="text-[11px] font-medium">Temps Limite</span>
+<span class="material-symbols-outlined text-[16px]">hourglass_bottom</span>
+</div>
+<div class="text-sm font-bold text-on-surface">03h 00min</div>
+<span class="text-[10px] text-on-surface-variant">Barrière horaire</span>
+</div>
+<div class="p-3.5 rounded-xl bg-surface neo-raised-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-1">
+<span class="text-[11px] font-medium">Tarif Dossard</span>
+<span class="material-symbols-outlined text-[16px]">payments</span>
+</div>
+<div class="text-sm font-bold text-primary">2 500 DZD</div>
+<span class="text-[10px] text-on-surface-variant">Paiement CIB / Edahabia</span>
+</div>
+<div class="p-3.5 rounded-xl bg-surface neo-raised-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-1">
+<span class="text-[11px] font-medium">Jauge Remplie</span>
+<span class="text-[10px] font-bold text-primary">85%</span>
+</div>
+<div class="text-sm font-bold text-on-surface">850 / 1 000</div>
+<div class="w-full h-1.5 rounded-full bg-surface neo-inset mt-1 overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 85%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Section 1 : Configuration des Vagues de Départ & SAS -->
+<section class="space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+<div>
+<h2 class="text-lg font-bold text-on-surface flex items-center gap-2">
+<span>Configuration des Vagues de Départ &amp; SAS</span>
+<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-surface neo-inset text-primary">2 SAS configurés</span>
+</h2>
+<p class="text-xs text-on-surface-variant">Régulation des flux sur la ligne de départ et synchronisation des puces RFID de chronométrage.</p>
+</div>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-surface neo-raised text-primary hover:text-on-primary-fixed-variant text-xs font-semibold transition-all self-start sm:self-auto" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Ajouter un 3e SAS (ex. Open / Loisir)</span>
+</button>
+</div>
+<!-- Accordéon SAS 1 (Déplié) -->
+<div class="rounded-2xl bg-surface neo-raised overflow-hidden transition-all">
+<!-- En-tête SAS 1 -->
+<div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer">
+<div class="flex items-center gap-3.5">
+<div class="w-4 h-4 rounded-full bg-error neo-raised-sm shrink-0"></div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="text-sm font-bold text-on-surface">SAS 1 — Élite &amp; Masters A</span>
+<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-error-container text-on-error-container">Prioritaire</span>
+<span class="text-xs font-semibold text-secondary">Départ : 07:30</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">Quota 150 coureurs • Rempli à 120 / 150 (80%)</p>
+</div>
+</div>
+<div class="flex items-center gap-4 self-end md:self-center">
+<div class="w-32 hidden sm:block">
+<div class="flex justify-between text-[10px] font-semibold text-secondary mb-1">
+<span>Remplissage</span>
+<span class="text-on-surface">80%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface neo-inset overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 80%"></div>
+</div>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface neo-inset text-xs font-semibold text-on-surface" id="toggle-sas-1-btn" type="button">
+<span>Replier le détail</span>
+<span class="material-symbols-outlined text-[16px]">expand_less</span>
+</button>
+</div>
+</div>
+<!-- Contenu Déplié SAS 1 -->
+<div class="px-5 pb-6 pt-1 space-y-4" id="content-sas-1">
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+<div class="p-4 rounded-xl bg-surface neo-inset flex flex-col justify-between space-y-2">
+<div class="flex items-center gap-2 text-primary font-semibold text-xs">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Règle de Performance</span>
+</div>
+<p class="text-xs font-medium text-on-surface leading-relaxed">
+              Chrono certifié &lt; 1h25 sur semi-marathon ou &lt; 38 min sur 10k officiel (obtenu en 2024–2026).
+            </p>
+<span class="text-[10px] text-secondary">Validation technique obligatoire</span>
+</div>
+<div class="p-4 rounded-xl bg-surface neo-inset flex flex-col justify-between space-y-2">
+<div class="flex items-center gap-2 text-primary font-semibold text-xs">
+<span class="material-symbols-outlined text-[18px]">description</span>
+<span>Contrôle Justificatif</span>
+</div>
+<p class="text-xs font-medium text-on-surface leading-relaxed">
+              Certificat médical ou licence FFA / FAA en cours de validité. Document PDF vérifié manuellement par le staff.
+            </p>
+<span class="text-[10px] text-primary font-semibold">108/120 pièces validées</span>
+</div>
+<div class="p-4 rounded-xl bg-surface neo-inset flex flex-col justify-between space-y-2">
+<div class="flex items-center gap-2 text-primary font-semibold text-xs">
+<span class="material-symbols-outlined text-[18px]">tag</span>
+<span>Plage de Dossards</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-base font-bold text-on-surface tracking-wide">#070707 → #4a4a4a</span>
+</div>
+<p class="text-xs text-on-surface-variant">
+              Fond de dossard Rouge vif avec zone chrono frontale haute précision.
+            </p>
+</div>
+<div class="p-4 rounded-xl bg-surface neo-inset flex flex-col justify-between space-y-2">
+<div class="flex items-center gap-2 text-primary font-semibold text-xs">
+<span class="material-symbols-outlined text-[18px]">storefront</span>
+<span>Guichet de Retrait Lié</span>
+</div>
+<p class="text-xs font-medium text-on-surface leading-relaxed">
+              Guichet 01 • Fast-Track (Salle Mansourah, Tlemcen) et Antenne Alger Club.
+            </p>
+<span class="text-[10px] text-secondary">File dédiée prioritaire sans attente</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-3.5 py-2 rounded-xl bg-surface neo-raised text-on-surface-variant hover:text-on-surface text-xs font-semibold transition-all" type="button">
+            Historique des attributions
+          </button>
+<button class="px-4 py-2 rounded-xl bg-surface neo-raised text-primary font-semibold text-xs transition-all hover:text-on-primary-fixed-variant" type="button">
+            Modifier ce SAS 1
+          </button>
+</div>
+</div>
+</div>
+<!-- Accordéon SAS 2 (Plié avec toggle interactif) -->
+<div class="rounded-2xl bg-surface neo-raised overflow-hidden transition-all">
+<!-- En-tête SAS 2 -->
+<div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer" id="header-sas-2">
+<div class="flex items-center gap-3.5">
+<div class="w-4 h-4 rounded-full bg-primary neo-raised-sm shrink-0"></div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="text-sm font-bold text-on-surface">SAS 2 — Coureurs Confirmés</span>
+<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-surface neo-inset text-primary">Standard</span>
+<span class="text-xs font-semibold text-secondary">Départ : 07:38 (+8 min)</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">Quota 700 coureurs • Rempli à 530 / 700 (75%)</p>
+</div>
+</div>
+<div class="flex items-center gap-4 self-end md:self-center">
+<div class="w-32 hidden sm:block">
+<div class="flex justify-between text-[10px] font-semibold text-secondary mb-1">
+<span>Remplissage</span>
+<span class="text-on-surface">75%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface neo-inset overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface neo-raised-sm text-xs font-semibold text-primary" id="toggle-sas-2-btn" type="button">
+<span id="sas-2-label">Déplier le détail complet du SAS 2</span>
+<span class="material-symbols-outlined text-[16px]" id="sas-2-chevron">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Synthèse en mode plié -->
+<div class="px-5 pb-5 text-xs text-on-surface-variant flex flex-wrap items-center gap-4" id="summary-sas-2">
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">timer</span>
+          Chrono indicatif 1h25 à 1h45
+        </span>
+<span class="text-secondary">•</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">fact_check</span>
+          Auto-déclaration avec contrôle aléatoire
+        </span>
+<span class="text-secondary">•</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">pin</span>
+          Dossards #4a4a4a à #606060
+        </span>
+</div>
+<!-- Panneau Déplié SAS 2 (Caché par défaut) -->
+<div class="hidden px-5 pb-6 space-y-4" id="content-sas-2">
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+<div class="p-4 rounded-xl bg-surface neo-inset flex flex-col justify-between space-y-2">
+<div class="flex items-center gap-2 text-primary font-semibold text-xs">
+<span class="material-symbols-outlined text-[18px]">speed</span>
+<span>Allure Estimée</span>
+</div>
+<p class="text-xs font-medium text-on-surface leading-relaxed">
+              Moyenne de 4:00/km à 5:00/km. Meneurs d'allure dédiés : 1h30, 1h40, 1h45 avec oriflammes visibles.
+            </p>
+<span class="text-[10px] text-secondary">3 meneurs confirmés</span>
+</div>
+<div class="p-4 rounded-xl bg-surface neo-inset flex flex-col justify-between space-y-2">
+<div class="flex items-center gap-2 text-primary font-semibold text-xs">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Modalité d'Accès</span>
+</div>
+<p class="text-xs font-medium text-on-surface leading-relaxed">
+              Dossard scanner sur portique B. Sas régulé par 6 bénévoles de filtrage à partir de 07:15.
+            </p>
+<span class="text-[10px] text-primary font-semibold">Portique Ouest Place Khemisti</span>
+</div>
+<div class="p-4 rounded-xl bg-surface neo-inset flex flex-col justify-between space-y-2">
+<div class="flex items-center gap-2 text-primary font-semibold text-xs">
+<span class="material-symbols-outlined text-[18px]">tag</span>
+<span>Plage de Dossards</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-base font-bold text-on-surface tracking-wide">#4a4a4a → #606060</span>
+</div>
+<p class="text-xs text-on-surface-variant">
+              Fond de dossard Bleu Cobalt avec puce intégrée au verso.
+            </p>
+</div>
+<div class="p-4 rounded-xl bg-surface neo-inset flex flex-col justify-between space-y-2">
+<div class="flex items-center gap-2 text-primary font-semibold text-xs">
+<span class="material-symbols-outlined text-[18px]">storefront</span>
+<span>Guichets de Retrait</span>
+</div>
+<p class="text-xs font-medium text-on-surface leading-relaxed">
+              Guichets 02, 03 &amp; 04 (Salle Mansourah) par tranche de 250 dossards.
+            </p>
+<span class="text-[10px] text-secondary">Retrait possible le vendredi après-midi</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 rounded-xl bg-surface neo-raised text-primary font-semibold text-xs transition-all hover:text-on-primary-fixed-variant" type="button">
+            Modifier ce SAS 2
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Section 2 : Catégories d'âge & Dotations -->
+<section class="p-6 md:p-8 rounded-2xl bg-surface neo-raised space-y-5">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div>
+<h2 class="text-lg font-bold text-on-surface">Catégories d'Âge &amp; Règles Fédérales (FAA / World Athletics)</h2>
+<p class="text-xs text-on-surface-variant">Attribution automatique selon la date de naissance officielle au 31 décembre de l'année en cours.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1.5 rounded-xl bg-surface neo-inset text-[11px] font-semibold text-primary">Calcul dynamique actif</span>
+</div>
+</div>
+<!-- Table Synthétique Neomorphic -->
+<div class="overflow-x-auto">
+<div class="min-w-full space-y-2">
+<!-- En-tête Colonnes -->
+<div class="grid grid-cols-5 px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-secondary">
+<span>Code Catégorie</span>
+<span>Intitulé</span>
+<span>Années de Naissance</span>
+<span>Âge Révolu</span>
+<span class="text-right">Inscrits Validés</span>
+</div>
+<!-- Lignes -->
+<div class="grid grid-cols-5 items-center px-4 py-3 rounded-xl bg-surface neo-inset text-xs">
+<span class="font-bold text-primary">ES (Espoirs)</span>
+<span class="text-on-surface font-medium">U23 — Moins de 23 ans</span>
+<span class="text-on-surface-variant">2004 — 2006</span>
+<span class="text-on-surface-variant">20 à 22 ans</span>
+<span class="text-right font-bold text-on-surface">94</span>
+</div>
+<div class="grid grid-cols-5 items-center px-4 py-3 rounded-xl bg-surface neo-raised-sm text-xs">
+<span class="font-bold text-primary">SE (Seniors)</span>
+<span class="text-on-surface font-medium">Élite &amp; Grand Public</span>
+<span class="text-on-surface-variant">1991 — 2003</span>
+<span class="text-on-surface-variant">23 à 34 ans</span>
+<span class="text-right font-bold text-on-surface">462</span>
+</div>
+<div class="grid grid-cols-5 items-center px-4 py-3 rounded-xl bg-surface neo-inset text-xs">
+<span class="font-bold text-primary">M1 — M2</span>
+<span class="text-on-surface font-medium">Masters Vétérans 1</span>
+<span class="text-on-surface-variant">1981 — 1990</span>
+<span class="text-on-surface-variant">35 à 44 ans</span>
+<span class="text-right font-bold text-on-surface">186</span>
+</div>
+<div class="grid grid-cols-5 items-center px-4 py-3 rounded-xl bg-surface neo-raised-sm text-xs">
+<span class="font-bold text-primary">M3 — M5</span>
+<span class="text-on-surface font-medium">Masters Vétérans 2 &amp; 3</span>
+<span class="text-on-surface-variant">1966 — 1980</span>
+<span class="text-on-surface-variant">45 à 59 ans</span>
+<span class="text-right font-bold text-on-surface">108</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Section 3 : Grille des Récompenses & Podiums + Comparaison 10 km -->
+<section class="space-y-4">
+<div class="px-1">
+<h2 class="text-lg font-bold text-on-surface">Grille des Récompenses &amp; Podiums</h2>
+<p class="text-xs text-on-surface-variant">Primes financières Scratch Hommes / Femmes et médailles d'artisanat local des Zianides.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- 1ère Place Scratch -->
+<div class="p-6 rounded-2xl bg-surface neo-raised relative overflow-hidden flex flex-col justify-between space-y-5">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-2xl bg-surface neo-raised flex items-center justify-center text-amber-500">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<span class="px-3 py-1 rounded-xl bg-surface neo-inset text-xs font-bold text-amber-600">Vainqueur Scratch H/F</span>
+</div>
+<div class="space-y-2">
+<div class="text-2xl font-black text-on-surface tracking-tight">150 000 DZD</div>
+<p class="text-xs font-medium text-on-surface-variant leading-relaxed">
+            Parité stricte H et F. Prime de record du parcours : +50 000 DZD (sous 1h03:15).
+          </p>
+</div>
+<div class="space-y-2 pt-2">
+<div class="flex items-center gap-2 text-xs text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-amber-500">trophy</span>
+<span>Trophée Artisanal Zianides en cuivre gravé</span>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-amber-500">workspace_premium</span>
+<span>Médaille Finisher Or &amp; Bouquet d'Honneur</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface neo-inset text-[11px] text-secondary flex items-center justify-between">
+<span>Versement bancaire</span>
+<span class="font-semibold text-on-surface">J+5 ouvrés</span>
+</div>
+</div>
+<!-- 2ème Place Scratch -->
+<div class="p-6 rounded-2xl bg-surface neo-raised flex flex-col justify-between space-y-5">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-2xl bg-surface neo-raised flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<span class="px-3 py-1 rounded-xl bg-surface neo-inset text-xs font-bold text-slate-600">2e Place Scratch H/F</span>
+</div>
+<div class="space-y-2">
+<div class="text-2xl font-black text-on-surface tracking-tight">100 000 DZD</div>
+<p class="text-xs font-medium text-on-surface-variant leading-relaxed">
+            Parité appliquée aux deux classements généraux Hommes et Femmes.
+          </p>
+</div>
+<div class="space-y-2 pt-2">
+<div class="flex items-center gap-2 text-xs text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-slate-400">workspace_premium</span>
+<span>Médaille Finisher Argent &amp; Coffret Zianides</span>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-slate-400">local_activity</span>
+<span>Pass Invité VIP Édition 2027</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface neo-inset text-[11px] text-secondary flex items-center justify-between">
+<span>Versement bancaire</span>
+<span class="font-semibold text-on-surface">J+5 ouvrés</span>
+</div>
+</div>
+<!-- 3ème Place Scratch -->
+<div class="p-6 rounded-2xl bg-surface neo-raised flex flex-col justify-between space-y-5">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-2xl bg-surface neo-raised flex items-center justify-center text-amber-700">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<span class="px-3 py-1 rounded-xl bg-surface neo-inset text-xs font-bold text-amber-800">3e Place Scratch H/F</span>
+</div>
+<div class="space-y-2">
+<div class="text-2xl font-black text-on-surface tracking-tight">60 000 DZD</div>
+<p class="text-xs font-medium text-on-surface-variant leading-relaxed">
+            Dotation financière officielle du Comité d'Organisation de Tlemcen.
+          </p>
+</div>
+<div class="space-y-2 pt-2">
+<div class="flex items-center gap-2 text-xs text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-amber-700">workspace_premium</span>
+<span>Médaille Finisher Bronze</span>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-amber-700">inventory_2</span>
+<span>Lot dotation équipementier officiel</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface neo-inset text-[11px] text-secondary flex items-center justify-between">
+<span>Versement bancaire</span>
+<span class="font-semibold text-on-surface">J+5 ouvrés</span>
+</div>
+</div>
+</div>
+<!-- Encart de contraste pédagogique : Cas du 10 km (Pour comparaison) -->
+<div class="p-5 md:p-6 rounded-2xl bg-surface neo-inset space-y-3">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">info</span>
+<span class="text-xs font-bold text-on-surface uppercase tracking-wider">Aperçu Comparatif : Configuration du 10 km Foulée Populaire</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-surface neo-raised-sm text-secondary">Épreuve Loisir &amp; Découverte</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+        Contrairement au Semi-Marathon, le <span class="font-semibold text-on-surface">10 km Populaire</span> est paramétré en <span class="font-semibold text-on-surface">SAS zéro (départ groupé unique à 08:30)</span>. Aucun chrono de référence ni certificat médical bloquant n'est requis à l'inscription. 
+        Sa grille de récompenses est ajustée au format festif : Podium Scratch <span class="font-semibold text-primary">50 000 / 30 000 / 15 000 DZD</span> + panier garni de produits du terroir zianide pour tous les lauréats de catégories.
+      </p>
+</div>
+</section>
+<!-- 7. Barre d'Action Inférieure -->
+<section class="sticky bottom-4 z-20">
+<div class="p-4 rounded-2xl bg-surface/95 backdrop-blur-md neo-raised flex flex-col sm:flex-row items-center justify-between gap-4">
+<a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface neo-raised-sm text-xs font-semibold text-on-surface-variant hover:text-on-surface transition-all" data-path="vue-densemble" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Retour à la vue d'ensemble</span>
+</a>
+<div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+<button class="px-5 py-2.5 rounded-xl bg-surface neo-raised text-xs font-semibold text-on-surface hover:text-primary transition-all" type="button">
+          Sauvegarder les modifications
+        </button>
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surface neo-raised text-xs font-semibold text-primary hover:text-on-primary-fixed-variant transition-all" data-path="retrait-dossards-logistique" href="#">
+<span>Enregistrer &amp; aller au Retrait Dossards</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+</div>
+<script>
+  (function() {
+    // Menu Déroulant Breadcrumb
+    var switcherBtn = document.getElementById('course-switcher-btn');
+    var dropdownMenu = document.getElementById('course-dropdown-menu');
+
+    if (switcherBtn && dropdownMenu) {
+      switcherBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        dropdownMenu.classList.toggle('hidden');
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!dropdownMenu.contains(e.target) && e.target !== switcherBtn) {
+          dropdownMenu.classList.add('hidden');
+        }
+      });
+    }
+
+    // Toggle SAS 1
+    var toggleSas1Btn = document.getElementById('toggle-sas-1-btn');
+    var contentSas1 = document.getElementById('content-sas-1');
+    if (toggleSas1Btn && contentSas1) {
+      toggleSas1Btn.addEventListener('click', function() {
+        var isHidden = contentSas1.classList.toggle('hidden');
+        toggleSas1Btn.innerHTML = isHidden 
+          ? '<span>Déplier le détail</span><span class="material-symbols-outlined text-[16px]">expand_more</span>'
+          : '<span>Replier le détail</span><span class="material-symbols-outlined text-[16px]">expand_less</span>';
+      });
+    }
+
+    // Toggle SAS 2
+    var toggleSas2Btn = document.getElementById('toggle-sas-2-btn');
+    var headerSas2 = document.getElementById('header-sas-2');
+    var contentSas2 = document.getElementById('content-sas-2');
+    var summarySas2 = document.getElementById('summary-sas-2');
+    var sas2Label = document.getElementById('sas-2-label');
+    var sas2Chevron = document.getElementById('sas-2-chevron');
+
+    function toggleSas2() {
+      if (!contentSas2) return;
+      var isOpen = !contentSas2.classList.contains('hidden');
+      if (isOpen) {
+        contentSas2.classList.add('hidden');
+        if (summarySas2) summarySas2.classList.remove('hidden');
+        if (sas2Label) sas2Label.textContent = 'Déplier le détail complet du SAS 2';
+        if (sas2Chevron) sas2Chevron.textContent = 'expand_more';
+      } else {
+        contentSas2.classList.remove('hidden');
+        if (summarySas2) summarySas2.classList.add('hidden');
+        if (sas2Label) sas2Label.textContent = 'Replier le détail du SAS 2';
+        if (sas2Chevron) sas2Chevron.textContent = 'expand_less';
+      }
+    }
+
+    if (toggleSas2Btn) {
+      toggleSas2Btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        toggleSas2();
+      });
+    }
+
+    if (headerSas2) {
+      headerSas2.addEventListener('click', function() {
+        toggleSas2();
+      });
+    }
+  })();
+</script></main></div><script src="nav.js"></script><div class="nb-badge"><span>Copie N&amp;B</span><a href="../originaux/36.html">original</a><span aria-hidden="true">/</span><a href="../index.html">planche</a></div>
+</body></html>

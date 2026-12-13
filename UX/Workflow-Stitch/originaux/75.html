@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>CourseDZ — Espace Organisateur</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; } .neo-raised { box-shadow: 6px 6px 14px rgba(0,0,0,0.06), -6px -6px 14px rgba(255,255,255,0.7); } .neo-raised-sm { box-shadow: 3px 3px 8px rgba(0,0,0,0.05), -3px -3px 8px rgba(255,255,255,0.8); } .neo-inset { box-shadow: inset 3px 3px 6px rgba(0,0,0,0.06), inset -3px -3px 6px rgba(255,255,255,0.7); }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed": "#2e1065", "on-tertiary-container": "#3b1f63", "on-error": "#ffffff", "inverse-on-surface": "#e8eaf0", "on-surface": "#2e3040", "tertiary-fixed-dim": "#c4b5fd", "surface-container-lowest": "#f0f2f8", "on-secondary-container": "#585a68", "tertiary": "#7c3aed", "outline": "#8a8c9a", "on-primary-fixed": "#1e1b4b", "on-secondary-fixed": "#1a1b26", "error": "#dc2626", "on-tertiary-fixed-variant": "#5b21b6", "on-tertiary": "#ffffff", "primary-fixed": "#e0e2ff", "surface-dim": "#d4d6dc", "tertiary-container": "#a78bfa", "surface-variant": "#dcdee4", "on-error-container": "#991b1b", "surface-container-high": "#dcdee4", "on-primary-fixed-variant": "#4338ca", "error-container": "#fee2e2", "surface-bright": "#edeef4", "secondary-container": "#d8dae6", "secondary-fixed": "#d8dae6", "primary-container": "#818cf8", "on-primary": "#ffffff", "secondary": "#6c6e7e", "primary": "#6366f1", "inverse-primary": "#a5b4fc", "primary-fixed-dim": "#a5b4fc", "surface-container": "#e2e4ea", "surface-container-highest": "#d6d8de", "background": "#e8eaf0", "outline-variant": "#d0d2dc", "secondary-fixed-dim": "#b8baca", "surface": "#e8eaf0", "inverse-surface": "#2e3040", "on-surface-variant": "#585a68", "on-secondary": "#ffffff", "tertiary-fixed": "#ede9fe", "on-background": "#2e3040", "on-secondary-fixed-variant": "#404252", "surface-container-low": "#e5e7ed", "on-primary-container": "#e0e2ff", "surface-tint": "#6366f1" }, "borderRadius": { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "body": ["Plus Jakarta Sans"], "label": ["Plus Jakarta Sans"] }, "fontSize": {} } } }</script></head><body class="bg-surface font-body text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between"><a class="flex items-center gap-3 group" data-path="pourquoi-coursedz" href="#"><div class="w-11 h-11 rounded-xl bg-surface neo-raised flex items-center justify-center text-primary transition-transform duration-200 group-hover:scale-[0.98]"><span class="material-symbols-outlined text-[24px]">timer</span></div><div class="flex flex-col"><span class="font-headline font-bold text-lg tracking-tight text-on-surface leading-tight">Course<span class="text-primary">DZ</span></span><span class="text-[10px] uppercase font-semibold tracking-wider text-on-surface-variant leading-none">Course Algérie</span></div></a><nav class="hidden lg:flex items-center gap-2" data-active-classes="text-primary font-semibold neo-inset px-4 py-2 rounded-xl"><a class="text-sm px-3 py-2 rounded-xl text-on-surface-variant hover:text-on-surface transition-all" data-path="pourquoi-coursedz" href="#">Pourquoi CourseDZ</a><a class="text-sm px-3 py-2 rounded-xl text-on-surface-variant hover:text-on-surface transition-all" data-path="comment-ca-marche" href="#">Comment ça marche</a><a class="text-sm px-3 py-2 rounded-xl text-on-surface-variant hover:text-on-surface transition-all" data-path="tarifs-et-simulateur" href="#">Tarifs &amp; Simulateur</a><a class="text-sm px-3 py-2 rounded-xl text-on-surface-variant hover:text-on-surface transition-all" data-path="faq-organisateurs" href="#">FAQ</a></nav><div class="flex items-center gap-3"><a class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl bg-surface neo-raised-sm text-sm font-semibold text-on-surface-variant hover:text-on-surface transition-all active:scale-[0.98]" data-path="connexion-organisateur" href="#">Connexion Organisateur</a><a class="inline-flex items-center px-5 py-2.5 rounded-xl bg-surface neo-raised text-sm font-semibold text-primary hover:text-tertiary transition-all active:scale-[0.98]" data-path="devenir-organisateur" href="#"><span class="material-symbols-outlined mr-1.5 text-[18px]">add_circle</span>Devenir organisateur</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- SECTION HERO ASYMÉTRIQUE & MODERNE -->
+<section class="relative w-full px-6 lg:px-12 py-16 lg:py-24 overflow-hidden"><div class="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none"><img alt="Topographie 3D d'athlétisme fluide" class="w-full h-full object-cover object-center opacity-30 mix-blend-multiply filter contrast-105 duration-1000" src="https://lh3.googleusercontent.com/aida/ALJJyrDRGaJiqmMxUE7BTYq48PLeNvm2cwZlHeQBXVv9pfqb3uCJHszkuTT46gK4MW-Dox8_6jTxF-Ok_cDOQlJGKnc59YxvLzJHE-_RmoE0mN1wkzv_EqDkA6pBaJQ7GnfmO_TVYsZVQLb-h1vLTzCyXD-oHbzpKDwcYFS5yKIfLPH6iUH7NmgKEKDMMEmXtx7gEeiVZKOvWwoeDvPzUUWYIPwUb_OwqKIrjL9D6ZvPP9s"/><div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/80 to-transparent"></div><div class="absolute inset-0 bg-gradient-to-b from-surface via-transparent to-surface"></div><div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 65% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 60%);"></div><svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none text-primary" fill="none" preserveaspectratio="none" viewbox="0 0 1440 800"><path d="M-100,200 C300,120 500,340 900,220 C1200,130 1350,280 1600,180" opacity="0.4" stroke="currentColor" stroke-dasharray="6 8" stroke-width="1.2"></path><path d="M-80,260 C320,180 520,400 920,280 C1220,190 1370,340 1620,240" opacity="0.25" stroke="currentColor" stroke-width="1"></path><path d="M-50,320 C350,240 550,460 950,340 C1250,250 1400,400 1650,300" opacity="0.35" stroke="currentColor" stroke-dasharray="3 5" stroke-width="1.5"></path><path d="M0,640 C280,580 520,720 840,660 C1140,600 1320,710 1480,670" opacity="0.2" stroke="currentColor" stroke-width="1"></path></svg><svg class="absolute bottom-0 left-0 w-full h-24 opacity-30 text-primary pointer-events-none" fill="none" preserveaspectratio="none" viewbox="0 0 1440 96"><path d="M0,32 C240,70 480,10 720,45 C960,80 1200,20 1440,50 L1440,96 L0,96 Z" fill="currentColor" opacity="0.05"></path><path d="M0,50 C320,10 640,80 960,30 C1200,65 1360,40 1440,60" stroke="currentColor" stroke-dasharray="4 6" stroke-width="1.5"></path></svg></div>
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Colonne Texte & Actions -->
+<div class="lg:col-span-7 flex flex-col items-start z-10">
+<!-- Tag wireframe / Badge tactile -->
+<div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface neo-inset mb-8 text-xs font-medium text-on-surface-variant">
+<span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>Plateforme nationale certifiée • 58 Wilayas</span>
+</div>
+<h1 class="text-4xl sm:text-5xl lg:text-6xl font-headline font-semibold text-on-surface tracking-tight leading-[1.12] mb-6">
+          Organisez votre course <br class="hidden sm:inline"/>
+<span class="text-primary">sans le chaos administratif</span>
+</h1>
+<p class="text-base sm:text-lg text-on-surface-variant max-w-xl font-normal leading-relaxed mb-10">
+          La première infrastructure algérienne qui unifie l'encaissement local (Dahabia, BaridiMob, CIB), le contrôle médical FAA et la distribution ultra-fluide des dossards.
+        </p>
+<!-- CTA Doubles & Reassurance micro -->
+<div class="w-full flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-4">
+<a class="inline-flex justify-center items-center gap-2 px-7 py-4 rounded-xl bg-surface neo-raised text-primary font-semibold text-sm hover:scale-[0.99] active:scale-[0.97] transition-all" data-path="devenir-organisateur" href="#">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+<span>Devenir organisateur</span>
+</a>
+<a class="inline-flex justify-center items-center gap-2 px-7 py-4 rounded-xl bg-surface neo-raised-sm text-on-surface-variant hover:text-on-surface font-medium text-sm transition-all" data-path="tarifs-et-simulateur" href="#">
+<span class="material-symbols-outlined text-[20px]">calculate</span>
+<span>Simuler mes revenus &amp; tarifs</span>
+</a>
+</div>
+<p class="text-xs text-on-surface-variant/80 pl-2">
+          ✓ Création de compte gratuite en 2 minutes • Zéro frais d'activation fixes
+        </p>
+</div>
+<!-- Colonne Visuelle : Carte Flottante Wireframe Asymétrique -->
+<div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+<!-- Fond décoratif extrudé en halo -->
+<div class="absolute -top-12 -right-8 w-72 h-72 rounded-full bg-primary-container/20 blur-3xl pointer-events-none"></div>
+<!-- Master Floating Card -->
+<div class="w-full max-w-md rounded-xl bg-surface neo-raised p-6 flex flex-col gap-5 relative z-10 border border-outline-variant/30" style="box-shadow: rgba(99, 102, 241, 0.14) 0px 20px 40px -15px, rgba(0, 0, 0, 0.06) 6px 6px 16px, rgba(255, 255, 255, 0.85) -6px -6px 16px, rgba(255, 255, 255, 0.8) 0px 0px 1px 1px inset;">
+<!-- En-tête de carte : status live -->
+<div class="w-full flex items-center justify-between pointer-events-none -mt-1 -mb-2 opacity-50"><svg class="w-28 h-2 text-primary" fill="none" viewbox="0 0 112 8"><path d="M0 4C28 0 56 8 84 4C98 2 106 3 112 4" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg><span class="flex gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span><span class="w-1.5 h-1.5 rounded-full bg-primary/70"></span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></span></div><div class="flex items-center justify-between pb-3 border-b-0">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-surface neo-inset flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">query_stats</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-on-surface">Semi-Marathon des Zianides</span>
+<span class="text-[11px] text-on-surface-variant">Tlemcen • 21.1 km</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-surface neo-inset text-primary tracking-wide uppercase">En direct</span>
+</div>
+<!-- Notification 1: Encaissement BaridiMob -->
+<div class="p-3.5 rounded-xl bg-surface neo-raised-sm flex items-start gap-3 transition-transform duration-300 hover:scale-[1.01]">
+<div class="w-8 h-8 rounded-lg bg-surface neo-inset flex items-center justify-center text-tertiary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<p class="text-xs font-semibold text-on-surface truncate">Virement BaridiMob validé</p>
+<span class="text-[10px] text-on-surface-variant font-mono">14:02:18</span>
+</div>
+<p class="text-[11px] text-on-surface-variant">Coureur #1842 • 2 500 DZD • Reçu auto-généré</p>
+</div>
+</div>
+<!-- Notification 2: Validation Certificat Médical OCR -->
+<div class="p-3.5 rounded-xl bg-surface neo-raised-sm flex items-start gap-3 transition-transform duration-300 hover:scale-[1.01]">
+<div class="w-8 h-8 rounded-lg bg-surface neo-inset flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">document_scanner</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<p class="text-xs font-semibold text-on-surface truncate">Certificat médical scanné</p>
+<span class="text-[10px] font-medium text-primary">100% Conforme</span>
+</div>
+<p class="text-[11px] text-on-surface-variant">Dr. Benali (Oran) • Mention "Non contre-indication"</p>
+</div>
+</div>
+<!-- Jauge interactive : Remplissage Dossards -->
+<div class="p-4 rounded-xl bg-surface neo-inset flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<div>
+<span class="text-[10px] uppercase font-bold tracking-wider text-on-surface-variant">Quota Dossards</span>
+<p class="text-lg font-headline font-semibold text-on-surface leading-tight">1 250 <span class="text-xs font-normal text-on-surface-variant">/ 1 500</span></p>
+</div>
+<span class="text-xs font-semibold text-primary font-mono">83.3%</span>
+</div>
+<!-- Barre de progression Neomorphic Inset -->
+<div class="w-full h-2 rounded-full bg-surface-variant/40 overflow-hidden relative">
+<div class="h-full rounded-full bg-primary transition-all duration-1000 ease-out" style="width: 83.3%;"></div>
+</div>
+</div>
+<!-- Micro-stats au bas de carte -->
+<div class="grid grid-cols-2 gap-3 pt-1">
+<div class="p-2.5 rounded-lg bg-surface neo-raised-sm text-center">
+<p class="text-[10px] text-on-surface-variant">Check-in moyen J-1</p>
+<p class="text-xs font-semibold text-on-surface">14.2 sec / dossard</p>
+</div>
+<div class="p-2.5 rounded-lg bg-surface neo-raised-sm text-center">
+<p class="text-[10px] text-on-surface-variant">Litiges déclarés</p>
+<p class="text-xs font-semibold text-primary">0 incident</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: PROBLÉMATIQUE TERRAIN — ANALYSE COMPARÉE STRUCTURÉE -->
+<section class="w-full px-6 lg:px-12 py-16 bg-surface-container-low/50 relative"><div class="absolute inset-0 pointer-events-none overflow-hidden select-none opacity-40"><svg class="w-full h-full text-primary" fill="none" preserveaspectratio="none" viewbox="0 0 1440 600"><path d="M-50,150 C250,50 480,280 820,160 C1120,50 1340,220 1500,130" opacity="0.2" stroke="currentColor" stroke-dasharray="5 7" stroke-width="1.2"></path><path d="M-20,220 C280,120 510,350 850,230 C1150,120 1370,290 1530,200" opacity="0.15" stroke="currentColor" stroke-width="0.8"></path><path d="M10,290 C310,190 540,420 880,300 C1180,190 1400,360 1560,270" opacity="0.18" stroke="currentColor" stroke-dasharray="2 4" stroke-width="1"></path></svg></div>
+<div class="max-w-7xl mx-auto">
+<!-- En-tête de section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div class="max-w-2xl">
+<p class="text-xs uppercase font-bold tracking-widest text-primary mb-2">Réalité du terrain • Chronique d'une course</p>
+<h2 class="text-3xl sm:text-4xl font-headline font-semibold text-on-surface tracking-tight">
+            En finir avec le cauchemar logistique
+          </h2>
+</div>
+<!-- 3 Badges d'impact terrain -->
+<div class="flex flex-wrap gap-2.5">
+<div class="px-3.5 py-1.5 rounded-xl bg-surface neo-raised-sm text-xs font-semibold text-primary">
+            −70% de temps administratif
+          </div>
+<div class="px-3.5 py-1.5 rounded-xl bg-surface neo-raised-sm text-xs font-semibold text-on-surface">
+            Zéro fichier Excel corrompu
+          </div>
+<div class="px-3.5 py-1.5 rounded-xl bg-surface neo-raised-sm text-xs font-semibold text-tertiary">
+            Check-in en 15 secondes
+          </div>
+</div>
+</div>
+<!-- Bento asymétrique : L'ancien modèle vs L'écosystème CourseDZ -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+<!-- Bloc "Avant" (Le calvaire historique) - 5 colonnes -->
+<div class="lg:col-span-5 rounded-xl bg-surface neo-inset p-8 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-6">
+<div class="w-8 h-8 rounded-lg bg-error/10 text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">history_toggle_off</span>
+</div>
+<h3 class="font-headline font-semibold text-base text-on-surface">Avant CourseDZ</h3>
+</div>
+<p class="text-xs text-on-surface-variant mb-6 leading-relaxed">
+              La gestion manuelle épuise les bénévoles plusieurs semaines avant même le coup d'envoi.
+            </p>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0 mt-0.5">close</span>
+<span class="text-xs text-on-surface-variant leading-snug">Virements CCP éparpillés, captures d'écran illisibles envoyées sur Viber et Facebook Messenger.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0 mt-0.5">close</span>
+<span class="text-xs text-on-surface-variant leading-snug">Épluchage manuel des certificats médicaux jusqu'à 3h du matin la veille du départ.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0 mt-0.5">close</span>
+<span class="text-xs text-on-surface-variant leading-snug">Fichier Excel version "V12_final_final.xlsx" corrompu ou désynchronisé au village départ.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0 mt-0.5">close</span>
+<span class="text-xs text-on-surface-variant leading-snug">Cohue incontrôlable au retrait des dossards, réclamations pour dossards introuvables.</span>
+</li>
+</ul>
+</div>
+<div class="mt-8 pt-4 border-t-0 flex items-center gap-2 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">sentiment_dissatisfied</span>
+<span>Perte moyenne estimée : 120 heures de bénévolat gaspillées</span>
+</div>
+</div>
+<!-- Bloc "Avec CourseDZ" (Le flux automatisé) - 7 colonnes -->
+<div class="lg:col-span-7 rounded-xl bg-surface neo-raised p-8 flex flex-col justify-between border border-outline-variant/30" style="box-shadow: rgba(99, 102, 241, 0.12) 0px 20px 40px -15px, rgba(0, 0, 0, 0.06) 6px 6px 14px, rgba(255, 255, 255, 0.7) -6px -6px 14px, rgba(255, 255, 255, 0.8) 0px 0px 1px 1px inset;">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface neo-inset text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</div>
+<h3 class="font-headline font-semibold text-base text-on-surface">Avec la suite CourseDZ</h3>
+</div>
+<span class="text-xs font-semibold text-primary px-3 py-1 rounded-full bg-surface neo-inset">Protocole Clé en Main</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-6 leading-relaxed">
+              Une chaîne de valeur entièrement numérisée, conçue pour résister aux contraintes du terrain algérien.
+            </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Feature item 1 -->
+<div class="p-4 rounded-xl bg-surface neo-raised-sm flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span class="text-xs font-semibold text-on-surface">Paiement Dinar Automatique</span>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">
+                  Rapprochement bancaire instantané BaridiMob &amp; CIB sans vérification manuelle de bordereaux.
+                </p>
+</div>
+<!-- Feature item 2 -->
+<div class="p-4 rounded-xl bg-surface neo-raised-sm flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="text-xs font-semibold text-on-surface">Vérification Médicale Intelligente</span>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">
+                  Contrôle des modèles types FAA et validation en amont pour éviter les refoulés au départ.
+                </p>
+</div>
+<!-- Feature item 3 -->
+<div class="p-4 rounded-xl bg-surface neo-raised-sm flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]">wifi_off</span>
+<span class="text-xs font-semibold text-on-surface">Mode Hors-Ligne Jour J</span>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">
+                  L'app de remise des dossards scanne les QR codes même sans 4G ni réseau mobile sur place.
+                </p>
+</div>
+<!-- Feature item 4 -->
+<div class="p-4 rounded-xl bg-surface neo-raised-sm flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]">balance</span>
+<span class="text-xs font-semibold text-on-surface">Traçabilité &amp; Zéro Litige</span>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">
+                  Journal d'émargement électronique certifié, conforme aux exigences de sécurité Wilaya.
+                </p>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-4 flex items-center justify-between text-xs text-on-surface-variant">
+<span class="flex items-center gap-1.5 text-primary font-medium">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+              Conforme au cadre réglementaire algérien
+            </span>
+<span class="font-mono text-[11px]">Audit 2025 Validé</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: QUI SOMMES-NOUS & VALEUR AJOUTÉE LOCALE (58 WILAYAS) -->
+<section class="w-full px-6 lg:px-12 py-20 relative overflow-hidden">
+<div class="max-w-7xl mx-auto flex flex-col gap-12">
+<!-- En-tête de section style SaaS moderne -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="max-w-2xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface neo-inset text-[11px] font-semibold text-primary uppercase tracking-wider mb-3">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>Architecture SaaS Souveraine • 58 Wilayas</span>
+</div>
+<h2 class="text-3xl sm:text-4xl lg:text-5xl font-headline font-semibold text-on-surface tracking-tight leading-tight">
+          La 1ère infrastructure running <br class="hidden sm:inline"/>
+<span class="text-primary">pensée spécifiquement pour l'Algérie</span>
+</h2>
+<p class="text-sm text-on-surface-variant mt-3 leading-relaxed">
+          Pilotez vos épreuves avec une console temps réel conçue pour résister aux contraintes locales : intégration bancaire SATIM &amp; BaridiMob, validation FAA instantanée et mode hors-ligne résilient.
+        </p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<div class="px-4 py-2 rounded-xl bg-surface neo-inset flex items-center gap-2 text-xs font-mono font-medium text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>Système opérationnel • 99.98% uptime</span>
+</div>
+</div>
+</div>
+<!-- Mockup d'interface SaaS / Grand Cockpit Produit Immersif avec onde et métriques en temps réel -->
+<div class="rounded-2xl bg-surface neo-raised p-6 lg:p-8 border border-outline-variant/30 relative overflow-hidden" style="box-shadow: rgba(99, 102, 241, 0.16) 0px 24px 50px -15px, rgba(0, 0, 0, 0.05) 6px 6px 18px, rgba(255, 255, 255, 0.9) -6px -6px 18px;">
+<!-- Glow d'arrière-plan indigo vibrant -->
+<div class="absolute -top-24 left-1/3 w-96 h-96 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 right-10 w-80 h-80 rounded-full bg-tertiary/10 blur-3xl pointer-events-none"></div>
+<!-- Console Header Bar -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-outline-variant/30 relative z-10">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface neo-inset">
+<span class="w-2 h-2 rounded-full bg-red-400"></span>
+<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+</div>
+<span class="text-xs font-semibold font-headline text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">terminal</span>
+            CourseDZ Live Console
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-primary/10 text-primary font-medium">v2.4 Active</span>
+</span>
+</div>
+<div class="flex items-center gap-4 text-xs">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">sync</span>
+            Flux SATIM &amp; BaridiMob synchronisé
+          </span>
+<span class="hidden md:inline text-on-surface-variant/40">|</span>
+<span class="hidden md:inline font-mono text-[11px] text-on-surface-variant">Ping : 18ms (Alger-Datacenter)</span>
+</div>
+</div>
+<!-- Console Main Body: Telemetry Metrics + Waveform Graph -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 relative z-10">
+<!-- Col Gauche : KPIs Live (4 colonnes) -->
+<div class="lg:col-span-4 flex flex-col gap-3.5 justify-between">
+<!-- Stat 1 -->
+<div class="p-4 rounded-xl bg-surface neo-raised-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface neo-inset flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+</div>
+<div>
+<span class="text-[10px] uppercase font-bold tracking-wider text-on-surface-variant block">Dossards Validés</span>
+<span class="text-base font-bold font-headline text-on-surface font-mono">1,248 / 1,500</span>
+</div>
+</div>
+<span class="text-xs font-bold text-primary font-mono">83.2%</span>
+</div>
+<!-- Stat 2 -->
+<div class="p-4 rounded-xl bg-surface neo-raised-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface neo-inset flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<div>
+<span class="text-[10px] uppercase font-bold tracking-wider text-on-surface-variant block">Contrôle Médical FAA</span>
+<span class="text-base font-bold font-headline text-on-surface">100% Conforme</span>
+</div>
+</div>
+<span class="text-[11px] font-mono text-emerald-600 font-semibold">0 Rejet</span>
+</div>
+<!-- Stat 3 -->
+<div class="p-4 rounded-xl bg-surface neo-raised-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface neo-inset flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</div>
+<div>
+<span class="text-[10px] uppercase font-bold tracking-wider text-on-surface-variant block">Encaissements Reçus</span>
+<span class="text-base font-bold font-headline text-on-surface font-mono">2 496 000 DZD</span>
+</div>
+</div>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-surface neo-inset text-primary font-mono">Sécurisé</span>
+</div>
+</div>
+<!-- Col Droite : Onde Graphique Dynamique Interactive style Poly/SaaS cockpit (8 colonnes) -->
+<div class="lg:col-span-8 rounded-xl bg-surface neo-inset p-5 flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+<span class="text-xs font-semibold text-on-surface">Affluence &amp; Débit de Check-in en Direct</span>
+<span class="text-[10px] text-on-surface-variant font-mono">(15 sec / coureur)</span>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] font-mono text-on-surface-variant">
+<span class="px-2 py-0.5 rounded bg-surface neo-raised-sm text-primary font-bold">58 Wilayas</span>
+<span class="px-2 py-0.5 rounded bg-surface neo-raised-sm text-on-surface">Mode Hors-Ligne ACTIF</span>
+</div>
+</div>
+<!-- Visualisation SVG de courbe de données style SaaS d'élite -->
+<div class="w-full h-44 relative flex items-center justify-center">
+<svg class="w-full h-full text-primary" fill="none" preserveaspectratio="none" viewbox="0 0 700 170">
+<defs>
+<lineargradient id="saasGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#6366f1" stop-opacity="0.35"></stop>
+<stop offset="60%" stop-color="#818cf8" stop-opacity="0.12"></stop>
+<stop offset="100%" stop-color="#6366f1" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="lineGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#6366f1"></stop>
+<stop offset="50%" stop-color="#7c3aed"></stop>
+<stop offset="100%" stop-color="#6366f1"></stop>
+</lineargradient>
+</defs>
+<!-- Grille technique discrète -->
+<line stroke="currentColor" stroke-dasharray="3 6" stroke-opacity="0.15" x1="0" x2="700" y1="40" y2="40"></line>
+<line stroke="currentColor" stroke-dasharray="3 6" stroke-opacity="0.15" x1="0" x2="700" y1="85" y2="85"></line>
+<line stroke="currentColor" stroke-dasharray="3 6" stroke-opacity="0.15" x1="0" x2="700" y1="130" y2="130"></line>
+<!-- Zone de remplissage sous la courbe -->
+<path d="M0,135 C80,120 140,75 220,95 C290,110 340,30 420,45 C500,60 560,20 640,35 C670,40 690,30 700,28 L700,170 L0,170 Z" fill="url(#saasGradient)"></path>
+<!-- Courbe principale lumineuse -->
+<path d="M0,135 C80,120 140,75 220,95 C290,110 340,30 420,45 C500,60 560,20 640,35 C670,40 690,30 700,28" stroke="url(#lineGradient)" stroke-linecap="round" stroke-width="3"></path>
+<!-- Ligne secondaire comparative -->
+<path d="M0,150 C90,140 160,115 240,125 C320,135 380,80 460,95 C540,110 600,75 700,70" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity="0.35" stroke-width="1.5"></path>
+<!-- Point interactif Pulse -->
+<circle cx="420" cy="45" fill="#6366f1" r="5"></circle>
+<circle class="animate-pulse" cx="420" cy="45" r="11" stroke="#6366f1" stroke-opacity="0.4" stroke-width="1.5"></circle>
+<circle cx="640" cy="35" fill="#7c3aed" r="4"></circle>
+</svg>
+<!-- Badge flottant sur le pic du graphique -->
+<div class="absolute top-3 left-[56%] -translate-x-1/2 px-2.5 py-1 rounded-lg bg-surface neo-raised text-[10px] font-mono font-semibold text-primary shadow-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+              Pic : 340 dossards/heure
+            </div>
+</div>
+<!-- Horodatage & Statut live -->
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20 text-[10px] font-mono text-on-surface-variant">
+<span>07:00 Village Départ</span>
+<span>09:30 Clôture Inscriptions</span>
+<span>11:00 Remise des Prix</span>
+<span class="text-primary font-semibold">100% Dossards Scannés</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Les 4 piliers technologiques d'excellence SaaS (Cartes Néomorphiques Silk & Badges télémétriques) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Pilier 1 -->
+<div class="rounded-xl bg-surface neo-raised p-6 flex flex-col justify-between group hover:scale-[0.99] transition-transform relative overflow-hidden">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="w-11 h-11 rounded-xl bg-surface neo-inset flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">gavel</span>
+</div>
+<span class="text-[10px] font-mono font-bold text-primary px-2 py-0.5 rounded-full bg-surface neo-inset">FAA &amp; MJS</span>
+</div>
+<h3 class="font-headline font-semibold text-base text-on-surface mb-2">Conformité Fédérale Certifiée</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+            Génération automatique des listes d'assurance coureurs, numéros de licence fédérale et fiches de course homologuées prêtes pour la DGSN et la Protection Civile.
+          </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/20 text-[11px] font-semibold text-primary flex items-center justify-between">
+<span>Dossier réglementaire</span>
+<span class="material-symbols-outlined text-[14px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Pilier 2 -->
+<div class="rounded-xl bg-surface neo-raised p-6 flex flex-col justify-between group hover:scale-[0.99] transition-transform relative overflow-hidden">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="w-11 h-11 rounded-xl bg-surface neo-inset flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[22px]">account_balance</span>
+</div>
+<span class="text-[10px] font-mono font-bold text-tertiary px-2 py-0.5 rounded-full bg-surface neo-inset">Dinar 100%</span>
+</div>
+<h3 class="font-headline font-semibold text-base text-on-surface mb-2">Encaissement Local Direct</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+            Passerelle directe avec les cartes Edahabia, BaridiMob et CIB SATIM. Suivi en temps réel des régies d'inscription en espèces déclarées en club.
+          </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/20 text-[11px] font-semibold text-tertiary flex items-center justify-between">
+<span>SATIM / Algérie Poste</span>
+<span class="material-symbols-outlined text-[14px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Pilier 3 -->
+<div class="rounded-xl bg-surface neo-raised p-6 flex flex-col justify-between group hover:scale-[0.99] transition-transform relative overflow-hidden">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="w-11 h-11 rounded-xl bg-surface neo-inset flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">sensors_off</span>
+</div>
+<span class="text-[10px] font-mono font-bold text-emerald-600 px-2 py-0.5 rounded-full bg-surface neo-inset">&lt; 0.5 sec</span>
+</div>
+<h3 class="font-headline font-semibold text-base text-on-surface mb-2">Résilience Hors-Ligne Jour J</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+            Même dans les zones blanches ou les départs en montagne (Djurdjura, Chréa, Hoggar), vos équipes scannent les QR codes sans interruption via le cache local chiffré.
+          </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/20 text-[11px] font-semibold text-primary flex items-center justify-between">
+<span>Cache sécurisé local</span>
+<span class="material-symbols-outlined text-[14px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Pilier 4 -->
+<div class="rounded-xl bg-surface neo-raised p-6 flex flex-col justify-between group hover:scale-[0.99] transition-transform relative overflow-hidden">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="w-11 h-11 rounded-xl bg-surface neo-inset flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[22px]">groups</span>
+</div>
+<span class="text-[10px] font-mono font-bold text-on-surface px-2 py-0.5 rounded-full bg-surface neo-inset">+80K Athlètes</span>
+</div>
+<h3 class="font-headline font-semibold text-base text-on-surface mb-2">Audience &amp; Visibilité Nationale</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+            Votre événement est instantanément indexé sur le calendrier officiel CourseDZ et notifié aux clubs affiliés, ligues et coureurs des 58 Wilayas.
+          </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/20 text-[11px] font-semibold text-on-surface flex items-center justify-between">
+<span>Rayonnement national</span>
+<span class="material-symbols-outlined text-[14px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: PARCOURS EN 4 TEMPS — COMMENT DEVENIR ORGANISATEUR -->
+<section class="w-full px-6 lg:px-12 py-20 bg-surface-container-low/40">
+<div class="max-w-7xl mx-auto">
+<!-- Titre & Description -->
+<div class="text-center max-w-xl mx-auto mb-16">
+<span class="text-xs uppercase font-bold tracking-widest text-primary mb-2 block">Déploiement Simplifié</span>
+<h2 class="text-3xl sm:text-4xl font-headline font-semibold text-on-surface tracking-tight">
+          Votre épreuve en ligne en 4 étapes
+        </h2>
+<p class="text-xs sm:text-sm text-on-surface-variant mt-2">
+          Aucun prérequis technique. Notre équipe vous accompagne du premier clic jusqu'à la ligne d'arrivée.
+        </p>
+</div>
+<!-- Timeline horizontale fluide -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+<!-- Étape 1 -->
+<div class="rounded-xl bg-surface neo-raised p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-4">
+<span class="text-2xl font-headline font-bold text-primary font-mono">01</span>
+<span class="w-8 h-8 rounded-lg bg-surface neo-inset flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold text-sm text-on-surface mb-2">Création Express Profil</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+              Renseignez votre association, club ou ligue en 2 minutes. Accédez immédiatement au tableau de bord pour tester la configuration.
+            </p>
+</div>
+<div class="mt-6 pt-3 text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">
+            Sans engagement
+          </div>
+</div>
+<!-- Étape 2 -->
+<div class="rounded-xl bg-surface neo-raised p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-4">
+<span class="text-2xl font-headline font-bold text-primary font-mono">02</span>
+<span class="w-8 h-8 rounded-lg bg-surface neo-inset flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold text-sm text-on-surface mb-2">Configuration de l'Épreuve</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+              Définissez les formats (10km, Semi, Trail, Marche), les SAS d'allure, les tarifs progressifs, trace GPX et la jauge maximale de dossards.
+            </p>
+</div>
+<div class="mt-6 pt-3 text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">
+            Formats illimités
+          </div>
+</div>
+<!-- Étape 3 -->
+<div class="rounded-xl bg-surface neo-raised p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-4">
+<span class="text-2xl font-headline font-bold text-primary font-mono">03</span>
+<span class="w-8 h-8 rounded-lg bg-surface neo-inset flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold text-sm text-on-surface mb-2">Validation Bancaire &amp; CCP</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+              Association d'un compte bancaire ou CCP pour le reversement direct et transparent des fonds perçus lors des inscriptions en ligne.
+            </p>
+</div>
+<div class="mt-6 pt-3 text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">
+            Sécurité garantie
+          </div>
+</div>
+<!-- Étape 4 -->
+<div class="rounded-xl bg-surface neo-raised p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-4">
+<span class="text-2xl font-headline font-bold text-primary font-mono">04</span>
+<span class="w-8 h-8 rounded-lg bg-surface neo-inset flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold text-sm text-on-surface mb-2">Lancement &amp; Jour J Clé en Main</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+              Ouverture de la billetterie, réception des justificatifs et mise à disposition de l'application de check-in ultra-rapide pour vos équipes.
+            </p>
+</div>
+<div class="mt-6 pt-3 text-[10px] text-primary uppercase tracking-wider font-semibold">
+            Déploiement immédiat
+          </div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: APERÇU SYNTHÉTIQUE DES FORMULES & APPEL VERS LE SIMULATEUR -->
+<section class="w-full px-6 lg:px-12 py-20">
+<div class="max-w-7xl mx-auto flex flex-col gap-12">
+<!-- Bento : Formules succinctes & Carte interactive simulateur -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Aperçu Formules (5 colonnes) -->
+<div class="lg:col-span-5 flex flex-col gap-4">
+<div>
+<span class="text-xs uppercase font-bold tracking-widest text-primary mb-1 block">Modèle Économique Transparent</span>
+<h2 class="text-2xl sm:text-3xl font-headline font-semibold text-on-surface tracking-tight mb-2">
+              Des formules adaptées à chaque échelle d'épreuve
+            </h2>
+<p class="text-xs text-on-surface-variant">
+              Aucun abonnement contraignant. Un pourcentage minime par inscription payante, gratuit pour les courses gratuites.
+            </p>
+</div>
+<!-- Mini cartes de formules -->
+<div class="space-y-3 mt-2">
+<div class="p-4 rounded-xl bg-surface neo-raised-sm flex items-center justify-between">
+<div>
+<h4 class="text-xs font-semibold text-on-surface">Starter Club</h4>
+<p class="text-[11px] text-on-surface-variant">Jusqu'à 500 coureurs • 100% Inscriptions en ligne</p>
+</div>
+<span class="text-xs font-semibold text-primary font-mono">Commission mini</span>
+</div>
+<div class="p-4 rounded-xl bg-surface neo-raised-sm flex items-center justify-between">
+<div>
+<h4 class="text-xs font-semibold text-on-surface">Pro Événement</h4>
+<p class="text-[11px] text-on-surface-variant">500 à 3 000 participants • Check-in J-1 &amp; Jour J</p>
+</div>
+<span class="text-xs font-semibold text-primary font-mono">Assistance dédiée</span>
+</div>
+<div class="p-4 rounded-xl bg-surface neo-raised-sm flex items-center justify-between">
+<div>
+<h4 class="text-xs font-semibold text-on-surface">Fédéral &amp; Marathon</h4>
+<p class="text-[11px] text-on-surface-variant">+3 000 participants • Chronométrage RFID intégré</p>
+</div>
+<span class="text-xs font-semibold text-primary font-mono">Sur mesure</span>
+</div>
+</div>
+</div>
+<!-- Appel Interactif Simulateur (7 colonnes) -->
+<div class="lg:col-span-7">
+<div class="rounded-xl bg-surface neo-raised p-8 flex flex-col gap-6 relative overflow-hidden" style="box-shadow: rgba(99, 102, 241, 0.12) 0px 20px 40px -15px, rgba(0, 0, 0, 0.06) 6px 6px 14px, rgba(255, 255, 255, 0.7) -6px -6px 14px, rgba(255, 255, 255, 0.8) 0px 0px 1px 1px inset;">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-surface neo-inset text-primary tracking-wide uppercase">
+                  Outil d'estimation interactif
+                </span>
+<h3 class="text-xl font-headline font-semibold text-on-surface mt-2">
+                  Découvrez combien vous conservez sur chaque dossard
+                </h3>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface neo-inset flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[26px]">analytics</span>
+</div>
+</div>
+<!-- Démonstration interactive miniature de calculatrice (Wireframe Silk) -->
+<div class="p-6 rounded-xl bg-surface neo-inset flex flex-col gap-5">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+<span class="text-xs font-medium text-on-surface-variant">Exemple estimatif pour 800 coureurs à 1 500 DZD</span>
+<span class="text-xs font-semibold text-primary font-mono">Recette brute : 1 200 000 DZD</span>
+</div>
+<!-- Faux slider tactile Silk -->
+<div class="w-full flex items-center gap-3">
+<span class="text-[10px] font-mono text-on-surface-variant">100</span>
+<div class="flex-1 h-3 rounded-full bg-surface-container-high relative flex items-center px-1">
+<div class="w-1/2 h-full rounded-full bg-primary/20"></div>
+<div class="w-5 h-5 rounded-full bg-surface neo-raised text-primary flex items-center justify-center -ml-2.5">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+</div>
+<span class="text-[10px] font-mono text-on-surface-variant">5 000+</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-center">
+<div class="p-3 rounded-lg bg-surface neo-raised-sm">
+<p class="text-[10px] text-on-surface-variant">Net reversé au Club</p>
+<p class="text-sm font-semibold text-on-surface font-mono">1 140 000 DZD</p>
+</div>
+<div class="p-3 rounded-lg bg-surface neo-raised-sm">
+<p class="text-[10px] text-on-surface-variant">Frais SATIM &amp; Traitement</p>
+<p class="text-sm font-semibold text-on-surface font-mono">≈ 5%</p>
+</div>
+<div class="col-span-2 sm:col-span-1 p-3 rounded-lg bg-surface neo-raised-sm">
+<p class="text-[10px] text-on-surface-variant">Délai Reversement</p>
+<p class="text-sm font-semibold text-primary font-mono">48 Heures</p>
+</div>
+</div>
+</div>
+<!-- Bouton CTA vers Page 2 -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+<p class="text-xs text-on-surface-variant text-center sm:text-left">
+                Personnalisez le calcul avec votre jauge exacte et vos options de chronométrage.
+              </p>
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-surface neo-raised text-primary font-semibold text-sm hover:scale-[0.99] active:scale-[0.97] transition-all shrink-0" data-path="tarifs-et-simulateur" href="#">
+<span>Ouvrir le simulateur interactif</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- FAQ RAPIDE & RÉASSURANCE (3 questions clés) -->
+<div class="mt-8 rounded-xl bg-surface neo-raised-sm p-8">
+<h3 class="font-headline font-semibold text-lg text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">help_center</span>
+<span>Questions fréquentes des comités d'organisation</span>
+</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="flex flex-col gap-2">
+<h4 class="text-xs font-semibold text-on-surface flex items-start gap-1.5">
+<span class="text-primary font-mono">Q1.</span>
+<span>Quels sont les délais de reversement sur notre compte ?</span>
+</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+              Les fonds collectés via BaridiMob et CIB sont versés sous 48h ouvrées sur votre compte association (RIB/CCP) selon un calendrier de déblocage par tranches validé à l'avance.
+            </p>
+</div>
+<div class="flex flex-col gap-2">
+<h4 class="text-xs font-semibold text-on-surface flex items-start gap-1.5">
+<span class="text-primary font-mono">Q2.</span>
+<span>Quel matériel faut-il pour le retrait des dossards le Jour J ?</span>
+</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+              De simples smartphones Android ou iOS suffisent. Vos bénévoles scannent le QR code du coureur via notre application dédiée en mode hors-ligne sans matériel onéreux.
+            </p>
+</div>
+<div class="flex flex-col gap-2">
+<h4 class="text-xs font-semibold text-on-surface flex items-start gap-1.5">
+<span class="text-primary font-mono">Q3.</span>
+<span>Comment gérer les coureurs non licenciés ?</span>
+</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+              CourseDZ intègre la souscription automatisée à l'assurance sportive temporaire à la journée et la validation numérique du certificat médical type conforme aux directives fédérales.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface pt-16 pb-12 mt-12 border-t border-outline-variant/30"><div class="max-w-7xl mx-auto px-6 lg:px-12"><div class="p-8 rounded-xl bg-surface neo-raised-sm mb-12 flex flex-col md:flex-row items-center justify-between gap-6"><div class="flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-surface neo-inset flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[26px]">verified_user</span></div><div><p class="font-headline font-semibold text-on-surface text-sm">Cadre &amp; Réassurance Officielle Algérie</p><p class="text-xs text-on-surface-variant">Conformité Fédérations &amp; DGSN • Protocoles sécurisés Wilayas</p></div></div><div class="flex items-center gap-6"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">credit_card</span><span class="text-xs font-medium text-on-surface-variant">SATIM &amp; CIB</span></div><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">account_balance_wallet</span><span class="text-xs font-medium text-on-surface-variant">BaridiMob</span></div><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">support_agent</span><span class="text-xs font-medium text-on-surface-variant">Support 58 Wilayas</span></div></div></div><div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10"><div class="space-y-3"><div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-surface neo-raised-sm flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[16px]">timer</span></div><span class="font-headline font-bold text-on-surface">CourseDZ</span></div><p class="text-xs text-on-surface-variant leading-relaxed">L'infrastructure nationale dédiée au chronométrage, inscriptions numériques et homologations sportives en Algérie.</p></div><div><h4 class="font-headline text-xs font-bold uppercase tracking-wider text-on-surface mb-3">Navigation</h4><ul class="space-y-2 text-xs text-on-surface-variant"><li class="hover:text-on-surface transition-colors"><a data-path="pourquoi-coursedz" href="#">Pourquoi CourseDZ</a></li><li class="hover:text-on-surface transition-colors"><a data-path="comment-ca-marche" href="#">Comment ça marche</a></li><li class="hover:text-on-surface transition-colors"><a data-path="tarifs-et-simulateur" href="#">Tarifs &amp; Simulateur</a></li><li class="hover:text-on-surface transition-colors"><a data-path="faq-organisateurs" href="#">FAQ Organisateur</a></li></ul></div><div><h4 class="font-headline text-xs font-bold uppercase tracking-wider text-on-surface mb-3">Solutions</h4><ul class="space-y-2 text-xs text-on-surface-variant"><li class="hover:text-on-surface transition-colors">Chronométrage RFID &amp; Dossards</li><li class="hover:text-on-surface transition-colors">Billetterie &amp; Paiement Local</li><li class="hover:text-on-surface transition-colors">Gestion Bénévoles &amp; Ravitaillement</li><li class="hover:text-on-surface transition-colors">Attestations &amp; Résultats Live</li></ul></div><div><h4 class="font-headline text-xs font-bold uppercase tracking-wider text-on-surface mb-3">Contact &amp; Support</h4><p class="text-xs text-on-surface-variant mb-2">Cellule Partenariats &amp; Événements</p><p class="text-xs font-semibold text-primary mb-1">organisateurs@coursedz.com</p><p class="text-xs text-on-surface-variant">Alger • Oran • Constantine • Sud</p></div></div><div class="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-on-surface-variant border-t border-outline-variant/30 gap-4"><p>© 2025 CourseDZ — Course Algérie. Tous droits réservés.</p><div class="flex items-center gap-6"><span>Mentions Légales</span><span>Protection des Données</span><span>Conditions Générales</span></div></div></div></footer>
+<script src="nav.js"></script></body></html>

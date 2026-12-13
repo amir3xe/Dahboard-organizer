@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-secondary-fixed":"#1a1b26","surface-bright":"#edeef4","on-error":"#ffffff","on-secondary-container":"#585a68","on-surface":"#2e3040","surface-tint":"#6366f1","surface-container-high":"#dcdee4","secondary-container":"#d8dae6","outline":"#8a8c9a","on-error-container":"#991b1b","on-primary-fixed":"#1e1b4b","background":"#e8eaf0","inverse-primary":"#a5b4fc","tertiary-fixed-dim":"#c4b5fd","secondary-fixed":"#d8dae6","tertiary":"#7c3aed","surface-container-low":"#e5e7ed","inverse-on-surface":"#e8eaf0","tertiary-container":"#a78bfa","on-tertiary-fixed":"#2e1065","surface-container-highest":"#d6d8de","surface-variant":"#dcdee4","surface-container":"#e2e4ea","on-tertiary":"#ffffff","on-secondary-fixed-variant":"#404252","error-container":"#fee2e2","primary-fixed":"#e0e2ff","surface-container-lowest":"#f0f2f8","on-secondary":"#ffffff","primary-container":"#818cf8","primary":"#6366f1","on-primary-container":"#e0e2ff","on-surface-variant":"#585a68","on-primary":"#ffffff","on-tertiary-fixed-variant":"#5b21b6","surface-dim":"#d4d6dc","on-primary-fixed-variant":"#4338ca","on-background":"#2e3040","on-tertiary-container":"#3b1f63","primary-fixed-dim":"#a5b4fc","secondary":"#6c6e7e","tertiary-fixed":"#ede9fe","error":"#dc2626","surface":"#e8eaf0","secondary-fixed-dim":"#b8baca","inverse-surface":"#2e3040","outline-variant":"#d0d2dc"},"borderRadius":{"DEFAULT":"0.5rem","lg":"1rem","xl":"1.5rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["Plus Jakarta Sans"],"display":["Plus Jakarta Sans"],"body":["Plus Jakarta Sans"],"label":["Plus Jakarta Sans"]},"fontSize":{}}}};</script></head><body class="bg-surface font-body text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-4"><div class="flex items-center gap-3"><span class="text-lg font-headline font-semibold tracking-tight text-on-surface">CourseDZ</span><span class="bg-primary-fixed text-on-primary-fixed text-xs font-medium px-3 py-1 rounded-full">Mode Agent Terrain</span></div><div class="hidden md:flex items-center text-sm font-medium text-on-surface-variant">Semi-Marathon des Zianides 2025</div><div class="flex items-center gap-3"><select aria-label="Sélecteur de poste" class="bg-surface-container-low text-on-surface text-xs font-medium px-3 py-2 rounded-xl shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.5)] focus:outline-none"><option value="guichet-02">Guichet #02</option><option value="portique-sas-1">Portique SAS 1</option></select><div class="hidden sm:flex items-center gap-2 bg-surface px-3 py-1.5 rounded-full shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.6)] text-xs font-medium text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span><span>En ligne • Sync OK</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<div class="w-full max-w-[760px] mx-auto px-6 py-10 md:py-14 flex flex-col gap-10">
+<!-- 1) Grande carte néomorphique : Scanner le Pass QR (Check-in) -->
+<section class="bg-surface rounded-xl p-6 md:p-8 shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] flex flex-col gap-6">
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.6)] flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">qr_code_scanner</span>
+</div>
+<div>
+<h2 class="text-lg font-headline font-semibold text-on-surface tracking-tight">Scanner le Pass QR (Check-in)</h2>
+<p class="text-xs font-medium text-on-surface-variant">Lecteur optique actif • Prêt pour le contrôle</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.5)] text-xs font-medium text-primary">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          Actif
+        </span>
+</div>
+<!-- Lecteur optique actif (zone inset néomorphique) -->
+<div class="relative w-full h-52 rounded-xl bg-surface shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] flex flex-col items-center justify-center overflow-hidden">
+<div class="relative w-36 h-36 flex items-center justify-center">
+<!-- Coins de visée -->
+<span class="absolute top-0 left-0 w-6 h-6 rounded-tl-lg shadow-[-3px_-3px_0_0_#6366f1]"></span>
+<span class="absolute top-0 right-0 w-6 h-6 rounded-tr-lg shadow-[3px_-3px_0_0_#6366f1]"></span>
+<span class="absolute bottom-0 left-0 w-6 h-6 rounded-bl-lg shadow-[-3px_3px_0_0_#6366f1]"></span>
+<span class="absolute bottom-0 right-0 w-6 h-6 rounded-br-lg shadow-[3px_3px_0_0_#6366f1]"></span>
+<span class="material-symbols-outlined text-[52px] text-primary/40">qr_code_2</span>
+<!-- Ligne de scan animée -->
+<div class="absolute inset-x-2 h-0.5 bg-primary/80 rounded-full shadow-[0_0_8px_rgba(99,102,241,0.6)] transition-all duration-1000" id="scan-line"></div>
+</div>
+<span class="mt-3 text-xs font-medium text-on-surface-variant">Placez le QR Code face à la caméra</span>
+</div>
+<!-- Champ de saisie rapide -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">tag</span>
+<input class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-surface shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] text-sm font-medium text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none" id="bib-input" placeholder="Ou N° Dossard..." type="text"/>
+</div>
+<button class="px-6 py-3.5 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.08),-4px_-4px_8px_rgba(255,255,255,0.6)] active:shadow-[inset_3px_3px_6px_rgba(0,0,0,0.08),inset_-3px_-3px_6px_rgba(255,255,255,0.5)] text-sm font-semibold text-primary transition-all cursor-pointer flex items-center justify-center gap-2" id="search-bib-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">search</span>
+<span>Rechercher</span>
+</button>
+</div>
+</section>
+<!-- 2) Carte de résultat du scan -->
+<section class="bg-surface rounded-xl p-6 md:p-8 shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] flex flex-col gap-8 transition-all duration-300" id="result-card">
+<!-- Bandeau ACCÈS AUTORISÉ -->
+<div class="w-full rounded-xl bg-primary px-5 py-3.5 flex items-center justify-between gap-3 text-on-primary shadow-[4px_4px_10px_rgba(99,102,241,0.25),-4px_-4px_10px_rgba(255,255,255,0.5)]" id="status-banner">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-sm md:text-base font-headline font-semibold tracking-wide" id="status-text">ACCÈS AUTORISÉ — SAS 1</span>
+</div>
+<span class="text-xs font-medium bg-on-primary/20 px-2.5 py-1 rounded-full">Pass Valide</span>
+</div>
+<!-- Profil du coureur -->
+<div class="flex items-center gap-5">
+<div class="w-16 h-16 rounded-full bg-surface shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] flex items-center justify-center shrink-0">
+<span class="text-xl font-headline font-semibold text-primary">AB</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+<h3 class="text-2xl font-headline font-semibold text-on-surface tracking-tight truncate">Amina BETTICHE</h3>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.5)] text-sm font-semibold text-primary">#0102</span>
+</div>
+<p class="text-sm font-medium text-on-surface-variant mt-1">Licence FFA vérifiée • Certificat médical OK</p>
+</div>
+</div>
+<!-- 3) Trois gros blocs d'information très lisibles côte à côte -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="rounded-xl bg-surface p-5 shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] flex flex-col gap-1.5">
+<span class="text-xs font-medium text-on-surface-variant">Épreuve (Sub-event)</span>
+<span class="text-base font-headline font-semibold text-on-surface">Semi-Marathon 21.1 km</span>
+</div>
+<div class="rounded-xl bg-surface p-5 shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] flex flex-col gap-1.5">
+<span class="text-xs font-medium text-on-surface-variant">SAS assigné</span>
+<span class="text-base font-headline font-semibold text-primary">SAS 1 (Élite)</span>
+</div>
+<div class="rounded-xl bg-surface p-5 shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.5)] flex flex-col gap-1.5">
+<span class="text-xs font-medium text-on-surface-variant">Taille T-Shirt</span>
+<span class="text-base font-headline font-semibold text-on-surface">S</span>
+</div>
+</div>
+<!-- 4) Deux boutons d'action clairs -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+<button class="flex-1 py-4 px-6 rounded-xl bg-primary text-on-primary font-headline font-semibold text-base shadow-[6px_6px_12px_rgba(99,102,241,0.28),-6px_-6px_12px_rgba(255,255,255,0.6)] active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.2)] transition-all cursor-pointer flex items-center justify-center gap-2.5" id="confirm-btn" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span id="confirm-label">Confirmer l'entrée (Check-in)</span>
+</button>
+<button class="sm:w-auto py-4 px-6 rounded-xl bg-surface text-error font-medium text-sm shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.6)] active:shadow-[inset_3px_3px_6px_rgba(0,0,0,0.08),inset_-3px_-3px_6px_rgba(255,255,255,0.5)] transition-all cursor-pointer flex items-center justify-center gap-2" id="deny-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+<span>Refuser l'accès</span>
+</button>
+</div>
+</section>
+<!-- 5) Petit indicateur discret en bas -->
+<div class="flex items-center justify-center">
+<div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.5)] text-xs font-medium text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Pointés dans ce SAS : <strong class="font-semibold text-on-surface" id="sas-counter">148</strong> / 200</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const scanLine = document.getElementById('scan-line');
+    let down = true;
+    setInterval(() => {
+      if (!scanLine) return;
+      scanLine.style.transform = down ? 'translateY(48px)' : 'translateY(-48px)';
+      down = !down;
+    }, 1100);
+
+    const confirmBtn = document.getElementById('confirm-btn');
+    const confirmLabel = document.getElementById('confirm-label');
+    const denyBtn = document.getElementById('deny-btn');
+    const sasCounter = document.getElementById('sas-counter');
+    const statusBanner = document.getElementById('status-banner');
+    const statusText = document.getElementById('status-text');
+    let count = 148;
+
+    confirmBtn?.addEventListener('click', () => {
+      count += 1;
+      if (sasCounter) sasCounter.textContent = String(count);
+      if (confirmLabel) confirmLabel.textContent = 'Entrée confirmée ✓';
+      if (statusBanner) {
+        statusBanner.classList.remove('bg-error');
+        statusBanner.classList.add('bg-primary');
+      }
+      if (statusText) statusText.textContent = 'ACCÈS AUTORISÉ — SAS 1';
+      setTimeout(() => {
+        if (confirmLabel) confirmLabel.textContent = "Confirmer l'entrée (Check-in)";
+      }, 1800);
+    });
+
+    denyBtn?.addEventListener('click', () => {
+      if (statusBanner) {
+        statusBanner.classList.remove('bg-primary');
+        statusBanner.classList.add('bg-error');
+      }
+      if (statusText) statusText.textContent = 'ACCÈS REFUSÉ — CONTRÔLE REQUIS';
+    });
+  })();
+</script></main><footer class="w-full bg-surface-container-low py-8"><div class="max-w-7xl mx-auto px-6 lg:px-12 text-center text-on-surface-variant text-xs">CourseDZ • Mode Agent Terrain</div></footer><script src="nav.js"></script></body></html>

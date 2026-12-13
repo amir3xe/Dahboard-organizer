@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<!-- Copie noir et blanc de Workflow-Stitch/originaux/10.html. L'original n'est pas modifie. -->
+
+<html lang="fr"><head>
+<meta charset="utf-8"/><title>Semi-Marathon des Zianides 2026 — copie noir &amp; blanc | Nejri</title><meta name="description" content="Copie noir et blanc de originaux/10.html"/><link rel="icon" href="data:,"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-error": "#181818",
+            "on-tertiary": "#181818",
+            "tertiary-container": "#2a2a2a",
+            "surface-tint": "#f7f7f7",
+            "inverse-surface": "#f7f7f7",
+            "on-primary": "#181818",
+            "surface-container-lowest": "#111111",
+            "on-background": "#f7f7f7",
+            "surface": "#181818",
+            "on-secondary": "#181818",
+            "surface-dim": "#111111",
+            "on-secondary-container": "#d6d6d6",
+            "on-error-container": "#f7f7f7",
+            "background": "#181818",
+            "surface-container-highest": "#2e2e2e",
+            "outline": "#8a8a8a",
+            "on-tertiary-fixed": "#f7f7f7",
+            "surface-container-low": "#1c1c1c",
+            "secondary-fixed-dim": "#3a3a3a",
+            "surface-variant": "#2a2a2a",
+            "inverse-primary": "#181818",
+            "outline-variant": "#3a3a3a",
+            "error-container": "#2e2e2e",
+            "on-surface-variant": "#b8b8b8",
+            "tertiary": "#d6d6d6",
+            "primary-fixed-dim": "#3a3a3a",
+            "secondary": "#d6d6d6",
+            "on-secondary-fixed": "#f7f7f7",
+            "secondary-fixed": "#2e2e2e",
+            "error": "#f7f7f7",
+            "tertiary-fixed-dim": "#3a3a3a",
+            "surface-container-high": "#262626",
+            "on-primary-container": "#f7f7f7",
+            "on-surface": "#f7f7f7",
+            "primary-container": "#2e2e2e",
+            "on-primary-fixed-variant": "#b8b8b8",
+            "surface-bright": "#2a2a2a",
+            "inverse-on-surface": "#181818",
+            "on-primary-fixed": "#f7f7f7",
+            "primary-fixed": "#2e2e2e",
+            "secondary-container": "#2e2e2e",
+            "primary": "#f7f7f7",
+            "tertiary-fixed": "#2a2a2a",
+            "on-tertiary-fixed-variant": "#b8b8b8",
+            "on-tertiary-container": "#f7f7f7",
+            "surface-container": "#202020",
+            "on-secondary-fixed-variant": "#b8b8b8"
+          ,slate:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},gray:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},zinc:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},neutral:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},stone:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},red:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},orange:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},amber:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},yellow:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},lime:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},green:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},emerald:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},teal:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},cyan:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},sky:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},blue:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},indigo:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},violet:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},purple:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},fuchsia:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},pink:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},rose:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"}},
+          borderRadius: {
+            "DEFAULT": "0.75rem",
+            "lg": "1.25rem",
+            "xl": "1.75rem",
+            "2xl": "2.25rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            headline: ["Segoe UI"],
+            display: ["Segoe UI"],
+            body: ["Segoe UI"],
+            label: ["Segoe UI"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #e9e9e9;
+      }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { display: none; }
+    /* Silk Neomorphisme ultra-doux & fluide */
+    .silk-raised {
+      box-shadow: 10px 10px 24px rgba(173, 173, 173, 0.45), -10px -10px 24px rgba(255, 255, 255, 0.9);
+    }
+    .silk-raised-sm {
+      box-shadow: 5px 5px 14px rgba(173, 173, 173, 0.35), -5px -5px 14px rgba(255, 255, 255, 0.85);
+    }
+    .silk-inset {
+      box-shadow: inset 4px 4px 10px rgba(173, 173, 173, 0.4), inset -4px -4px 10px rgba(255, 255, 255, 0.85);
+    }
+    .silk-pill-active {
+      box-shadow: inset 3px 3px 7px rgba(173, 173, 173, 0.5), inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+    }
+  </style>
+<style id="nb-overrides">
+/* Couche N&B appliquee apres Tailwind : surfaces plates, aucune couleur. */
+html,body{max-width:100%}
+body{font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.neo-raised,.neo-raised-sm{box-shadow:none!important;border:1px solid rgba(255,255,255,.18)!important;background-color:#232323!important}
+.neo-inset{box-shadow:none!important}
+[class*="shadow-"]{box-shadow:none!important}
+[class*="brightness-"] , [class*="hover\:brightness"]{filter:none!important}
+.animate-pulse,.animate-ping,.animate-bounce{animation:none!important}
+.rounded-3xl,.rounded-2xl{border-radius:10px!important}
+:focus-visible{outline:2px solid #f7f7f7;outline-offset:2px}
+input[type="checkbox"],input[type="radio"],input[type="range"],progress{accent-color:#f7f7f7}
+::selection{background:#3a3a3a;color:#f7f7f7}
+[class*="bg-error-container"]{border-inline-start:3px solid #f7f7f7!important}
+[class*="bg-amber-500/10"],[class*="bg-amber-100"]{border-inline-start:3px dashed #b8b8b8!important}
+.text-\[9px\]{font-size:10px!important}.text-\[10px\]{font-size:11px!important}.text-\[11px\]{font-size:12px!important}
+.nb-badge{position:fixed;left:14px;bottom:14px;z-index:60;display:none;gap:8px;align-items:center;padding:7px 10px;border:1px solid rgba(255,255,255,.18);border-radius:8px;background:#232323;color:#b8b8b8;font:600 11px/1 "Segoe UI",Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.nb-badge a{color:#f7f7f7;text-decoration:none}.nb-badge a:hover{text-decoration:underline}
+@media (min-width:1024px){.nb-badge{display:flex}}
+@media (max-width:1024px){
+aside.fixed{position:static!important;width:100%!important;height:auto!important;padding:16px!important}
+.pl-72{padding-left:0!important}
+header.fixed{position:static!important;left:auto!important;right:auto!important;height:auto!important;flex-wrap:wrap;gap:10px;padding:12px 16px!important}
+main.pt-16{padding-top:0!important;padding-left:16px!important;padding-right:16px!important}
+nav[data-active-classes]{flex-direction:row!important;flex-wrap:wrap;gap:4px!important}
+nav[data-active-classes] a{white-space:nowrap}
+}
+</style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Sidebar Épurée Gauche -->
+<aside class="fixed left-0 top-0 h-full w-72 bg-surface z-50 flex flex-col justify-between p-6 select-none border-r border-outline-variant/30">
+<div class="flex flex-col gap-8">
+<!-- Logo Branding CourseDZ Pro -->
+<div class="flex items-center gap-3.5 px-2">
+<div class="w-12 h-12 rounded-2xl bg-surface silk-raised flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[26px]">directions_run</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline font-bold text-lg tracking-tight text-on-surface">CourseDZ</span>
+<span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono">Pro</span>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">Espace Organisateur</span>
+</div>
+</div>
+<!-- Badge Club Certifié -->
+<div class="p-4 rounded-2xl bg-surface silk-raised-sm flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[11px] font-semibold text-primary uppercase tracking-wider">Club Certifié</span>
+</div>
+<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant silk-inset">FAA</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface leading-snug">Club Athlétique Alger Centre</span>
+<span class="text-[11px] text-on-surface-variant font-medium mt-0.5">CAAC • Licence #ALG-16</span>
+</div>
+</div>
+<!-- Navigation Latérale -->
+<nav class="flex flex-col gap-1.5 mt-1">
+<a class="flex items-center justify-between px-4 py-3 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" href="#">
+<div class="flex items-center gap-3.5">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Vue d'ensemble</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-4 py-3 rounded-xl text-xs font-bold text-primary silk-inset transition-all" href="#">
+<div class="flex items-center gap-3.5">
+<span class="material-symbols-outlined text-[20px]">event</span>
+<span>Mes Événements</span>
+</div>
+<span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-primary/10 text-primary">1 Actif</span>
+</a>
+<a class="flex items-center justify-between px-4 py-3 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" href="#">
+<div class="flex items-center gap-3.5">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+<span>Inscriptions &amp; Dossiers</span>
+</div>
+<span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-surface-container-high text-on-surface-variant">48 att.</span>
+</a>
+<a class="flex items-center justify-between px-4 py-3 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" href="#">
+<div class="flex items-center gap-3.5">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+<span>Jour J &amp; Retrait</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-4 py-3 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" href="#">
+<div class="flex items-center gap-3.5">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span>Finances &amp; Payout</span>
+</div>
+<span class="text-[10px] font-mono text-on-surface-variant">DZD</span>
+</a>
+<a class="flex items-center justify-between px-4 py-3 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" href="#">
+<div class="flex items-center gap-3.5">
+<span class="material-symbols-outlined text-[20px]">forward_to_inbox</span>
+<span>Communications</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-4 py-3 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" href="#">
+<div class="flex items-center gap-3.5">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span>Club &amp; Équipe</span>
+</div>
+</a>
+</nav>
+</div>
+<!-- Hub Algérie Statut -->
+<div class="p-4 rounded-2xl bg-surface silk-raised-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface silk-inset flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">Algérie Hub Satim</span>
+<span class="text-[10px] text-on-surface-variant">BaridiMob Connecté</span>
+</div>
+</div>
+<div class="w-2 h-2 rounded-full bg-primary animate-ping"></div>
+</div>
+</aside>
+<!-- Page Content Container -->
+<div class="pl-72 flex flex-col min-h-screen">
+<!-- Top Header Navigation Bar -->
+<header class="fixed top-0 left-72 right-0 h-20 bg-surface/95 backdrop-blur-md z-40 px-10 flex items-center justify-between border-b border-outline-variant/20">
+<!-- Breadcrumb & Event Switcher -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">home</span>
+<span class="opacity-40">/</span>
+<span>Événements</span>
+<span class="opacity-40">/</span>
+<span class="text-primary font-semibold">Gestion directe</span>
+</div>
+<div class="h-5 w-px bg-outline-variant/40 mx-2"></div>
+<div class="h-10 px-4 rounded-xl bg-surface silk-inset flex items-center gap-2.5 text-xs font-semibold text-on-surface">
+<span class="material-symbols-outlined text-primary text-[18px]">trophy</span>
+<span>Semi-Marathon des Zianides 2026</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">expand_more</span>
+</div>
+</div>
+<!-- Status & Profile -->
+<div class="flex items-center gap-5">
+<div class="hidden xl:flex items-center gap-3 px-3.5 py-2 rounded-xl bg-surface silk-inset text-[11px] font-medium text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Datacenter Alger • 14ms</span>
+</div>
+<span class="text-outline-variant">|</span>
+<div class="flex items-center gap-1.5 text-primary font-semibold">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+<span>Passerelle SATIM OK</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="w-10 h-10 rounded-xl bg-surface silk-raised-sm flex items-center justify-center text-on-surface-variant hover:text-primary transition-all relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<button class="w-10 h-10 rounded-xl bg-surface silk-raised-sm flex items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[20px]">contact_support</span>
+</button>
+</div>
+<div class="h-6 w-px bg-outline-variant/40"></div>
+<div class="flex items-center gap-3 pl-1">
+<div class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center font-bold text-xs shadow-sm">
+            RB
+          </div>
+<div class="hidden md:flex flex-col text-left">
+<span class="text-xs font-bold text-on-surface">Rachid Benkhelifa</span>
+<span class="text-[11px] text-on-surface-variant">Directeur de Course</span>
+</div>
+<button class="ml-1 w-9 h-9 rounded-xl bg-surface silk-raised-sm flex items-center justify-center text-on-surface-variant hover:text-error transition-all" title="Déconnexion">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Workspace with Generous Air & Space -->
+<main class="w-full pt-28 px-12 pb-24 flex-1">
+<div class="max-w-7xl mx-auto flex flex-col gap-10">
+<!-- 1. HERO / HEADER ÉPURÉ (Silk Doux, Calme & Spacieux) -->
+<div class="w-full rounded-2xl bg-surface silk-raised p-8 md:p-10 relative overflow-hidden">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
+<div class="flex flex-col gap-3.5 max-w-3xl">
+<!-- Badges statut haut -->
+<div class="flex flex-wrap items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface silk-inset text-primary text-xs font-semibold">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                  Inscriptions Ouvertes • J-18
+                </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface silk-raised-sm text-on-surface text-xs font-medium">
+<span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+                  Épreuve Certifiée FAA
+                </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface silk-raised-sm text-on-surface-variant text-xs font-medium">
+<span class="material-symbols-outlined text-[15px]">location_on</span>
+                  Wilaya 13 - Tlemcen
+                </span>
+</div>
+<!-- Grand Titre Aéré -->
+<h1 class="text-2xl sm:text-3xl lg:text-4xl font-headline font-bold text-on-surface tracking-tight leading-tight mt-1">
+                Semi-Marathon des Zianides 2026
+              </h1>
+<!-- Sous-titre & Date -->
+<p class="text-sm text-on-surface-variant flex flex-wrap items-center gap-x-4 gap-y-2 font-medium">
+<span class="inline-flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_month</span>
+                  Dimanche 26 Octobre 2026
+                </span>
+<span class="opacity-40">•</span>
+<span>Esplanade Palais El Mechouar → Plateau Lalla Setti</span>
+<span class="opacity-40">•</span>
+<span class="text-primary font-semibold">3ème Édition Officielle</span>
+</p>
+</div>
+<!-- Actions légères et discrètes -->
+<div class="flex items-center gap-3 self-start lg:self-center">
+<button class="px-5 py-3 rounded-xl bg-surface silk-raised-sm hover:silk-inset text-xs font-semibold text-on-surface flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">edit</span>
+<span>Modifier</span>
+</button>
+<button class="px-5 py-3 rounded-xl bg-surface silk-raised hover:text-primary text-xs font-semibold text-on-surface flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Partager</span>
+</button>
+<button class="px-5 py-3 rounded-xl bg-primary text-on-primary text-xs font-semibold shadow-md hover:bg-primary/90 flex items-center gap-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+<span>Page Publique</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 2. BANDEAU DES 3 MÉTRIQUES ESSENTIELLES (Très Spacieux, Clarté Absolue) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Métrique 1: Remplissage global -->
+<div class="p-8 rounded-2xl bg-surface silk-raised flex flex-col justify-between gap-6">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Jauge &amp; Capacité</span>
+<span class="px-3 py-1 rounded-full bg-surface silk-inset text-xs font-bold text-primary font-mono">84%</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-extrabold text-on-surface font-headline tracking-tight">1 260</span>
+<span class="text-sm font-medium text-on-surface-variant">/ 1 500 inscrits</span>
+</div>
+<p class="text-xs text-on-surface-variant">Reste 240 dossards disponibles</p>
+</div>
+<!-- Barre de progression fine, satinée et élégante -->
+<div class="w-full">
+<div class="w-full h-2.5 rounded-full bg-surface silk-inset p-0.5 overflow-hidden flex">
+<div class="h-full bg-primary rounded-full transition-all duration-500" style="width: 84%;"></div>
+</div>
+<div class="flex justify-between items-center text-[11px] text-on-surface-variant mt-2">
+<span>Semi (780) • 10K (380)</span>
+<span class="font-medium text-primary">Quota wilaya</span>
+</div>
+</div>
+</div>
+<!-- Métrique 2: Recettes nettes -->
+<div class="p-8 rounded-2xl bg-surface silk-raised flex flex-col justify-between gap-6">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Recettes Encaissées</span>
+<span class="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-semibold">SATIM / Baridi</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-extrabold text-on-surface font-headline tracking-tight">2 145 000</span>
+<span class="text-sm font-bold text-primary font-mono">DZD</span>
+</div>
+<p class="text-xs text-on-surface-variant">1 184 paiements bancaires validés</p>
+</div>
+<div class="pt-2 border-t border-outline-variant/30 flex items-center justify-between text-xs text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                BaridiMob 92%
+              </span>
+<a class="text-primary font-semibold hover:underline flex items-center gap-1" href="#">
+<span>Rapprochement</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Métrique 3: SAS & Horaires -->
+<div class="p-8 rounded-2xl bg-surface silk-raised flex flex-col justify-between gap-6">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Départ &amp; Horaires</span>
+<span class="px-3 py-1 rounded-full bg-surface silk-inset text-xs font-semibold text-on-surface">3 Vagues</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-extrabold text-on-surface font-headline tracking-tight">07h30</span>
+<span class="text-xs font-semibold text-on-surface-variant font-mono">GMT+1</span>
+</div>
+<p class="text-xs text-on-surface-variant">Top départ SAS 1 Élite • Tapis RFID DZ</p>
+</div>
+<div class="pt-2 border-t border-outline-variant/30 flex items-center justify-between text-xs text-on-surface-variant">
+<span class="truncate">Esplanade Palais El Mechouar</span>
+<span class="font-medium text-primary shrink-0">Chrono Live</span>
+</div>
+</div>
+</div>
+<!-- 3. NAVIGATION PAR ONGLETS ÉPURÉS (Silk Minimaliste) -->
+<div class="flex items-center gap-3 p-1.5 rounded-2xl bg-surface silk-inset w-fit overflow-x-auto max-w-full">
+<button class="px-5 py-2.5 rounded-xl bg-surface silk-raised text-xs font-bold text-primary transition-all flex items-center gap-2 shrink-0">
+<span class="material-symbols-outlined text-[17px]">group</span>
+<span>Coureurs Inscrits</span>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-mono">1 260</span>
+</button>
+<button class="px-5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2 shrink-0">
+<span class="material-symbols-outlined text-[17px]">alt_route</span>
+<span>SAS &amp; Formats</span>
+</button>
+<button class="px-5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2 shrink-0">
+<span class="material-symbols-outlined text-[17px]">inventory_2</span>
+<span>Village &amp; Retrait Dossards</span>
+</button>
+<button class="px-5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2 shrink-0">
+<span class="material-symbols-outlined text-[17px]">medical_services</span>
+<span>Réglementation &amp; Santé</span>
+</button>
+</div>
+<!-- 4. CONTENU DE L'ONGLET PRINCIPAL : COUREURS INSCRITS (Grand Confort Visuel) -->
+<div class="rounded-2xl bg-surface silk-raised p-8 md:p-10 flex flex-col gap-8">
+<!-- Barre d'outils ultra-clean et aérée -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-2">
+<!-- Champ de recherche aéré -->
+<div class="relative w-full lg:max-w-md">
+<span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="w-full pl-11 pr-5 py-3 rounded-xl bg-surface silk-inset text-xs text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-1 focus:ring-primary/40 border-0" id="runnerSearchInput" placeholder="Rechercher par nom, prénom, dossard, wilaya..." type="text"/>
+</div>
+<!-- Filtres Pill Discrets et Actions -->
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex items-center gap-1.5 p-1 rounded-xl bg-surface silk-inset">
+<button class="filter-pill active px-3.5 py-2 rounded-lg bg-surface silk-raised-sm text-xs font-bold text-primary transition-all" data-filter="all">
+                  Tous (1 260)
+                </button>
+<button class="filter-pill px-3.5 py-2 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" data-filter="valide">
+                  Validés (1 184)
+                </button>
+<button class="filter-pill px-3.5 py-2 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" data-filter="attente">
+                  Médical à vérifier (48)
+                </button>
+<button class="filter-pill px-3.5 py-2 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all" data-filter="baridi">
+                  BaridiMob (28)
+                </button>
+</div>
+<!-- SAS Dropdown discret -->
+<select class="py-2.5 px-4 rounded-xl bg-surface silk-raised-sm text-xs font-medium text-on-surface cursor-pointer focus:outline-none border-0" id="sasFilterSelect">
+<option value="all">Tous les SAS</option>
+<option value="sas1">SAS 1 (&lt; 1h20)</option>
+<option value="sas2">SAS 2 (1h20 - 1h45)</option>
+<option value="sas3">SAS 3 (&gt; 1h45)</option>
+<option value="10k">Format 10K Open</option>
+</select>
+<button class="px-4 py-2.5 rounded-xl bg-surface silk-raised-sm hover:silk-inset text-xs font-semibold text-primary flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[17px]">file_download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- Tableau Spacieux avec un Interligne Généreux -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse" id="runnersTable">
+<thead>
+<tr class="border-b border-outline-variant/30 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
+<th class="py-4 px-6">Coureur</th>
+<th class="py-4 px-4">Dossard</th>
+<th class="py-4 px-4">Épreuve / SAS</th>
+<th class="py-4 px-4">Origine / Wilaya</th>
+<th class="py-4 px-4">Statut Dossier</th>
+<th class="py-4 px-6 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20 text-xs">
+<!-- Ligne 1 -->
+<tr class="runner-row hover:bg-surface-container-lowest/50 transition-colors" data-bib="0104" data-name="kheireddine boudjemline" data-sas="sas1" data-status="valide" data-wilaya="16 alger">
+<td class="py-5 px-6">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-surface silk-raised-sm flex items-center justify-center font-bold text-primary font-mono">
+                        KB
+                      </div>
+<div class="flex flex-col">
+<span class="font-bold text-on-surface text-sm">Kheireddine Boudjemline</span>
+<span class="text-xs text-on-surface-variant">Homme • 29 ans • Club CREPS Alger</span>
+</div>
+</div>
+</td>
+<td class="py-5 px-4 font-mono font-bold text-error">
+<span class="px-3 py-1.5 rounded-lg bg-surface silk-inset inline-block">#151515</span>
+</td>
+<td class="py-5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Semi-Marathon 21.1 km</span>
+<span class="text-[11px] text-error font-medium flex items-center gap-1.5 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+                        SAS 1 (&lt; 1h20)
+                      </span>
+</div>
+</td>
+<td class="py-5 px-4 text-on-surface-variant font-medium">
+                    16 - Alger
+                  </td>
+<td class="py-5 px-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface silk-inset text-primary font-semibold text-xs">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+                      Validé complet
+                    </span>
+</td>
+<td class="py-5 px-6 text-right">
+<button class="px-4 py-2 rounded-xl bg-surface silk-raised-sm hover:silk-inset text-primary font-semibold text-xs transition-all" onclick="openModal('Kheireddine Boudjemline', '#151515', 'Semi-Marathon 21.1K', 'SAS 1 Élite', '16 - Alger', 'Validé • Licence FAA #44921', '01h12m (Record pers.)')">
+                      Voir fiche
+                    </button>
+</td>
+</tr>
+<!-- Ligne 2 -->
+<tr class="runner-row hover:bg-surface-container-lowest/50 transition-colors" data-bib="0248" data-name="amina benali" data-sas="sas2" data-status="attente" data-wilaya="13 tlemcen">
+<td class="py-5 px-6">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-surface silk-raised-sm flex items-center justify-center font-bold text-tertiary font-mono">
+                        AB
+                      </div>
+<div class="flex flex-col">
+<span class="font-bold text-on-surface text-sm">Amina Benali</span>
+<span class="text-xs text-on-surface-variant">Femme • 34 ans • Individuel</span>
+</div>
+</div>
+</td>
+<td class="py-5 px-4 font-mono font-bold text-primary">
+<span class="px-3 py-1.5 rounded-lg bg-surface silk-inset inline-block">#262626</span>
+</td>
+<td class="py-5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Semi-Marathon 21.1 km</span>
+<span class="text-[11px] text-primary font-medium flex items-center gap-1.5 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                        SAS 2 (1h20 - 1h45)
+                      </span>
+</div>
+</td>
+<td class="py-5 px-4 text-on-surface-variant font-medium">
+                    13 - Tlemcen
+                  </td>
+<td class="py-5 px-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container/70 text-on-error-container font-semibold text-xs">
+<span class="material-symbols-outlined text-[15px]">warning</span>
+                      Médical à vérifier
+                    </span>
+</td>
+<td class="py-5 px-6 text-right">
+<button class="px-4 py-2 rounded-xl bg-surface silk-raised-sm hover:silk-inset text-primary font-semibold text-xs transition-all" onclick="openModal('Amina Benali', '#262626', 'Semi-Marathon 21.1K', 'SAS 2 Régulier', '13 - Tlemcen', 'En attente de validation médecin', '01h38m (Estimé)')">
+                      Voir fiche
+                    </button>
+</td>
+</tr>
+<!-- Ligne 3 -->
+<tr class="runner-row hover:bg-surface-container-lowest/50 transition-colors" data-bib="0812" data-name="tarek meziane" data-sas="10k" data-status="baridi" data-wilaya="31 oran">
+<td class="py-5 px-6">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-surface silk-raised-sm flex items-center justify-center font-bold text-secondary font-mono">
+                        TM
+                      </div>
+<div class="flex flex-col">
+<span class="font-bold text-on-surface text-sm">Tarek Meziane</span>
+<span class="text-xs text-on-surface-variant">Homme • 41 ans • Gazelec Oran</span>
+</div>
+</div>
+</td>
+<td class="py-5 px-4 font-mono font-bold text-tertiary">
+<span class="px-3 py-1.5 rounded-lg bg-surface silk-inset inline-block">#747474</span>
+</td>
+<td class="py-5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">10 km Populaire Open</span>
+<span class="text-[11px] text-secondary font-medium flex items-center gap-1.5 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                        Peloton 10K
+                      </span>
+</div>
+</td>
+<td class="py-5 px-4 text-on-surface-variant font-medium">
+                    31 - Oran
+                  </td>
+<td class="py-5 px-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface silk-inset text-primary font-semibold text-xs">
+<span class="material-symbols-outlined text-[15px]">account_balance</span>
+                      BaridiMob Vérifié
+                    </span>
+</td>
+<td class="py-5 px-6 text-right">
+<button class="px-4 py-2 rounded-xl bg-surface silk-raised-sm hover:silk-inset text-primary font-semibold text-xs transition-all" onclick="openModal('Tarek Meziane', '#747474', '10 km Populaire', 'SAS 10K Peloton', '31 - Oran', 'Paiement BaridiMob #TX-90231 validé', '44m 20s')">
+                      Voir fiche
+                    </button>
+</td>
+</tr>
+<!-- Ligne 4 -->
+<tr class="runner-row hover:bg-surface-container-lowest/50 transition-colors" data-bib="0644" data-name="samia djebbar" data-sas="sas3" data-status="valide" data-wilaya="25 constantine">
+<td class="py-5 px-6">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-surface silk-raised-sm flex items-center justify-center font-bold text-tertiary font-mono">
+                        SD
+                      </div>
+<div class="flex flex-col">
+<span class="font-bold text-on-surface text-sm">Samia Djebbar</span>
+<span class="text-xs text-on-surface-variant">Femme • 27 ans • Individuel</span>
+</div>
+</div>
+</td>
+<td class="py-5 px-4 font-mono font-bold text-tertiary">
+<span class="px-3 py-1.5 rounded-lg bg-surface silk-inset inline-block">#595959</span>
+</td>
+<td class="py-5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Semi-Marathon 21.1 km</span>
+<span class="text-[11px] text-tertiary font-medium flex items-center gap-1.5 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                        SAS 3 (&gt; 1h45)
+                      </span>
+</div>
+</td>
+<td class="py-5 px-4 text-on-surface-variant font-medium">
+                    25 - Constantine
+                  </td>
+<td class="py-5 px-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface silk-inset text-primary font-semibold text-xs">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+                      Validé complet
+                    </span>
+</td>
+<td class="py-5 px-6 text-right">
+<button class="px-4 py-2 rounded-xl bg-surface silk-raised-sm hover:silk-inset text-primary font-semibold text-xs transition-all" onclick="openModal('Samia Djebbar', '#595959', 'Semi-Marathon 21.1K', 'SAS 3 Loisir', '25 - Constantine', 'Certificat médical homologué', '01h58m')">
+                      Voir fiche
+                    </button>
+</td>
+</tr>
+<!-- Ligne 5 -->
+<tr class="runner-row hover:bg-surface-container-lowest/50 transition-colors" data-bib="0950" data-name="yacine larbi" data-sas="10k" data-status="valide" data-wilaya="13 tlemcen">
+<td class="py-5 px-6">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-surface silk-raised-sm flex items-center justify-center font-bold text-primary font-mono">
+                        YL
+                      </div>
+<div class="flex flex-col">
+<span class="font-bold text-on-surface text-sm">Yacine Larbi</span>
+<span class="text-xs text-on-surface-variant">Homme • 22 ans • Univ. Tlemcen</span>
+</div>
+</div>
+</td>
+<td class="py-5 px-4 font-mono font-bold text-secondary">
+<span class="px-3 py-1.5 rounded-lg bg-surface silk-inset inline-block">#848484</span>
+</td>
+<td class="py-5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">10 km Populaire Open</span>
+<span class="text-[11px] text-secondary font-medium flex items-center gap-1.5 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                        Peloton 10K
+                      </span>
+</div>
+</td>
+<td class="py-5 px-4 text-on-surface-variant font-medium">
+                    13 - Tlemcen
+                  </td>
+<td class="py-5 px-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface silk-inset text-primary font-semibold text-xs">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+                      Validé complet
+                    </span>
+</td>
+<td class="py-5 px-6 text-right">
+<button class="px-4 py-2 rounded-xl bg-surface silk-raised-sm hover:silk-inset text-primary font-semibold text-xs transition-all" onclick="openModal('Yacine Larbi', '#848484', '10 km Populaire', 'SAS 10K Peloton', '13 - Tlemcen', 'Licence Universitaire validée', '39m 10s')">
+                      Voir fiche
+                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Aérée -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-outline-variant/30 text-xs text-on-surface-variant">
+<span class="font-medium">Affichage de 5 coureurs sur un total de 1 260 inscrits</span>
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 rounded-xl bg-surface silk-raised-sm hover:silk-inset flex items-center justify-center text-on-surface transition-all">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<span class="w-9 h-9 rounded-xl bg-surface silk-inset font-bold text-primary flex items-center justify-center">1</span>
+<button class="w-9 h-9 rounded-xl bg-surface silk-raised-sm hover:silk-inset font-medium text-on-surface flex items-center justify-center transition-all">2</button>
+<button class="w-9 h-9 rounded-xl bg-surface silk-raised-sm hover:silk-inset font-medium text-on-surface flex items-center justify-center transition-all">3</button>
+<span class="px-1 text-on-surface-variant">...</span>
+<button class="w-9 h-9 rounded-xl bg-surface silk-raised-sm hover:silk-inset font-medium text-on-surface flex items-center justify-center transition-all">252</button>
+<button class="w-9 h-9 rounded-xl bg-surface silk-raised-sm hover:silk-inset flex items-center justify-center text-on-surface transition-all">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Modal Fiche Coureur (Silk Doux) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/20 backdrop-blur-sm hidden px-4" id="runnerModal">
+<div class="w-full max-w-xl rounded-2xl bg-surface silk-raised p-8 flex flex-col gap-6 relative animate-in fade-in zoom-in-95 duration-200">
+<div class="flex items-center justify-between pb-2 border-b border-outline-variant/30">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[22px]">badge</span>
+<h3 class="text-base font-bold text-on-surface font-headline">Fiche Coureur &amp; Validation</h3>
+</div>
+<button class="w-9 h-9 rounded-xl bg-surface silk-raised-sm hover:silk-inset flex items-center justify-center text-on-surface-variant hover:text-error transition-all" onclick="closeModal()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex items-center gap-4 p-5 rounded-xl bg-surface silk-inset">
+<div class="w-14 h-14 rounded-2xl bg-surface silk-raised-sm flex items-center justify-center text-xl font-bold text-primary font-mono" id="modalInitials">
+          KB
+        </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-3">
+<span class="text-base font-bold text-on-surface" id="modalName">Kheireddine Boudjemline</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface silk-raised-sm text-xs font-mono font-bold text-error" id="modalBib">#151515</span>
+</div>
+<span class="text-xs text-on-surface-variant mt-0.5" id="modalWilaya">Wilaya 16 - Alger</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 text-xs">
+<div class="p-4 rounded-xl bg-surface silk-inset flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Épreuve</span>
+<span class="font-bold text-on-surface" id="modalFormat">Semi-Marathon 21.1K</span>
+</div>
+<div class="p-4 rounded-xl bg-surface silk-inset flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">SAS Attribué</span>
+<span class="font-bold text-primary" id="modalSas">SAS 1 Élite (&lt; 1h20)</span>
+</div>
+<div class="p-4 rounded-xl bg-surface silk-inset flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Temps Référence</span>
+<span class="font-bold text-on-surface" id="modalChrono">01h12m</span>
+</div>
+<div class="p-4 rounded-xl bg-surface silk-inset flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Statut Médical</span>
+<span class="font-bold text-primary" id="modalStatus">Validé • Licence FAA</span>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface silk-inset flex flex-col gap-2.5">
+<span class="text-xs font-bold text-on-surface">Pièces Justificatives</span>
+<div class="flex items-center justify-between text-xs text-on-surface-variant">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[17px]">task_alt</span>
+            Certificat médical / Licence
+          </span>
+<span class="text-primary font-semibold">Téléchargé (PDF)</span>
+</div>
+<div class="flex items-center justify-between text-xs text-on-surface-variant">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[17px]">task_alt</span>
+            Paiement BaridiMob Satim
+          </span>
+<span class="text-primary font-semibold">Confirmé 2 000 DZD</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-5 py-2.5 rounded-xl bg-surface silk-raised-sm hover:silk-inset text-xs font-semibold text-on-surface-variant transition-all" onclick="closeModal()">
+          Fermer
+        </button>
+<button class="px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold shadow-md active:scale-95 transition-transform" onclick="closeModal()">
+          Valider le dossier
+        </button>
+</div>
+</div>
+</div>
+<script>
+    // Live Search & Multi-criteria Filtering
+    const searchInput = document.getElementById('runnerSearchInput');
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const sasSelect = document.getElementById('sasFilterSelect');
+    const rows = document.querySelectorAll('.runner-row');
+
+    let currentStatusFilter = 'all';
+
+    function applyFilters() {
+      const term = searchInput.value.toLowerCase().trim();
+      const sas = sasSelect.value;
+
+      rows.forEach(row => {
+        const name = row.getAttribute('data-name');
+        const bib = row.getAttribute('data-bib');
+        const wilaya = row.getAttribute('data-wilaya');
+        const status = row.getAttribute('data-status');
+        const rowSas = row.getAttribute('data-sas');
+
+        const matchesSearch = !term || name.includes(term) || bib.includes(term) || wilaya.includes(term);
+        const matchesStatus = currentStatusFilter === 'all' || status === currentStatusFilter;
+        const matchesSas = sas === 'all' || rowSas === sas;
+
+        if (matchesSearch && matchesStatus && matchesSas) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        filterPills.forEach(p => {
+          p.classList.remove('active', 'silk-raised-sm', 'text-primary', 'font-bold');
+          p.classList.add('text-on-surface-variant', 'font-medium');
+        });
+        pill.classList.add('active', 'silk-raised-sm', 'text-primary', 'font-bold');
+        pill.classList.remove('text-on-surface-variant', 'font-medium');
+
+        currentStatusFilter = pill.getAttribute('data-filter');
+        applyFilters();
+      });
+    });
+
+    if (sasSelect) {
+      sasSelect.addEventListener('change', applyFilters);
+    }
+
+    // Modal Interaction
+    function openModal(name, bib, format, sas, wilaya, status, chrono) {
+      const modal = document.getElementById('runnerModal');
+      document.getElementById('modalName').innerText = name;
+      document.getElementById('modalBib').innerText = bib;
+      document.getElementById('modalFormat').innerText = format;
+      document.getElementById('modalSas').innerText = sas;
+      document.getElementById('modalWilaya').innerText = wilaya;
+      document.getElementById('modalStatus').innerText = status;
+      document.getElementById('modalChrono').innerText = chrono;
+
+      const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+      document.getElementById('modalInitials').innerText = initials;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('runnerModal');
+      modal.classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+<script src="nav.js"></script><div class="nb-badge"><span>Copie N&amp;B</span><a href="../originaux/10.html">original</a><span aria-hidden="true">/</span><a href="../index.html">planche</a></div>
+</body></html>

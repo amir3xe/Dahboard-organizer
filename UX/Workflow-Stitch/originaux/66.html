@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary-container":"#dad7ff","on-tertiary":"#ffffff","surface-variant":"#dae2fd","surface-container-lowest":"#ffffff","tertiary":"#703a00","inverse-surface":"#283044","on-tertiary-fixed-variant":"#6e3900","surface-tint":"#4d44e3","on-background":"#131b2e","surface-dim":"#d2d9f4","on-surface-variant":"#464555","primary":"#3525cd","on-tertiary-container":"#ffd2b1","tertiary-container":"#934e00","surface-container-low":"#f2f3ff","on-secondary-fixed-variant":"#005137","tertiary-fixed":"#ffdcc3","on-secondary-container":"#00714e","secondary-fixed":"#85f8c4","on-secondary":"#ffffff","secondary-container":"#82f5c1","on-secondary-fixed":"#002114","surface-container-highest":"#dae2fd","primary-fixed":"#e2dfff","primary-container":"#4f46e5","error":"#ba1a1a","on-tertiary-fixed":"#2f1500","inverse-on-surface":"#eef0ff","surface-container":"#eaedff","surface-container-high":"#e2e7ff","surface-bright":"#faf8ff","inverse-primary":"#c3c0ff","surface":"#faf8ff","secondary":"#006c4a","on-surface":"#131b2e","error-container":"#ffdad6","secondary-fixed-dim":"#68dba9","primary-fixed-dim":"#c3c0ff","on-error":"#ffffff","on-error-container":"#93000a","background":"#faf8ff","on-primary":"#ffffff","on-primary-fixed-variant":"#3323cc","outline":"#777587","outline-variant":"#c7c4d8","on-primary-fixed":"#0f0069","tertiary-fixed-dim":"#ffb77d"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"space-lg":"1.5rem","space-xs":"0.25rem",margin:"1rem","space-md":"1rem","space-sm":"0.5rem","space-xl":"2.5rem","margin-desktop":"2rem",gutter:"1rem","gutter-desktop":"1.5rem"},fontFamily:{display:["Plus Jakarta Sans"],"label-sm":["Inter"],"body-md":["Inter"],"data-mono":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"title-md":["Inter"],"body-sm":["Inter"],"headline-md":["Plus Jakarta Sans"],"label-md":["Inter"],"body-lg":["Inter"]},fontSize:{display:["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"data-mono":["13px",{lineHeight:"18px",letterSpacing:"-0.01em",fontWeight:"500"}],"headline-sm":["18px",{lineHeight:"26px",letterSpacing:"-0.005em",fontWeight:"600"}],"headline-lg-mobile":["26px",{lineHeight:"34px",letterSpacing:"-0.015em",fontWeight:"700"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"title-md":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-md":["13px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"500"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 min-h-0"><div class="h-16 px-space-md flex items-center justify-between bg-surface-container-low"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">timer</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm uppercase tracking-tight text-primary leading-none">Course DZ</span><span class="font-label-sm text-label-sm text-on-surface-variant">Espace Organisateur</span></div></div><div class="px-space-xs py-0.5 rounded bg-surface-container-highest font-label-sm text-label-sm text-on-surface-variant font-mono">v2.4</div></div><div class="px-space-md py-space-sm bg-surface-container"><label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Organisation active</label><button class="w-full flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest text-left shadow-[0_1px_4px_rgba(0,0,0,0.02)] hover:bg-surface-bright transition-colors"><div class="flex items-center gap-space-sm min-w-0"><span class="material-symbols-outlined text-primary text-[18px] shrink-0">stadium</span><div class="min-w-0"><div class="font-label-md text-label-md truncate text-on-surface font-medium">Marathon des Oasis</div><div class="font-body-sm text-body-sm text-on-surface-variant truncate">Club Athlétisme Biskra</div></div></div><span class="material-symbols-outlined text-on-surface-variant text-[16px] shrink-0">unfold_more</span></button></div><div class="px-space-md py-space-sm"><div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-high"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Phase</span></div><span class="font-label-sm text-label-sm text-on-secondary-container bg-secondary-container px-space-xs py-0.5 rounded font-medium">Inscriptions Ouvertes</span></div></div><nav class="flex-1 overflow-y-auto px-space-sm py-space-xs space-y-4" data-active-classes="bg-primary-container text-on-primary-container font-medium rounded-lg"><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Général</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="accueil" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span>Accueil</a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Courses &amp; Épreuves</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="evenements" href="#"><span class="material-symbols-outlined text-[18px]">event_note</span>Mes courses</a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="editions" href="#"><span class="material-symbols-outlined text-[18px]">calendar_month</span>Éditions &amp; Parcours</a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Athlètes &amp; Dossiers</div><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="inscriptions-dossiers" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">group</span>Inscriptions</div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface">148</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="validation-dossiers" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>File de validation</div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary">19</span></a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Opérations Direct</div><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2 transition-colors bg-primary-container text-on-primary-container font-medium rounded-lg" data-path="jour-j-scan" href="#"><span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>Scan &amp; Dossards</a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="chronometrage-live" href="#"><span class="material-symbols-outlined text-[18px]">speed</span>Télémétrie &amp; Splits</a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Gestion &amp; Admin</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="finances-versements" href="#"><span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>Finances &amp; Recettes</a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="equipe-roles" href="#"><span class="material-symbols-outlined text-[18px]">badge</span>Équipe &amp; Bénévoles</a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="parametres-organisation" href="#"><span class="material-symbols-outlined text-[18px]">tune</span>Paramètres</a></div></nav></div><div class="p-space-sm bg-surface-container-low"><div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-2 h-2 rounded-full bg-secondary"></div><div class="font-label-sm text-label-sm text-on-surface-variant">Chrono Synchro: Algérie/CET</div></div><span class="material-symbols-outlined text-secondary text-[16px]">wifi</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40"><div class="h-16 w-full px-space-md flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><span class="hover:text-on-surface">Biskra</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="text-on-surface font-medium">Marathon des Oasis 2025</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="px-space-xs py-0.5 rounded bg-surface-container font-mono text-[11px]">21.1K Semi &amp; 42K</span></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-md px-space-md py-1 rounded bg-surface-container-low"><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant">Dossards payés</span><span class="font-data-mono text-data-mono font-medium text-on-surface">1,240 / 1,500</span></div><div class="h-6 w-px bg-surface-variant"></div><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant">Certificats Validés</span><span class="font-data-mono text-data-mono font-medium text-secondary">92.4%</span></div><div class="h-6 w-px bg-surface-variant"></div><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant">Recettes DZD</span><span class="font-data-mono text-data-mono font-medium text-primary">3,100,000 DA</span></div></div><div class="flex items-center bg-surface-container-high rounded p-0.5"><button class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface text-primary font-medium shadow-[0_1px_2px_rgba(0,0,0,0.05)]">FR</button><button class="px-2 py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface">AR</button></div><button class="relative p-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><button class="p-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">help_outline</span></button><div class="h-6 w-px bg-surface-variant"></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="text-right hidden sm:block"><div class="font-label-md text-label-md text-on-surface font-medium">Karim Mansouri</div><div class="font-label-sm text-label-sm text-on-surface-variant">Directeur de Course</div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full p-space-md lg:p-space-lg space-y-space-md">
+<!-- BARRE SUPÉRIEURE DE PILOTAGE DE GUICHET (OFFLINE & MODES) -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-container-low p-space-md rounded-xl shadow-sm">
+<div class="flex flex-wrap items-center gap-space-md">
+<!-- Mode Switcher -->
+<div class="inline-flex p-1 bg-surface-container-highest rounded-lg">
+<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded-lg bg-surface font-title-md text-title-md text-primary shadow-sm transition-all" id="modePickupBtn">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+<span>Retrait des Dossiers (J-2 à J-0)</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-title-md text-title-md transition-all" id="modeSasBtn">
+<span class="material-symbols-outlined text-[18px]">sensor_door</span>
+<span>Check-in SAS Départ (Jour J)</span>
+</button>
+</div>
+<!-- Guichet ID Badge -->
+<div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container rounded font-mono font-label-md text-label-md text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>POSTE-04 / Biskra Centre</span>
+</div>
+</div>
+<!-- Resilience & Sync Pill (Observation C8 & W4) -->
+<div class="flex items-center gap-space-sm bg-secondary-container/60 text-on-secondary-container px-space-md py-2 rounded-lg text-body-sm font-body-sm font-medium">
+<div class="relative flex items-center justify-center">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-ping absolute opacity-75"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+</div>
+<span>Mode Hors-ligne Synchro Locale Active</span>
+<span class="text-on-surface-variant/70">|</span>
+<span class="font-data-mono text-data-mono font-medium">Synchro il y a 12s (0 conflit)</span>
+<button class="ml-2 hover:opacity-80 p-0.5 rounded transition-transform active:rotate-180" title="Forcer synchro">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+</button>
+</div>
+</div>
+<!-- CONSOLE CENTRALE DE RECHERCHE ET SCAN QR -->
+<div class="relative bg-surface-container-lowest p-space-md rounded-xl shadow-md space-y-space-sm">
+<div class="flex flex-col md:flex-row items-center gap-space-md">
+<!-- Input de Scan ultra réactif -->
+<div class="relative flex-1 w-full">
+<div class="absolute inset-y-0 left-0 pl-space-md flex items-center pointer-events-none text-primary">
+<span class="material-symbols-outlined text-[24px]">qr_code_scanner</span>
+</div>
+<input autofocus="" class="w-full pl-12 pr-28 py-3.5 bg-surface-container-low text-on-surface font-title-md text-title-md rounded-xl placeholder:text-outline focus:outline-none focus:bg-surface focus:shadow-md transition-all" id="mainSearchInput" placeholder="Scanner QR Pass participant ou chercher par Nom, Dossard, Téléphone... (F1)" type="text" value="QR-DZ-2025-0842"/>
+<div class="absolute inset-y-0 right-0 pr-space-md flex items-center gap-space-xs">
+<span class="px-2 py-1 rounded bg-surface-container-highest text-on-surface-variant font-mono font-label-sm text-label-sm">ESC Effacer</span>
+</div>
+</div>
+<!-- Quick Action Scan Direct / Webcam toggle -->
+<div class="flex items-center gap-space-xs shrink-0 w-full md:w-auto">
+<button class="flex-1 md:flex-initial flex items-center justify-center gap-space-xs px-space-md py-3.5 bg-primary text-on-primary rounded-xl font-label-md text-label-md hover:bg-primary-container shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+<span>Caméra Scan</span>
+</button>
+<button class="p-3.5 bg-surface-container-high text-on-surface rounded-xl hover:bg-surface-variant transition-colors" title="Raccourcis clavier">
+<span class="material-symbols-outlined text-[18px]">keyboard</span>
+</button>
+</div>
+</div>
+<!-- Scan status quick telemetry pills / filters -->
+<div class="flex flex-wrap items-center gap-space-xs pt-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mr-2">Derniers statuts reconnus :</span>
+<button class="px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Dossier Prêt (102)
+      </button>
+<button class="px-space-sm py-1 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Certificat Médical Incomplet (4)
+      </button>
+<button class="px-space-sm py-1 rounded bg-error-container/40 text-on-error-container font-label-sm text-label-sm font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Déjà retiré / Doublon (3)
+      </button>
+</div>
+</div>
+<!-- WORKSPACE PRINCIPAL : FICHE COUREUR ACTIVE & FEEDBACK -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md items-start">
+<!-- COLONNE GAUCHE (8 COLONNES) : FICHE ACTIVE DU COUREUR -->
+<div class="xl:col-span-8 space-y-space-md">
+<!-- CARTE PARTICIPANT MAJEURE -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm space-y-space-md">
+<!-- Header Carte Athlète -->
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-md pb-space-md bg-surface-container-low/40 -mx-space-lg -mt-space-lg p-space-lg rounded-t-xl">
+<div class="space-y-1">
+<div class="flex items-center gap-space-sm">
+<span class="px-2 py-0.5 rounded bg-primary text-on-primary font-mono font-headline-sm text-headline-sm">#0842</span>
+<h1 class="font-headline-md text-headline-md text-on-surface uppercase tracking-tight">Yacine BOUKHALFA</h1>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1 font-medium text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">directions_run</span> 10km Populaire des Palmiers
+              </span>
+<span>•</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest font-mono text-[11px] font-semibold text-primary">SAS 2 (Vague Bleue - 08:45)</span>
+<span>•</span>
+<span>Né le 14/05/1991 (33 ans)</span>
+<span>•</span>
+<span>Biskra, Algérie</span>
+</div>
+</div>
+<!-- Statut Certificat Médical / Licence -->
+<div class="flex flex-col items-end gap-1 shrink-0">
+<div class="flex items-center gap-1 px-space-sm py-1 bg-secondary-container text-on-secondary-container rounded font-label-md text-label-md font-medium">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Certificat Validé FAA</span>
+</div>
+<span class="font-mono font-body-sm text-body-sm text-outline">Dahabiah ID #9981-DZ</span>
+</div>
+</div>
+<!-- PROTOCOLE D'IDENTITÉ : RETRAIT EN PROPRE VS TIERS (Règle Métier W4) -->
+<div class="bg-surface-container-low p-space-md rounded-xl space-y-space-sm">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm uppercase font-semibold text-on-surface-variant">Protocole d'émargement &amp; Porteur</label>
+<span class="font-label-sm text-label-sm text-outline font-mono">Pièce physique obligatoire</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<!-- Option 1: Retrait en propre -->
+<label class="relative flex items-center gap-space-sm p-space-sm rounded-lg bg-surface cursor-pointer shadow-sm">
+<input class="w-4 h-4 text-primary focus:ring-primary" name="pickup_carrier" type="radio" value="direct"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Retrait en propre (Le coureur)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Présentation pièce originale</span>
+</div>
+</label>
+<!-- Option 2: Retrait par tiers / mandat -->
+<label class="relative flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-container-highest cursor-pointer">
+<input checked="" class="w-4 h-4 text-primary focus:ring-primary" name="pickup_carrier" type="radio" value="delegate"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-primary font-semibold">Retrait par tiers / Délégataire</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Procuration ou photo de la pièce d'identité</span>
+</div>
+</label>
+</div>
+<!-- Données du délégataire (Actif) -->
+<div class="p-space-sm bg-surface rounded-lg space-y-space-sm">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Nom complet du mandataire / Récupérateur</label>
+<input class="w-full px-space-sm py-1.5 rounded bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface focus:outline-none" type="text" value="Hamid CHERIF (Frère / Club CA Biskra)"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">N° Pièce Identité (CNI / Permis)</label>
+<input class="w-full px-space-sm py-1.5 rounded bg-surface-container-low text-on-surface font-body-md text-body-md font-mono focus:bg-surface focus:outline-none" type="text" value="CNI-07-2849102"/>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-1">
+<input checked="" class="w-4 h-4 rounded text-secondary focus:ring-secondary" id="cniCheck" type="checkbox"/>
+<label class="font-body-md text-body-md text-on-surface select-none font-medium" for="cniCheck">
+                Photo CNI de Yacine Boukhalfa &amp; CNI du porteur vérifiées visuellement
+              </label>
+</div>
+</div>
+</div>
+<!-- CHECKLIST DU PACK COUREUR AVEC STOCKS TEMPS RÉEL (Observation C8 Matériel) -->
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">inventory_2</span>
+              Contrôle du Pack Coureur &amp; Dotations
+            </h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Stocks synchronisés en temps réel</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm">
+<!-- Item 1: Dossard -->
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer select-none">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary mt-0.5" type="checkbox"/>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Dossard dossière #0842</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-mono text-[10px] text-on-surface-variant">4 épingles</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Couleur SAS 2 : Bleu Ciel • QR secours actif</p>
+</div>
+</label>
+<!-- Item 2: T-shirt Technique (Gestion des Tailles & Reste) -->
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer select-none">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary mt-0.5" type="checkbox"/>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface font-semibold">T-shirt Officiel Oasis</span>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-mono font-label-sm text-label-sm font-medium">Taille L</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Demande d'origine respectée</span>
+<span class="font-mono text-[11px] text-secondary font-medium">84 restants en stock</span>
+</div>
+</div>
+</label>
+<!-- Item 3: Puce Chronométrage -->
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer select-none">
+<input class="w-5 h-5 rounded text-primary focus:ring-primary mt-0.5" id="chipBox" type="checkbox"/>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Puce Chrono RFID UHF</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest font-mono text-[11px] text-primary">#CHIP-99412</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">À coller au dos du dossard (Vérifier bande mousse)</p>
+</div>
+</label>
+<!-- Item 4: Sac & Ravitaillement -->
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer select-none">
+<input class="w-5 h-5 rounded text-primary focus:ring-primary mt-0.5" id="goodiesBox" type="checkbox"/>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Sac Coureur &amp; Goodies Biskra</span>
+<span class="font-mono text-[11px] text-secondary">Reste 412 sacs</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">Sac consigne étiqueté + barre énergétique dattes</p>
+</div>
+</label>
+</div>
+</div>
+<!-- BOUTONS D'ACTION RAPIDE (CLAVIER FIRST) -->
+<div class="flex flex-col sm:flex-row items-center gap-space-md pt-space-md">
+<button class="w-full sm:flex-1 flex items-center justify-center gap-space-sm py-3 px-space-lg bg-primary hover:bg-primary-container text-on-primary rounded-xl font-headline-sm text-headline-sm shadow-md transition-all" id="validateAndNextBtn">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Valider la remise &amp; Suivant (Entrée)</span>
+</button>
+<button class="w-full sm:w-auto flex items-center justify-center gap-space-xs py-3 px-space-md bg-error-container/50 hover:bg-error-container text-on-error-container rounded-xl font-title-md text-title-md transition-colors" id="disputeModalBtn">
+<span class="material-symbols-outlined text-[18px]">report_problem</span>
+<span>Signaler Litige / Anomalie</span>
+</button>
+</div>
+</div>
+</div>
+<!-- COLONNE DROITE (4 COLONNES) : FEEDBACKS VISUELS, DUPLICATA CHECK ET INFOS GUIDES -->
+<div class="xl:col-span-4 space-y-space-md">
+<!-- SCAN STATUS FEEDBACK VISUAL INDICATOR BOX (DIAGNOSTIC VISUEL RAPIDE) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold text-on-surface-variant">État du Dossard Scanné</span>
+<span class="font-mono text-label-sm text-label-sm text-outline">Code #0842</span>
+</div>
+<!-- Wireframe breakdown for States -->
+<div class="space-y-space-xs">
+<!-- STATE 1: GREEN (Eligible) - Actif actuellement -->
+<div class="p-space-sm rounded-lg bg-secondary-container/80 text-on-secondary-container flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[24px] shrink-0 mt-0.5">verified_user</span>
+<div class="space-y-0.5">
+<div class="font-title-md text-title-md font-bold leading-tight">Prêt pour Remise</div>
+<p class="font-body-sm text-body-sm leading-snug">Paiement validé (Dahabia), certificat approuvé par le médecin de course.</p>
+</div>
+</div>
+<!-- STATE 2: ORANGE (Conditions Manquantes) - État simulateur visualisable -->
+<div class="p-space-sm rounded-lg bg-tertiary-container/20 text-on-surface-variant flex items-start gap-space-sm opacity-60 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-tertiary text-[20px] shrink-0 mt-0.5">pending_actions</span>
+<div class="space-y-0.5">
+<div class="font-label-md text-label-md font-semibold text-tertiary">Simulation : Pièce Manquante</div>
+<p class="font-body-sm text-body-sm text-outline">Exiger certificat médical papier ou décharge de responsabilité signée.</p>
+</div>
+</div>
+<!-- STATE 3: RED (Déjà Retiré / Doublon Fraude) - Alerting critique -->
+<div class="p-space-sm rounded-lg bg-error-container/20 text-on-surface-variant flex items-start gap-space-sm opacity-60 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-error text-[20px] shrink-0 mt-0.5">gpp_bad</span>
+<div class="space-y-0.5">
+<div class="font-label-md text-label-md font-semibold text-on-error-container">Simulation : Déjà retiré !</div>
+<p class="font-body-sm text-body-sm text-outline">Dossard déjà émargé aujourd'hui à 08:14 par Guichet 3 (Opérateur Amina K.).</p>
+</div>
+</div>
+</div>
+</div>
+<!-- INVENTAIRE RAPIDE DU POSTE 04 (DOTATIONS MATÉRIELLES) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md font-semibold text-on-surface">Stocks Guichet #04</span>
+<button class="font-label-sm text-label-sm text-primary hover:underline">Demander réappro</button>
+</div>
+<div class="space-y-space-xs font-body-sm text-body-sm">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+<span class="text-on-surface">T-shirts Homme Taille M</span>
+<span class="font-mono font-medium text-error">12 restants (Critique)</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+<span class="text-on-surface">T-shirts Homme Taille L</span>
+<span class="font-mono font-medium text-secondary">84 restants</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+<span class="text-on-surface">T-shirts Femme Taille S</span>
+<span class="font-mono font-medium text-secondary">49 restants</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+<span class="text-on-surface">Épingles de sûreté</span>
+<span class="font-mono font-medium text-on-surface-variant">~600 unités</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+<span class="text-on-surface">Puces chrono de rechange</span>
+<span class="font-mono font-medium text-primary">35 puces vierges</span>
+</div>
+</div>
+</div>
+<!-- STATISTIQUES EN COURS SUR CE GUICHET -->
+<div class="bg-surface-container-low p-space-md rounded-xl space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Rendement de ce poste</span>
+<div class="grid grid-cols-2 gap-space-sm pt-1">
+<div class="p-space-sm bg-surface rounded-lg">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Dossards Remis</div>
+<div class="font-headline-sm text-headline-sm font-bold text-primary">64</div>
+</div>
+<div class="p-space-sm bg-surface rounded-lg">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Temps Moyen / Dossard</div>
+<div class="font-headline-sm text-headline-sm font-bold text-secondary">42 sec</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- FLUX D'ACTIVITÉ EN BAS DE PAGE (5 DERNIERS RETRAITS SUR CE GUICHET) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-2">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">history</span>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface">5 Derniers Dossards Traités sur ce Guichet</h3>
+<span class="font-mono text-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">Session #482</span>
+</div>
+<!-- Annuler dernière action (Rollback immédiat en cas d'erreur de manip) -->
+<button class="flex items-center justify-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-highest hover:bg-error-container hover:text-on-error-container text-on-surface-variant text-label-md font-label-md transition-colors" id="rollbackBtn">
+<span class="material-symbols-outlined text-[16px]">undo</span>
+<span>Annuler le dernier retrait (#0841)</span>
+</button>
+</div>
+<!-- Table simplifiée des derniers scans -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase">
+<th class="py-2 px-space-sm rounded-l">Heure</th>
+<th class="py-2 px-space-sm">Dossard</th>
+<th class="py-2 px-space-sm">Participant</th>
+<th class="py-2 px-space-sm">Épreuve</th>
+<th class="py-2 px-space-sm">Bénéficiaire / Type</th>
+<th class="py-2 px-space-sm">Dotations</th>
+<th class="py-2 px-space-sm rounded-r text-right">Statut</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-2.5 px-space-sm font-mono text-on-surface-variant">08:41:14</td>
+<td class="py-2.5 px-space-sm font-mono font-bold text-primary">#0841</td>
+<td class="py-2.5 px-space-sm font-medium text-on-surface">Sofiane HADDAD</td>
+<td class="py-2.5 px-space-sm text-on-surface-variant">Semi-Marathon 21km</td>
+<td class="py-2.5 px-space-sm"><span class="px-1.5 py-0.5 rounded bg-surface-container text-[11px]">En propre</span></td>
+<td class="py-2.5 px-space-sm text-on-surface-variant">T-shirt XL + Puce #99411</td>
+<td class="py-2.5 px-space-sm text-right">
+<span class="inline-flex items-center gap-1 text-secondary font-medium text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Remis
+              </span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-2.5 px-space-sm font-mono text-on-surface-variant">08:38:52</td>
+<td class="py-2.5 px-space-sm font-mono font-bold text-primary">#0840</td>
+<td class="py-2.5 px-space-sm font-medium text-on-surface">Meriem BELKACEM</td>
+<td class="py-2.5 px-space-sm text-on-surface-variant">10km Populaire</td>
+<td class="py-2.5 px-space-sm"><span class="px-1.5 py-0.5 rounded bg-tertiary-container/30 text-tertiary text-[11px] font-medium">Tiers (Rachid B.)</span></td>
+<td class="py-2.5 px-space-sm text-on-surface-variant">T-shirt S + Puce #99410</td>
+<td class="py-2.5 px-space-sm text-right">
+<span class="inline-flex items-center gap-1 text-secondary font-medium text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Remis
+              </span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-2.5 px-space-sm font-mono text-on-surface-variant">08:36:11</td>
+<td class="py-2.5 px-space-sm font-mono font-bold text-primary">#0839</td>
+<td class="py-2.5 px-space-sm font-medium text-on-surface">Djamel LARBI</td>
+<td class="py-2.5 px-space-sm text-on-surface-variant">Marathon 42km</td>
+<td class="py-2.5 px-space-sm"><span class="px-1.5 py-0.5 rounded bg-surface-container text-[11px]">En propre</span></td>
+<td class="py-2.5 px-space-sm text-on-surface-variant">T-shirt M + Puce #99409</td>
+<td class="py-2.5 px-space-sm text-right">
+<span class="inline-flex items-center gap-1 text-secondary font-medium text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Remis
+              </span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-2.5 px-space-sm font-mono text-on-surface-variant">08:31:05</td>
+<td class="py-2.5 px-space-sm font-mono font-bold text-error">#0712</td>
+<td class="py-2.5 px-space-sm font-medium text-on-surface">Khaled BENALI</td>
+<td class="py-2.5 px-space-sm text-on-surface-variant">10km Populaire</td>
+<td class="py-2.5 px-space-sm"><span class="px-1.5 py-0.5 rounded bg-error-container/40 text-on-error-container text-[11px]">Tentative Tiers</span></td>
+<td class="py-2.5 px-space-sm text-outline">- Aucun matériel -</td>
+<td class="py-2.5 px-space-sm text-right">
+<span class="inline-flex items-center gap-1 text-error font-medium text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Bloqué (Non-conforme)
+              </span>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-2.5 px-space-sm font-mono text-on-surface-variant">08:27:40</td>
+<td class="py-2.5 px-space-sm font-mono font-bold text-primary">#0838</td>
+<td class="py-2.5 px-space-sm font-medium text-on-surface">Amine BENMESSAOUD</td>
+<td class="py-2.5 px-space-sm text-on-surface-variant">Semi-Marathon 21km</td>
+<td class="py-2.5 px-space-sm"><span class="px-1.5 py-0.5 rounded bg-surface-container text-[11px]">En propre</span></td>
+<td class="py-2.5 px-space-sm text-on-surface-variant">T-shirt L + Puce #99408</td>
+<td class="py-2.5 px-space-sm text-right">
+<span class="inline-flex items-center gap-1 text-secondary font-medium text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Remis
+              </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- INLINE SCRIPT LOGIQUE INTERACTION GUICHET -->
+<script>
+  (function() {
+    const input = document.getElementById('mainSearchInput');
+    const validateBtn = document.getElementById('validateAndNextBtn');
+    const rollbackBtn = document.getElementById('rollbackBtn');
+    const modePickupBtn = document.getElementById('modePickupBtn');
+    const modeSasBtn = document.getElementById('modeSasBtn');
+    const chipBox = document.getElementById('chipBox');
+    const goodiesBox = document.getElementById('goodiesBox');
+
+    // Raccourci Clavier Entrée pour validation rapide
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && !e.target.matches('input[type="text"]')) {
+        e.preventDefault();
+        validateBtn.click();
+      }
+      if (e.key === 'Escape') {
+        input.value = '';
+        input.focus();
+      }
+      if (e.key === 'F1') {
+        e.preventDefault();
+        input.focus();
+        input.select();
+      }
+    });
+
+    validateBtn?.addEventListener('click', function() {
+      // Cocher automatiquement les items si non cochés
+      chipBox.checked = true;
+      goodiesBox.checked = true;
+      
+      const originalText = validateBtn.innerHTML;
+      validateBtn.classList.remove('bg-primary');
+      validateBtn.classList.add('bg-secondary');
+      validateBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">done_all</span> Remise Enregistrée & Dossard Assigné !';
+
+      setTimeout(() => {
+        validateBtn.innerHTML = originalText;
+        validateBtn.classList.remove('bg-secondary');
+        validateBtn.classList.add('bg-primary');
+        input.value = '';
+        input.placeholder = 'Dossard remis ! Prêt pour le prochain scan QR...';
+        input.focus();
+      }, 1000);
+    });
+
+    rollbackBtn?.addEventListener('click', function() {
+      if (confirm('Voulez-vous vraiment annuler le retrait du dossard #0841 ? Le statut sera réinitialisé à "Non retiré".')) {
+        alert('Action annulée : Le dossard #0841 est de nouveau disponible.');
+      }
+    });
+
+    // Toggle Modes (Retrait vs SAS)
+    modeSasBtn?.addEventListener('click', function() {
+      modeSasBtn.className = 'flex items-center gap-space-xs px-space-md py-1.5 rounded-lg bg-surface font-title-md text-title-md text-primary shadow-sm transition-all';
+      modePickupBtn.className = 'flex items-center gap-space-xs px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-title-md text-title-md transition-all';
+      input.placeholder = 'Scanner QR pour autorisation passage SAS de Départ...';
+    });
+
+    modePickupBtn?.addEventListener('click', function() {
+      modePickupBtn.className = 'flex items-center gap-space-xs px-space-md py-1.5 rounded-lg bg-surface font-title-md text-title-md text-primary shadow-sm transition-all';
+      modeSasBtn.className = 'flex items-center gap-space-xs px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-title-md text-title-md transition-all';
+      input.placeholder = 'Scanner QR Pass participant ou chercher par Nom, Dossard, Téléphone... (F1)';
+    });
+
+  })();
+</script></main></div><script src="nav.js"></script></body></html>

@@ -1,0 +1,307 @@
+﻿/*
+ * NEJRI - design tokens (single source of truth)
+ *
+ * Rules for agents and humans:
+ *   1. The default palette is monochrome: black, white and greys only.
+ *      Depth, weight and motion carry the character, not hue.
+ *   2. Reuse a token first. Adding a token is fine; scattering a raw value in
+ *      a screen stylesheet is not. If a screen genuinely needs a new colour,
+ *      add a named token here with a one-line reason.
+ *   3. Keep :focus-visible rings at 3:1 minimum against their background.
+ *   4. The system guides, it does not veto. Layout, illustration and motion
+ *      are free. `npm run check:tokens` reports stray raw colours; pass
+ *      `--strict` in CI if you want them to fail the build.
+ *
+ * The static specimen in UX/fondations/ imports this file too.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Typography ---------- */
+  --font-interface: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-interface-arabic: 'IBM Plex Sans Arabic', var(--font-interface);
+  --font-mono: 'Cascadia Mono', Consolas, ui-monospace, monospace;
+
+  --type-page: 2.25rem;
+  --leading-page: 2.75rem;
+  --type-section: 1.5rem;
+  --leading-section: 2rem;
+  --type-subheading: 1.125rem;
+  --leading-subheading: 1.5rem;
+  --type-body: 1rem;
+  --leading-body: 1.5rem;
+  --type-control: 0.875rem;
+  --leading-control: 1.25rem;
+  --type-caption: 0.75rem;
+  --leading-caption: 1rem;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ---------- Spacing ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --page-gutter: var(--space-8);
+  --section-gap: var(--space-12);
+
+  /* Touch ergonomics: 44 px targets, 56 px rows by default. */
+  --target-size: 2.75rem;
+  --row-size: 3.5rem;
+  --row-size-compact: var(--target-size);
+
+  /* ---------- Primitives: neutral (true greys, zero chroma) ---------- */
+  --neutral-0: #ffffff;
+  --neutral-25: #fafafa;
+  --neutral-50: #f5f5f5;
+  --neutral-100: #eeeeee;
+  --neutral-200: #e2e2e2;
+  --neutral-300: #cccccc;
+  --neutral-400: #a6a6a6;
+  --neutral-500: #808080;
+  --neutral-600: #595959;
+  --neutral-700: #3d3d3d;
+  --neutral-800: #232323;
+  --neutral-900: #171717;
+  --neutral-950: #0d0d0d;
+
+  /* ---------- Semantic: surfaces and text ---------- */
+  --color-bg: var(--neutral-0);
+  --color-bg-subtle: var(--neutral-25);
+  --color-bg-sunken: var(--neutral-50);
+  --color-surface: var(--neutral-0);
+  --color-surface-raised: var(--neutral-0);
+  --color-ink: var(--neutral-800);
+  --color-ink-muted: var(--neutral-600);
+  --color-ink-subtle: var(--neutral-500);
+  --color-rule: var(--neutral-200);
+  --color-rule-strong: var(--neutral-500);
+  --color-selection: var(--neutral-100);
+  --color-hover: var(--neutral-50);
+
+  /* Brand roles. Monochrome by design: the wordmark is ink, the accent is a
+     grey. Keep these names so screens never reach for a hue. */
+  --color-brand: var(--neutral-800);
+  --color-brand-accent: var(--neutral-300);
+  --color-brand-strong: var(--neutral-950);
+  --color-brand-tint: var(--neutral-100);
+  --color-on-brand: var(--neutral-0);
+
+  /* Inverse surface: hero panels, dark headers, pressed controls. */
+  --color-inverse-bg: var(--neutral-900);
+  --color-inverse-raised: var(--neutral-800);
+  --color-inverse-hover: var(--neutral-700);
+  --color-inverse-ink: var(--neutral-0);
+  --color-inverse-muted: var(--neutral-300);
+  --color-inverse-rule: var(--neutral-700);
+
+  /* Data visualisation: a grey ramp, readable in greyscale and in dark. */
+  --color-chart-grid: var(--neutral-100);
+  --color-chart-bar: var(--neutral-400);
+  --color-chart-bar-current: var(--neutral-800);
+
+  /* Occupancy meters: three grey levels, distinguishable in greyscale. */
+  --color-meter-1: var(--neutral-800);
+  --color-meter-2: var(--neutral-500);
+  --color-meter-3: var(--neutral-300);
+
+  /* Avatar tints: decorative only, never a status signal. */
+  --color-avatar-1: var(--neutral-100);
+  --color-avatar-2: var(--neutral-200);
+  --color-avatar-3: var(--neutral-50);
+  --color-avatar-4: var(--neutral-300);
+
+  /* Poster artwork: greyscale illustration palette. */
+  --color-poster-bg: #cfcfcf;
+  --color-poster-paper: #e8e8e8;
+  --color-poster-date: #d4d4d4;
+  --color-poster-ink: var(--neutral-900);
+  --color-poster-ink-soft: var(--neutral-700);
+  --color-poster-rule: var(--neutral-600);
+  --color-poster-line: var(--neutral-700);
+  --color-poster-shadow: var(--neutral-700);
+  --color-poster-outline: var(--neutral-800);
+
+  /* Navigation rail (organizer shell). */
+  --color-nav-bg: var(--neutral-800);
+  --color-nav-ink: var(--neutral-0);
+  --color-nav-ink-muted: var(--neutral-300);
+  --color-nav-hover: var(--neutral-700);
+  --color-nav-active: var(--neutral-600);
+  --color-nav-active-ink: var(--neutral-0);
+  --color-nav-rule: var(--neutral-700);
+  --color-nav-mark-bg: var(--neutral-700);
+  --color-nav-mark-rule: var(--neutral-500);
+  --color-nav-avatar-bg: var(--neutral-200);
+  --color-nav-avatar-ink: var(--neutral-900);
+
+  /* Focus ring: black on light, white on dark. */
+  --color-focus: var(--neutral-950);
+  --focus-width: 2px;
+  --focus-offset: 3px;
+
+  /* ---------- Status (monochrome, encoded by fill + border style) ----------
+     Text labels always accompany these; the fill is a redundant cue. */
+  --color-success-ink: var(--neutral-800);
+  --color-success-bg: var(--neutral-100);
+  --color-success-rule: var(--neutral-300);
+  --color-warning-ink: var(--neutral-700);
+  --color-warning-bg: var(--neutral-50);
+  --color-warning-rule: var(--neutral-300);
+  --color-danger-ink: var(--neutral-0);
+  --color-danger-bg: var(--neutral-800);
+  --color-danger-rule: var(--neutral-800);
+  --color-info-ink: var(--neutral-600);
+  --color-info-bg: var(--neutral-50);
+  --color-info-rule: var(--neutral-200);
+
+  /* ---------- Shape ---------- */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 9px;
+  --radius-pill: 999px;
+
+  --border-width: 1px;
+  --border: var(--border-width) solid var(--color-rule);
+
+  /* ---------- Depth ----------
+     Monochrome character comes from light and shadow. These are the only
+     allowed shadows; compose them rather than inventing new ones. */
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 4%);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 6%), 0 1px 2px rgb(0 0 0 / 4%);
+  --shadow-md: 0 4px 10px rgb(0 0 0 / 8%), 0 2px 4px rgb(0 0 0 / 4%);
+  --shadow-lg: 0 12px 28px rgb(0 0 0 / 12%);
+  --shadow-xl: 0 24px 56px rgb(0 0 0 / 18%);
+  --shadow-inset: inset 0 1px 0 rgb(255 255 255 / 60%);
+  --shadow-raised: var(--shadow-sm);
+  --shadow-panel: var(--shadow-xl);
+  --backdrop: rgb(0 0 0 / 40%);
+
+  /* Pressed / lifted states: the 3D cue on buttons and cards. */
+  --press-y: 1px;
+  --lift-y: -2px;
+  --lift-shadow: var(--shadow-md);
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* ---------- Layout ---------- */
+  --sidebar-width: 14rem;
+  --content-max: 96rem;
+  --page-pad-inline: clamp(1.25rem, 3.3vw, 3.25rem);
+  --grid-gap: clamp(1.125rem, 2.6vw, 2.5rem);
+
+  /* ---------- Legacy aliases ----------
+     Kept so existing screensheets keep working while they migrate to the
+     semantic layer. New code must not use these names. */
+  --sans: var(--font-interface);
+  --mono: var(--font-mono);
+  --ink: var(--color-ink);
+  --muted: var(--color-ink-muted);
+  --paper: var(--color-bg-subtle);
+  --white: var(--color-surface);
+  --line: var(--color-rule);
+  --brand: var(--color-brand);
+  --accent: var(--color-brand-accent);
+  --radius: var(--radius-lg);
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --type-page: 1.75rem;
+    --leading-page: 2.25rem;
+    --page-gutter: var(--space-4);
+    --section-gap: var(--space-8);
+  }
+}
+
+/* Dark theme.
+   Opt-in with <html data-theme="dark">. Every screen now reads its colours
+   from tokens, so the theme is complete; it stays opt-in until we add a
+   visible switch (following the OS automatically is a one-line change). */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: var(--neutral-950);
+  --color-bg-subtle: var(--neutral-900);
+  --color-bg-sunken: var(--neutral-950);
+  --color-surface: var(--neutral-900);
+  --color-surface-raised: var(--neutral-800);
+  --color-ink: var(--neutral-50);
+  --color-ink-muted: var(--neutral-300);
+  --color-ink-subtle: var(--neutral-400);
+  --color-rule: var(--neutral-700);
+  --color-rule-strong: var(--neutral-500);
+  --color-selection: var(--neutral-800);
+  --color-hover: var(--neutral-800);
+
+  --color-brand: var(--neutral-100);
+  --color-brand-accent: var(--neutral-400);
+  --color-brand-strong: var(--neutral-0);
+  --color-brand-tint: var(--neutral-800);
+  --color-on-brand: var(--neutral-950);
+
+  --color-inverse-bg: var(--neutral-50);
+  --color-inverse-raised: var(--neutral-200);
+  --color-inverse-hover: var(--neutral-300);
+  --color-inverse-ink: var(--neutral-950);
+  --color-inverse-muted: var(--neutral-700);
+  --color-inverse-rule: var(--neutral-300);
+
+  --color-chart-grid: var(--neutral-800);
+  --color-chart-bar: var(--neutral-500);
+  --color-chart-bar-current: var(--neutral-100);
+
+  --color-meter-1: var(--neutral-100);
+  --color-meter-2: var(--neutral-400);
+  --color-meter-3: var(--neutral-600);
+
+  --color-avatar-1: var(--neutral-800);
+  --color-avatar-2: var(--neutral-700);
+  --color-avatar-3: var(--neutral-900);
+  --color-avatar-4: var(--neutral-600);
+
+  --color-focus: var(--neutral-0);
+
+  --color-success-ink: var(--neutral-100);
+  --color-success-bg: var(--neutral-800);
+  --color-success-rule: var(--neutral-600);
+  --color-warning-ink: var(--neutral-200);
+  --color-warning-bg: var(--neutral-900);
+  --color-warning-rule: var(--neutral-600);
+  --color-danger-ink: var(--neutral-950);
+  --color-danger-bg: var(--neutral-100);
+  --color-danger-rule: var(--neutral-100);
+  --color-info-ink: var(--neutral-300);
+  --color-info-bg: var(--neutral-800);
+  --color-info-rule: var(--neutral-700);
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 48%), 0 1px 2px rgb(0 0 0 / 32%);
+  --shadow-md: 0 4px 10px rgb(0 0 0 / 52%), 0 2px 4px rgb(0 0 0 / 36%);
+  --shadow-lg: 0 12px 28px rgb(0 0 0 / 56%);
+  --shadow-xl: 0 24px 56px rgb(0 0 0 / 64%);
+  --shadow-inset: inset 0 1px 0 rgb(255 255 255 / 8%);
+  --backdrop: rgb(0 0 0 / 64%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --press-y: 0px;
+    --lift-y: 0px;
+  }
+}

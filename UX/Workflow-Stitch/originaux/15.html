@@ -1,0 +1,1445 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Navigation Granulaire &amp; Workflows Interactifs — CourseDZ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#6366f1",
+            "primary-container": "#4f46e5",
+            "primary-fixed": "#e0e2ff",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#1e1b4b",
+            background: "#e8eaf0",
+            surface: "#e8eaf0",
+            "surface-container": "#dcdee4",
+            "surface-container-low": "#e2e4ea",
+            "surface-container-high": "#d4d6dc",
+            "on-surface": "#2e3040",
+            "on-surface-variant": "#585a68",
+            "outline-variant": "#d0d2dc",
+            tertiary: "#7c3aed"
+          },
+          fontFamily: {
+            body: ["Plus Jakarta Sans", "sans-serif"],
+            headline: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #e8eaf0; }
+    ::-webkit-scrollbar-thumb { background: #c2c5d1; border-radius: 9999px; }
+    .silk-raised { background: #e8eaf0; box-shadow: 4px 4px 9px rgba(0,0,0,0.07), -4px -4px 9px rgba(255,255,255,0.7); }
+    .silk-pressed { background: #e8eaf0; box-shadow: inset 3px 3px 6px rgba(0,0,0,0.06), inset -3px -3px 6px rgba(255,255,255,0.6); }
+    .modal-backdrop { backdrop-filter: blur(8px); background: rgba(46, 48, 64, 0.35); }
+  </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased selection:bg-primary-fixed selection:text-primary" style="overflow: hidden;">
+
+  <!-- Sidebar Persistante Gauche -->
+  <aside class="fixed left-0 top-0 h-full w-72 bg-surface shadow-[6px_0_16px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between p-6">
+    <div class="flex flex-col gap-6">
+      <div class="flex items-center gap-3 px-2 py-1">
+        <div class="w-10 h-10 rounded-xl bg-surface flex items-center justify-center silk-raised text-primary">
+          <span class="material-symbols-outlined text-2xl">directions_run</span>
+        </div>
+        <div>
+          <div class="font-headline font-bold text-base tracking-tight text-on-surface">CourseDZ <span class="text-xs font-semibold text-primary font-body bg-primary-fixed text-on-primary-fixed px-1.5 py-0.5 rounded">Nejri</span></div>
+          <p class="text-xs text-on-surface-variant font-medium">Espace Organisateur</p>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-1.5">
+        <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all cursor-pointer" onclick="showToast('Tableau de bord général')">
+          <span class="material-symbols-outlined text-[20px]">grid_view</span>Tableau de bord
+        </a>
+        <div class="flex flex-col gap-1">
+          <a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all cursor-pointer">
+            <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">calendar_month</span>Mes événements</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+          </a>
+          <div class="ml-4 pl-3 flex flex-col gap-1 border-l-2 border-outline-variant/40">
+            <div class="px-2 py-1.5 rounded-lg bg-surface-container-low silk-pressed">
+              <p class="text-xs font-semibold text-on-surface truncate">Semi-marathon des Zianides</p>
+              <span class="inline-flex items-center gap-1 text-[10px] font-medium text-primary mt-0.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>Événement actif
+              </span>
+            </div>
+            <div class="flex flex-col gap-0.5 mt-1">
+              <a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" onclick="notifyTab('Vue d\'ensemble')">
+                <span class="material-symbols-outlined text-[16px]">monitoring</span>Vue d'ensemble
+              </a>
+              <a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg transition-colors silk-pressed text-primary font-semibold cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">splitscreen</span>Courses
+              </a>
+              <a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" onclick="openModal('modal-inscriptions')">
+                <span class="material-symbols-outlined text-[16px]">how_to_reg</span>Inscriptions
+              </a>
+              <a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" onclick="notifyTab('Équipe')">
+                <span class="material-symbols-outlined text-[16px]">groups</span>Équipe
+              </a>
+              <a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" onclick="openModal('modal-scanner')">
+                <span class="material-symbols-outlined text-[16px]">timer</span>Jour J
+              </a>
+              <a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" onclick="notifyTab('Résultats')">
+                <span class="material-symbols-outlined text-[16px]">military_tech</span>Résultats
+              </a>
+            </div>
+          </div>
+        </div>
+        <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all cursor-pointer" onclick="openModal('modal-inscriptions')">
+          <span class="material-symbols-outlined text-[20px]">badge</span>Base coureurs
+        </a>
+        <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all cursor-pointer" onclick="showToast('Paiements &amp; Billetterie BaridiMob / CCP')">
+          <span class="material-symbols-outlined text-[20px]">payments</span>Paiements &amp; Billetterie
+        </a>
+        <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all cursor-pointer" onclick="openModal('modal-edit-course')">
+          <span class="material-symbols-outlined text-[20px]">settings</span>Configuration
+        </a>
+      </nav>
+    </div>
+
+    <!-- User Profile Footer -->
+    <div class="p-3.5 rounded-2xl bg-surface silk-raised flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xs font-semibold text-on-surface truncate max-w-[120px]">Club Zianides Tlemcen</span>
+          <span class="text-[10px] text-on-surface-variant">Admin Org</span>
+        </div>
+      </div>
+      <button class="text-on-surface-variant hover:text-red-500 transition-colors p-1 rounded-lg" onclick="showToast('Déconnexion de la session organisateur')" title="Se déconnecter">
+        <span class="material-symbols-outlined text-[20px]">logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Container -->
+  <div class="pl-72">
+    <!-- Header Fixe -->
+    <header class="fixed top-0 left-72 right-0 h-20 bg-background/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-8 flex items-center justify-between">
+      <div class="flex flex-col gap-1">
+        <nav class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+          <a class="hover:text-primary transition-colors cursor-pointer" onclick="showToast('Navigation : Mes événements')">Mes événements</a>
+          <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+          <a class="hover:text-primary transition-colors cursor-pointer" onclick="showToast('Navigation : Semi-marathon des Zianides')">Semi-marathon des Zianides</a>
+          <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+          <a class="hover:text-primary transition-colors cursor-pointer" onclick="showToast('Navigation : Courses')">Courses</a>
+          <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+          <span class="text-on-surface font-semibold" id="header-breadcrumb-race">Randonnée 5 km</span>
+        </nav>
+        <div class="flex items-center gap-3">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface silk-pressed text-[11px] font-semibold text-primary">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Inscriptions ouvertes
+          </div>
+          <span class="text-xs text-on-surface-variant">Date: 28 Octobre 2025 • Tlemcen</span>
+        </div>
+      </div>
+
+      <!-- Header Action Buttons -->
+      <div class="flex items-center gap-3">
+        <!-- Bouton Workflow Map W1-W7 -->
+        <button onclick="openModal('modal-workflow')" class="h-10 px-3.5 rounded-xl bg-surface silk-raised active:silk-pressed flex items-center gap-2 text-xs font-semibold text-tertiary hover:text-purple-700 transition-all border border-tertiary/20">
+          <span class="material-symbols-outlined text-[18px]">account_tree</span>
+          <span>Workflow Map W1-W7</span>
+        </button>
+
+        <!-- Search Bar -->
+        <div class="relative">
+          <div class="h-10 px-3.5 rounded-xl bg-surface silk-pressed flex items-center gap-2 text-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px]">search</span>
+            <input type="text" placeholder="Rechercher un dossard, coureur..." class="bg-transparent border-none outline-none text-xs text-on-surface placeholder:text-on-surface-variant w-48 focus:w-60 transition-all" onkeydown="if(event.key==='Enter'){ openModal('modal-inscriptions'); }">
+          </div>
+        </div>
+
+        <button onclick="showToast('Aucune nouvelle alerte en attente')" class="w-10 h-10 rounded-xl bg-surface silk-raised flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-all relative" title="Notifications">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+        </button>
+
+        <button onclick="openModal('modal-scanner')" class="h-10 px-4 rounded-xl bg-surface silk-raised flex items-center gap-2 text-xs font-semibold text-primary hover:text-primary-container transition-all">
+          <span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>Scan Dossard
+        </button>
+
+        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center cursor-pointer shadow-[2px_2px_5px_rgba(0,0,0,0.1)]" onclick="showToast('Profil administrateur : Club Zianides Tlemcen')">
+          <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="relative pt-24 bg-background min-h-screen px-8 pb-12">
+      <div class="flex flex-col w-full gap-6">
+
+        <!-- Event Banner Card -->
+        <div class="p-6 md:p-8 rounded-2xl bg-surface shadow-[6px_6px_14px_rgba(0,0,0,0.06),-6px_-6px_14px_rgba(255,255,255,0.7)] flex flex-col md:flex-row md:items-center justify-between gap-5 relative overflow-hidden">
+          <div class="flex items-start md:items-center gap-5">
+            <div class="w-16 h-16 rounded-2xl bg-surface silk-pressed flex items-center justify-center text-primary flex-shrink-0">
+              <span class="material-symbols-outlined text-3xl">trophy</span>
+            </div>
+            <div class="flex flex-col">
+              <div class="flex items-center gap-3 flex-wrap">
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-on-surface">Semi-marathon des Zianides</h1>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface silk-pressed text-xs font-semibold text-emerald-600">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>Inscriptions ouvertes
+                </span>
+              </div>
+              <div class="flex items-center gap-2.5 text-xs md:text-sm text-on-surface-variant font-medium mt-1.5 flex-wrap">
+                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[17px]">event</span>Dim. 13 décembre 2026</span>
+                <span class="text-outline-variant">•</span>
+                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[17px]">location_on</span>Tlemcen, Algérie</span>
+                <span class="text-outline-variant">•</span>
+                <span class="px-2 py-0.5 rounded-md bg-surface-container text-primary font-semibold text-xs">J-14 avant clôture</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button onclick="openModal('modal-share')" class="h-11 px-4 rounded-xl bg-surface silk-raised text-xs font-semibold text-on-surface flex items-center gap-2 transition-all hover:text-primary">
+              <span class="material-symbols-outlined text-[18px]">share</span>Partager
+            </button>
+            <button onclick="openModal('modal-public-preview')" class="h-11 px-5 rounded-xl bg-surface silk-raised text-xs font-semibold text-primary flex items-center gap-2 transition-all">
+              <span class="material-symbols-outlined text-[18px]">visibility</span>Page publique
+            </button>
+          </div>
+        </div>
+
+        <!-- Event Primary Tabs -->
+        <div class="p-1.5 rounded-2xl bg-surface silk-pressed flex items-center overflow-x-auto gap-1" id="main-tabs-bar">
+          <button class="px-5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2 whitespace-nowrap tab-btn" onclick="notifyTab('Vue d\'ensemble')">
+            <span class="material-symbols-outlined text-[18px]">space_dashboard</span>Vue d'ensemble
+          </button>
+          <button class="px-5 py-2.5 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.07),-4px_-4px_8px_rgba(255,255,255,0.8)] text-xs font-semibold text-primary transition-all flex items-center gap-2 whitespace-nowrap tab-btn active">
+            <span class="material-symbols-outlined text-[18px]">splitscreen</span>Courses
+          </button>
+          <button class="px-5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2 whitespace-nowrap tab-btn" onclick="openModal('modal-inscriptions')">
+            <span class="material-symbols-outlined text-[18px]">how_to_reg</span>Inscriptions
+          </button>
+          <button class="px-5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2 whitespace-nowrap tab-btn" onclick="notifyTab('Équipe &amp; Bénévoles')">
+            <span class="material-symbols-outlined text-[18px]">group</span>Équipe
+          </button>
+          <button class="px-5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2 whitespace-nowrap tab-btn" onclick="openModal('modal-scanner')">
+            <span class="material-symbols-outlined text-[18px]">timer</span>Jour J
+          </button>
+          <button class="px-5 py-2.5 rounded-xl text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2 whitespace-nowrap tab-btn" onclick="notifyTab('Résultats')">
+            <span class="material-symbols-outlined text-[18px]">military_tech</span>Résultats
+          </button>
+        </div>
+
+        <!-- Active Race Selector Header Card -->
+        <div class="p-6 md:p-7 rounded-2xl bg-surface shadow-[6px_6px_14px_rgba(0,0,0,0.06),-6px_-6px_14px_rgba(255,255,255,0.7)] flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-surface silk-pressed flex items-center justify-center text-primary flex-shrink-0">
+                <span class="material-symbols-outlined text-2xl">directions_run</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <h2 class="text-xl md:text-2xl font-bold text-on-surface" id="race-display-title">Randonnée 5 km</h2>
+                  <span class="px-2.5 py-0.5 rounded-md bg-primary-fixed text-on-primary-fixed text-[11px] font-semibold" id="race-display-status">Course active</span>
+                </div>
+                <p class="text-xs md:text-sm text-on-surface-variant font-medium mt-0.5" id="race-display-subtitle">Départ 10:00 • 5 km familiale &amp; solidaire</p>
+              </div>
+            </div>
+
+            <!-- Switch Race Control with Interactive Dropdown -->
+            <div class="relative inline-block text-left" id="race-dropdown-container">
+              <button class="h-11 px-4 rounded-xl bg-surface silk-raised flex items-center gap-3 text-xs font-semibold text-on-surface transition-all cursor-pointer" id="race-dropdown-toggle">
+                <span class="text-on-surface-variant font-normal">Épreuve :</span>
+                <span class="text-primary font-bold" id="dropdown-current-race-label">Randonnée 5 km</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant transition-transform duration-200" id="race-dropdown-chevron" style="transform: rotate(0deg);">expand_more</span>
+              </button>
+
+              <div class="absolute right-0 mt-2 w-72 rounded-2xl bg-surface shadow-[8px_8px_20px_rgba(0,0,0,0.1),-8px_-8px_20px_rgba(255,255,255,0.9)] p-2 z-30 flex flex-col gap-1 border border-outline-variant/30 hidden" id="race-dropdown-menu">
+                <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant flex items-center justify-between">
+                  <span>Changer d'épreuve</span>
+                  <span class="text-[9px] px-1.5 py-0.2 rounded bg-surface-container">W1 Config</span>
+                </div>
+                <button onclick="switchRace('semi')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium text-on-surface hover:text-primary hover:bg-surface-container transition-all flex items-center justify-between">
+                  <div class="flex flex-col">
+                    <span class="font-semibold text-on-surface">Semi-marathon 21.1 km</span>
+                    <span class="text-[10px] text-on-surface-variant">850/1000 inscrits • 07:30</span>
+                  </div>
+                  <span class="text-xs font-bold text-primary">2 500 DA</span>
+                </button>
+                <button onclick="switchRace('10k')" class="w-full text-left px-3 py-2.5 rounded-xl bg-surface silk-pressed text-xs font-bold text-primary flex items-center justify-between">
+                  <div class="flex flex-col">
+                    <span class="flex items-center gap-1.5 font-bold text-primary">
+                      <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>10 km populaire
+                    </span>
+                    <span class="text-[10px] text-on-surface-variant font-normal">286/400 inscrits • 09:15</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <span class="text-xs font-bold">1 200 DA</span>
+                    <span class="material-symbols-outlined text-[16px]">check</span>
+                  </div>
+                </button>
+                <button onclick="switchRace('5k')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium text-on-surface hover:text-primary hover:bg-surface-container transition-all flex items-center justify-between">
+                  <div class="flex flex-col">
+                    <span class="font-semibold text-on-surface">Randonnée 5 km</span>
+                    <span class="text-[10px] text-on-surface-variant">112/150 participants • 10:00</span>
+                  </div>
+                  <span class="text-xs font-bold text-emerald-600">Gratuit</span>
+                </button>
+                <div class="pt-1 mt-1 border-t border-outline-variant/30">
+                  <button onclick="openModal('modal-add-race')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-primary hover:bg-surface-container-low transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">add_circle</span>
+                    <span>+ Créer une nouvelle épreuve</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Specific Race Sub-navigation -->
+          <div class="flex items-center gap-8 border-b-0 overflow-x-auto pt-2" id="race-subnav-bar">
+            <button onclick="showToast('Sous-onglet actif : Vue course')" class="subnav-link relative pb-3 text-xs md:text-sm font-semibold text-primary transition-colors whitespace-nowrap">
+              Vue course
+              <span class="absolute bottom-0 left-0 right-0 h-[2.5px] bg-primary rounded-full shadow-[0_2px_4px_rgba(99,102,241,0.4)]"></span>
+            </button>
+            <button onclick="openModal('modal-sas')" class="subnav-link relative pb-3 text-xs md:text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">
+              SAS de départ
+            </button>
+            <button onclick="openModal('modal-categories')" class="subnav-link relative pb-3 text-xs md:text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">
+              Catégories
+            </button>
+            <button onclick="openModal('modal-rewards')" class="subnav-link relative pb-3 text-xs md:text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">
+              Récompenses
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Key Metric Cards Bento -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Metric 1: Inscriptions & Gauge -->
+          <div onclick="openModal('modal-inscriptions')" class="p-6 rounded-2xl bg-surface shadow-[6px_6px_14px_rgba(0,0,0,0.06),-6px_-6px_14px_rgba(255,255,255,0.7)] hover:silk-raised cursor-pointer transition-all flex flex-col justify-between group" title="Cliquer pour inspecter la liste des inscrits">
+            <div>
+              <div class="flex items-center justify-between text-on-surface-variant">
+                <span class="text-xs font-semibold uppercase tracking-wider group-hover:text-primary transition-colors">Participants inscrits</span>
+                <div class="w-8 h-8 rounded-lg bg-surface silk-pressed flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+                </div>
+              </div>
+              <div class="flex items-baseline gap-2 mt-3">
+                <span class="text-3xl font-bold text-on-surface tracking-tight" id="metric-inscrits-count">112</span>
+                <span class="text-sm font-semibold text-on-surface-variant" id="metric-inscrits-max">/ 150 max</span>
+              </div>
+            </div>
+            <div class="mt-5 flex flex-col gap-2">
+              <div class="w-full h-3 rounded-full bg-surface silk-pressed p-0.5 overflow-hidden">
+                <div class="h-full bg-primary rounded-full transition-all duration-700 shadow-[0_1px_3px_rgba(99,102,241,0.5)]" id="metric-gauge-bar" style="width: 74.6%;"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs font-semibold">
+                <span class="text-primary" id="metric-gauge-percent">74.6% de remplissage</span>
+                <span class="text-on-surface-variant" id="metric-remaining">38 dossards restants</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metric 2: Heure de départ -->
+          <div onclick="openModal('modal-edit-course')" class="p-6 rounded-2xl bg-surface shadow-[6px_6px_14px_rgba(0,0,0,0.06),-6px_-6px_14px_rgba(255,255,255,0.7)] hover:silk-raised cursor-pointer transition-all flex flex-col justify-between group" title="Cliquer pour modifier l'heure de départ">
+            <div>
+              <div class="flex items-center justify-between text-on-surface-variant">
+                <span class="text-xs font-semibold uppercase tracking-wider group-hover:text-primary transition-colors">Heure de départ</span>
+                <div class="w-8 h-8 rounded-lg bg-surface silk-pressed flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-[18px]">schedule</span>
+                </div>
+              </div>
+              <div class="flex items-baseline gap-2 mt-3">
+                <span class="text-3xl font-bold text-on-surface tracking-tight" id="metric-time">10:00</span>
+                <span class="text-xs font-medium text-on-surface-variant">Heure locale (GMT+1)</span>
+              </div>
+            </div>
+            <div class="mt-5 pt-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface silk-pressed text-xs font-medium text-on-surface" id="metric-sas-label">
+                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                <span id="metric-sas-text">Départ libre et continu</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metric 3: Tarif individuel -->
+          <div onclick="openModal('modal-edit-course')" class="p-6 rounded-2xl bg-surface shadow-[6px_6px_14px_rgba(0,0,0,0.06),-6px_-6px_14px_rgba(255,255,255,0.7)] hover:silk-raised cursor-pointer transition-all flex flex-col justify-between group" title="Cliquer pour ajuster la grille tarifaire">
+            <div>
+              <div class="flex items-center justify-between text-on-surface-variant">
+                <span class="text-xs font-semibold uppercase tracking-wider group-hover:text-primary transition-colors">Tarif individuel</span>
+                <div class="w-8 h-8 rounded-lg bg-surface silk-pressed flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-[18px]">credit_card</span>
+                </div>
+              </div>
+              <div class="flex items-baseline gap-1 mt-3">
+                <span class="text-3xl font-bold text-on-surface tracking-tight" id="metric-price">0</span>
+                <span class="text-base font-semibold text-primary">DZD</span>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-2 flex-wrap">
+              <div class="px-2.5 py-1 rounded-lg bg-surface silk-pressed text-[11px] font-semibold text-on-surface flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[14px] text-emerald-600">verified</span>BaridiMob
+              </div>
+              <div class="px-2.5 py-1 rounded-lg bg-surface silk-pressed text-[11px] font-semibold text-on-surface flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[14px] text-primary">contactless</span>Carte Edahabia
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deux Colonnes : Configuration & Accès Rapides -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Configuration de la course (7 Cols) -->
+          <div class="lg:col-span-7 p-6 md:p-8 rounded-2xl bg-surface shadow-[6px_6px_14px_rgba(0,0,0,0.06),-6px_-6px_14px_rgba(255,255,255,0.7)] flex flex-col gap-6">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-surface silk-pressed flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-[20px]">tune</span>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-on-surface">Configuration de la course</h3>
+                  <p class="text-xs text-on-surface-variant">Paramètres techniques et règlementation sportive</p>
+                </div>
+              </div>
+              <button onclick="openModal('modal-edit-course')" class="h-9 px-3 rounded-lg bg-surface silk-raised text-xs font-semibold text-primary hover:text-on-surface transition-all flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">edit</span>Modifier
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-3.5">
+              <!-- Item 1: SAS -->
+              <button onclick="openModal('modal-sas')" class="w-full text-left p-4 rounded-xl bg-surface silk-raised hover:silk-pressed transition-all flex items-center justify-between group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-9 h-9 rounded-lg bg-surface silk-pressed flex items-center justify-center text-on-surface">
+                    <span class="material-symbols-outlined text-[19px]">density_medium</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-semibold text-on-surface group-hover:text-primary transition-colors">SAS de départ</span>
+                      <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-surface-container text-primary">W2 Grille SAS</span>
+                    </div>
+                    <span class="text-xs text-on-surface-variant" id="cfg-sas-summary">SAS unique sans contrainte chronométrique</span>
+                  </div>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-surface silk-raised flex items-center justify-center text-on-surface-variant group-hover:text-primary transition-all">
+                  <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </div>
+              </button>
+
+              <!-- Item 2: Catégories -->
+              <button onclick="openModal('modal-categories')" class="w-full text-left p-4 rounded-xl bg-surface silk-raised hover:silk-pressed transition-all flex items-center justify-between group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-9 h-9 rounded-lg bg-surface silk-pressed flex items-center justify-center text-on-surface">
+                    <span class="material-symbols-outlined text-[19px]">badge</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-semibold text-on-surface group-hover:text-primary transition-colors">Catégories d'âge</span>
+                      <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-surface-container text-primary">W2 Règle FAA</span>
+                    </div>
+                    <span class="text-xs text-on-surface-variant" id="cfg-cat-summary">Ouvert à tous dès 6 ans avec accompagnateur</span>
+                  </div>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-surface silk-raised flex items-center justify-center text-on-surface-variant group-hover:text-primary transition-all">
+                  <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </div>
+              </button>
+
+              <!-- Item 3: Récompenses -->
+              <button onclick="openModal('modal-rewards')" class="w-full text-left p-4 rounded-xl bg-surface silk-raised hover:silk-pressed transition-all flex items-center justify-between group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-9 h-9 rounded-lg bg-surface silk-pressed flex items-center justify-center text-on-surface">
+                    <span class="material-symbols-outlined text-[19px]">military_tech</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-semibold text-on-surface group-hover:text-primary transition-colors">Récompenses &amp; Dotations</span>
+                      <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-surface-container text-primary">W2 Primes DZD</span>
+                    </div>
+                    <span class="text-xs text-on-surface-variant" id="cfg-rew-summary">Médaille finisher et diplôme pour tous</span>
+                  </div>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-surface silk-raised flex items-center justify-center text-on-surface-variant group-hover:text-primary transition-all">
+                  <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Accès rapides (5 Cols) -->
+          <div class="lg:col-span-5 p-6 md:p-8 rounded-2xl bg-surface shadow-[6px_6px_14px_rgba(0,0,0,0.06),-6px_-6px_14px_rgba(255,255,255,0.7)] flex flex-col gap-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-surface silk-pressed flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[20px]">bolt</span>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-on-surface">Accès rapides</h3>
+                <p class="text-xs text-on-surface-variant">Actions clés pour cette épreuve</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <!-- Action 1: Inscriptions -->
+              <button onclick="openModal('modal-inscriptions')" class="w-full text-left p-4 rounded-xl bg-surface silk-raised hover:silk-pressed transition-all flex items-center justify-between group">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary text-[20px]">list_alt</span>
+                  <div class="flex flex-col">
+                    <span class="text-xs font-semibold text-on-surface group-hover:text-primary transition-colors">Voir les inscriptions</span>
+                    <span class="text-[11px] text-on-surface-variant" id="quick-inscrits-label">112 coureurs confirmés</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-primary transition-transform group-hover:translate-x-1">arrow_forward</span>
+              </button>
+
+              <!-- Action 2: GPX -->
+              <button onclick="openModal('modal-gpx')" class="w-full text-left p-4 rounded-xl bg-surface silk-raised hover:silk-pressed transition-all flex items-center justify-between group">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary text-[20px]">route</span>
+                  <div class="flex flex-col">
+                    <span class="text-xs font-semibold text-on-surface group-hover:text-primary transition-colors">Configurer le tracé GPX &amp; Barrière horaire</span>
+                    <span class="text-[11px] text-on-surface-variant" id="quick-gpx-barrier">Pas de barrière horaire</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-primary transition-transform group-hover:translate-x-1">arrow_forward</span>
+              </button>
+
+              <!-- Action 3: Export -->
+              <button onclick="openModal('modal-export')" class="w-full text-left p-4 rounded-xl bg-surface silk-raised hover:silk-pressed transition-all flex items-center justify-between group">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary text-[20px]">file_download</span>
+                  <div class="flex flex-col">
+                    <span class="text-xs font-semibold text-on-surface group-hover:text-primary transition-colors">Exporter la liste pour chronométreur</span>
+                    <span class="text-[11px] text-on-surface-variant">Format CSV / Excel officiel</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-primary transition-transform group-hover:translate-x-1">arrow_forward</span>
+              </button>
+            </div>
+
+            <!-- Mini Status Badge -->
+            <div onclick="showToast('Homologation officielle : Circuit validé FAA')" class="p-3 rounded-xl bg-surface silk-pressed flex items-center gap-3 text-xs text-on-surface-variant cursor-pointer hover:text-on-surface transition-all">
+              <span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+              <span>Homologation circuit : Validée par la Ligue d'Athlétisme de Tlemcen</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 1: WORKFLOW MAP (W1 -> W7 AUDIT UX) -->
+  <!-- ======================================================== -->
+  <div id="modal-workflow" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
+    <div class="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-surface shadow-[10px_10px_30px_rgba(0,0,0,0.18),-10px_-10px_30px_rgba(255,255,255,0.9)] p-6 md:p-8 flex flex-col gap-6 border border-outline-variant/30">
+      <div class="flex items-center justify-between pb-4 border-b border-outline-variant/30">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-surface silk-pressed flex items-center justify-center text-tertiary">
+            <span class="material-symbols-outlined text-2xl">account_tree</span>
+          </div>
+          <div>
+            <h2 class="text-xl font-bold text-on-surface">Cartographie du Parcours Organisateur (Workflow Map)</h2>
+            <p class="text-xs text-on-surface-variant">Traçabilité complète des 7 flux (W1 à W7) et interactions de l'écran</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-workflow')" class="w-9 h-9 rounded-xl bg-surface silk-raised flex items-center justify-center text-on-surface-variant hover:text-red-500 transition-all">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+        <div class="p-4 rounded-2xl bg-surface silk-pressed flex flex-col gap-2 border-l-4 border-primary">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-primary text-[11px] uppercase tracking-wider">Flux W1 • Création &amp; Épreuves</span>
+            <span class="material-symbols-outlined text-[16px] text-primary">splitscreen</span>
+          </div>
+          <p class="font-semibold text-on-surface">Configuration multi-épreuves</p>
+          <p class="text-[11px] text-on-surface-variant leading-relaxed">Gère la création d'épreuves (Semi 21.1k, 10k, Rando 5k), quotas, tarifs BaridiMob &amp; barrières horaires. Accessible via le sélecteur d'épreuve et 'Modifier'.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-surface silk-pressed flex flex-col gap-2 border-l-4 border-indigo-500">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-indigo-500 text-[11px] uppercase tracking-wider">Flux W2 • SAS, Catégories &amp; Primes</span>
+            <span class="material-symbols-outlined text-[16px] text-indigo-500">tune</span>
+          </div>
+          <p class="font-semibold text-on-surface">Réglementation &amp; Dotations</p>
+          <p class="text-[11px] text-on-surface-variant leading-relaxed">Découpage en vagues chronométriques (Élites, Confirmés, Open), intégration des grilles officielles FAA et dotations DZD.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-surface silk-pressed flex flex-col gap-2 border-l-4 border-emerald-500">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-emerald-600 text-[11px] uppercase tracking-wider">Flux W3 • Inscriptions &amp; Paiements</span>
+            <span class="material-symbols-outlined text-[16px] text-emerald-500">credit_card</span>
+          </div>
+          <p class="font-semibold text-on-surface">Encaissement BaridiMob / Dahabia</p>
+          <p class="text-[11px] text-on-surface-variant leading-relaxed">Suivi du remplissage (jauge temps réel), validation des reçus de virement CCP et relances des dossards non payés.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-surface silk-pressed flex flex-col gap-2 border-l-4 border-sky-500">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sky-500 text-[11px] uppercase tracking-wider">Flux W4 • Parcours &amp; Sécurité GPX</span>
+            <span class="material-symbols-outlined text-[16px] text-sky-500">route</span>
+          </div>
+          <p class="font-semibold text-on-surface">Dénivelé &amp; Points de ravitaillement</p>
+          <p class="text-[11px] text-on-surface-variant leading-relaxed">Validation de l'élévation, postes de secours, barrières horaires de sécurité et homologation par la Ligue régionale.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-surface silk-pressed flex flex-col gap-2 border-l-4 border-amber-500">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-amber-500 text-[11px] uppercase tracking-wider">Flux W5 • Chronométrage &amp; Export</span>
+            <span class="material-symbols-outlined text-[16px] text-amber-500">file_download</span>
+          </div>
+          <p class="font-semibold text-on-surface">Passerelle puces RFID / Transpondeurs</p>
+          <p class="text-[11px] text-on-surface-variant leading-relaxed">Génération d'exports normés (CSV / Excel) pré-remplis pour les logiciels de chrono (Wiclax, Chrono-Course, Dag System).</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-surface silk-pressed flex flex-col gap-2 border-l-4 border-purple-500">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-purple-600 text-[11px] uppercase tracking-wider">Flux W6-W7 • Jour J &amp; Résultats</span>
+            <span class="material-symbols-outlined text-[16px] text-purple-600">qr_code_scanner</span>
+          </div>
+          <p class="font-semibold text-on-surface">Remise dossards &amp; Podium en direct</p>
+          <p class="text-[11px] text-on-surface-variant leading-relaxed">Scan QR mobile pour distribution du pack coureur, pointage sur la ligne et publication instantanée des diplômes et temps nets.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <span class="text-xs text-on-surface-variant">Chaque bouton et interaction de cet écran est relié à ces flux.</span>
+        <button onclick="closeModal('modal-workflow')" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold shadow-[4px_4px_10px_rgba(99,102,241,0.35)] hover:bg-primary-container transition-all">
+          Compris &amp; Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 2: MODIFIER LA COURSE -->
+  <!-- ======================================================== -->
+  <div id="modal-edit-course" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
+    <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-surface shadow-[10px_10px_30px_rgba(0,0,0,0.18),-10px_-10px_30px_rgba(255,255,255,0.9)] p-6 md:p-8 flex flex-col gap-5 border border-outline-variant/30">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-surface silk-pressed flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-xl">tune</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-on-surface">Configuration de l'épreuve</h2>
+            <p class="text-xs text-on-surface-variant">Modifier les paramètres généraux, quotas et grille financière</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-edit-course')" class="w-9 h-9 rounded-xl bg-surface silk-raised flex items-center justify-center text-on-surface-variant hover:text-red-500 transition-all">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <form id="form-edit-course" onsubmit="event.preventDefault(); saveCourseConfig();" class="flex flex-col gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Nom de l'épreuve</label>
+            <input id="input-race-name" type="text" value="10 km populaire" class="w-full px-3.5 py-2.5 rounded-xl bg-surface silk-pressed text-xs text-on-surface border-none outline-none focus:ring-2 focus:ring-primary/40">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Distance officielle (km)</label>
+            <input id="input-race-dist" type="text" value="10.00" class="w-full px-3.5 py-2.5 rounded-xl bg-surface silk-pressed text-xs text-on-surface border-none outline-none focus:ring-2 focus:ring-primary/40">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Tarif inscription (DZD)</label>
+            <input id="input-race-price" type="number" value="1200" class="w-full px-3.5 py-2.5 rounded-xl bg-surface silk-pressed text-xs text-on-surface border-none outline-none focus:ring-2 focus:ring-primary/40">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Heure de départ</label>
+            <input id="input-race-time" type="time" value="09:15" class="w-full px-3.5 py-2.5 rounded-xl bg-surface silk-pressed text-xs text-on-surface border-none outline-none focus:ring-2 focus:ring-primary/40">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Quota dossards (Max)</label>
+            <input id="input-race-quota" type="number" value="400" class="w-full px-3.5 py-2.5 rounded-xl bg-surface silk-pressed text-xs text-on-surface border-none outline-none focus:ring-2 focus:ring-primary/40">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Barrière horaire limite</label>
+            <input id="input-race-barrier" type="text" value="01h 45min" class="w-full px-3.5 py-2.5 rounded-xl bg-surface silk-pressed text-xs text-on-surface border-none outline-none focus:ring-2 focus:ring-primary/40">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Canaux de paiement acceptés</label>
+            <div class="flex items-center gap-3 pt-2">
+              <label class="flex items-center gap-2 text-xs text-on-surface cursor-pointer">
+                <input type="checkbox" checked="" class="rounded text-primary focus:ring-primary bg-surface">
+                <span>BaridiMob (Rip)</span>
+              </label>
+              <label class="flex items-center gap-2 text-xs text-on-surface cursor-pointer">
+                <input type="checkbox" checked="" class="rounded text-primary focus:ring-primary bg-surface">
+                <span>Edahabia (CIB)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-outline-variant/30">
+          <button type="button" onclick="closeModal('modal-edit-course')" class="px-4 py-2 rounded-xl text-xs font-semibold text-on-surface-variant hover:text-on-surface transition-all">
+            Annuler
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold shadow-[4px_4px_10px_rgba(99,102,241,0.35)] hover:bg-primary-container transition-all flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">save</span>Enregistrer les modifications
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 3: SAS DE DÉPART -->
+  <!-- ======================================================== -->
+  <div id="modal-sas" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+    <div class="w-full max-w-2xl rounded-3xl bg-surface shadow-[10px_10px_30px_rgba(0,0,0,0.18),-10px_-10px_30px_rgba(255,255,255,0.9)] p-6 md:p-8 flex flex-col gap-5 border border-outline-variant/30">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-surface silk-pressed flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-xl">density_medium</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-on-surface">Configuration des SAS de départ</h2>
+            <p class="text-xs text-on-surface-variant">Organisation des vagues de départ et justificatifs chronométriques</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-sas')" class="w-9 h-9 rounded-xl bg-surface silk-raised flex items-center justify-center text-on-surface-variant hover:text-red-500 transition-all">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <div class="p-3.5 rounded-xl bg-surface silk-raised flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+            <div>
+              <p class="text-xs font-bold text-on-surface">SAS 1 - Élites &amp; Licenciés FAA</p>
+              <p class="text-[11px] text-on-surface-variant">Justificatif obligatoire &lt; 38min sur 10 km • 40 dossards</p>
+            </div>
+          </div>
+          <span class="text-xs font-semibold text-primary">Départ 09:15</span>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-surface silk-raised flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+            <div>
+              <p class="text-xs font-bold text-on-surface">SAS 2 - Réguliers &amp; Confirmés</p>
+              <p class="text-[11px] text-on-surface-variant">Objectif &lt; 50min • 160 dossards</p>
+            </div>
+          </div>
+          <span class="text-xs font-semibold text-primary">Départ 09:18 (+3 min)</span>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-surface silk-raised flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <div>
+              <p class="text-xs font-bold text-on-surface">SAS 3 - Grand Public &amp; Loisirs</p>
+              <p class="text-[11px] text-on-surface-variant">Tous niveaux • 200 dossards</p>
+            </div>
+          </div>
+          <span class="text-xs font-semibold text-primary">Départ 09:22 (+7 min)</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-outline-variant/30">
+        <button onclick="showToast('SAS réinitialisés sur les règles standards')" class="text-xs font-semibold text-on-surface-variant hover:text-primary">Réinitialiser par défaut</button>
+        <button onclick="applySasConfig()" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold shadow-[4px_4px_10px_rgba(99,102,241,0.35)] hover:bg-primary-container transition-all">
+          Valider la configuration SAS
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 4: CATÉGORIES D'ÂGE FAA -->
+  <!-- ======================================================== -->
+  <div id="modal-categories" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-surface shadow-[10px_10px_30px_rgba(0,0,0,0.18),-10px_-10px_30px_rgba(255,255,255,0.9)] p-6 md:p-8 flex flex-col gap-5 border border-outline-variant/30">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-surface silk-pressed flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-xl">badge</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-on-surface">Catégories d'âge &amp; Homologation FAA</h2>
+            <p class="text-xs text-on-surface-variant">Règlementation Fédération Algérienne d'Athlétisme</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-categories')" class="w-9 h-9 rounded-xl bg-surface silk-raised flex items-center justify-center text-on-surface-variant hover:text-red-500 transition-all">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <div class="p-3 rounded-xl bg-surface silk-pressed grid grid-cols-4 font-bold text-[11px] text-on-surface-variant uppercase">
+          <span>Catégorie</span>
+          <span>Code</span>
+          <span>Années de naissance</span>
+          <span class="text-right">Statut épreuve</span>
+        </div>
+
+        <div class="p-3 rounded-xl bg-surface silk-raised grid grid-cols-4 text-xs items-center">
+          <span class="font-semibold text-on-surface">Cadets (U18)</span>
+          <span class="text-primary font-bold">CA</span>
+          <span class="text-on-surface-variant">2009 - 2010</span>
+          <span class="text-right text-emerald-600 font-semibold">Autorisé (Accord parental)</span>
+        </div>
+
+        <div class="p-3 rounded-xl bg-surface silk-raised grid grid-cols-4 text-xs items-center">
+          <span class="font-semibold text-on-surface">Juniors (U20)</span>
+          <span class="text-primary font-bold">JU</span>
+          <span class="text-on-surface-variant">2007 - 2008</span>
+          <span class="text-right text-emerald-600 font-semibold">Autorisé</span>
+        </div>
+
+        <div class="p-3 rounded-xl bg-surface silk-raised grid grid-cols-4 text-xs items-center">
+          <span class="font-semibold text-on-surface">Seniors (23-39)</span>
+          <span class="text-primary font-bold">SE</span>
+          <span class="text-on-surface-variant">1987 - 2003</span>
+          <span class="text-right text-emerald-600 font-semibold">Autorisé</span>
+        </div>
+
+        <div class="p-3 rounded-xl bg-surface silk-raised grid grid-cols-4 text-xs items-center">
+          <span class="font-semibold text-on-surface">Masters (M0 à M10)</span>
+          <span class="text-primary font-bold">MA</span>
+          <span class="text-on-surface-variant">1986 et antérieurs</span>
+          <span class="text-right text-emerald-600 font-semibold">Autorisé</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-outline-variant/30">
+        <span class="text-xs text-on-surface-variant">Certificat médical ou licence FAA obligatoire pour validation.</span>
+        <button onclick="closeModal('modal-categories'); showToast('Grille des catégories FAA confirmée')" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold shadow-[4px_4px_10px_rgba(99,102,241,0.35)] hover:bg-primary-container transition-all">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 5: RÉCOMPENSES & DOTATIONS -->
+  <!-- ======================================================== -->
+  <div id="modal-rewards" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-surface shadow-[10px_10px_30px_rgba(0,0,0,0.18),-10px_-10px_30px_rgba(255,255,255,0.9)] p-6 md:p-8 flex flex-col gap-5 border border-outline-variant/30">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-surface silk-pressed flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-xl">military_tech</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-on-surface">Récompenses &amp; Dotations</h2>
+            <p class="text-xs text-on-surface-variant">Podiums Scratch Hommes &amp; Femmes + Primes financières DZD</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-rewards')" class="w-9 h-9 rounded-xl bg-surface silk-raised flex items-center justify-center text-on-surface-variant hover:text-red-500 transition-all">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl bg-surface silk-pressed flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-on-surface">Podium Scratch Masculin</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-bold">10 km H</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between p-2 rounded-lg bg-surface silk-raised">
+              <span class="font-bold text-amber-500">🥇 1ère Place</span>
+              <span class="font-bold text-primary">50 000 DZD</span>
+            </div>
+            <div class="flex items-center justify-between p-2 rounded-lg bg-surface silk-raised">
+              <span class="font-bold text-slate-400">🥈 2ème Place</span>
+              <span class="font-bold text-primary">30 000 DZD</span>
+            </div>
+            <div class="flex items-center justify-between p-2 rounded-lg bg-surface silk-raised">
+              <span class="font-bold text-amber-700">🥉 3ème Place</span>
+              <span class="font-bold text-primary">15 000 DZD</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-surface silk-pressed flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-on-surface">Podium Scratch Féminin</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 font-bold">10 km F</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between p-2 rounded-lg bg-surface silk-raised">
+              <span class="font-bold text-amber-500">🥇 1ère Place</span>
+              <span class="font-bold text-primary">50 000 DZD</span>
+            </div>
+            <div class="flex items-center justify-between p-2 rounded-lg bg-surface silk-raised">
+              <span class="font-bold text-slate-400">🥈 2ème Place</span>
+              <span class="font-bold text-primary">30 000 DZD</span>
+            </div>
+            <div class="flex items-center justify-between p-2 rounded-lg bg-surface silk-raised">
+              <span class="font-bold text-amber-700">🥉 3ème Place</span>
+              <span class="font-bold text-primary">15 000 DZD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-3 border-t border-outline-variant/30">
+        <button onclick="closeModal('modal-rewards')" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold shadow-[4px_4px_10px_rgba(99,102,241,0.35)] hover:bg-primary-container transition-all">
+          Enregistrer la grille
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 6: VOIR LES INSCRIPTIONS (TIROIR / FLYOUT) -->
+  <!-- ======================================================== -->
+  <div id="modal-inscriptions" class="fixed inset-0 z-50 flex items-center justify-end modal-backdrop hidden">
+    <div class="w-full max-w-2xl h-full bg-surface shadow-[-10px_0_30px_rgba(0,0,0,0.18)] p-6 md:p-8 flex flex-col gap-5 border-l border-outline-variant/30 overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-surface silk-pressed flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-xl">how_to_reg</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-on-surface">Liste des inscriptions</h2>
+            <p class="text-xs text-on-surface-variant"><span id="inscr-drawer-race-name">Randonnée 5 km</span> • 286 coureurs validés</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-inscriptions')" class="w-9 h-9 rounded-xl bg-surface silk-raised flex items-center justify-center text-on-surface-variant hover:text-red-500 transition-all">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <div class="p-3.5 rounded-2xl bg-surface silk-raised flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center font-bold text-xs text-primary">#1042</div>
+            <div>
+              <p class="text-xs font-bold text-on-surface">Amine Benali</p>
+              <p class="text-[10px] text-on-surface-variant">Senior (M) • Club Olympique Tlemcen</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="text-xs font-bold text-emerald-600 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Payé BaridiMob</span>
+            <span class="text-[10px] text-on-surface-variant">Reçu validé #BM-88419</span>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-surface silk-raised flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center font-bold text-xs text-primary">#1043</div>
+            <div>
+              <p class="text-xs font-bold text-on-surface">Sarah Khelifi</p>
+              <p class="text-[10px] text-on-surface-variant">Espoir (F) • Alger Triathlon</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="text-xs font-bold text-emerald-600 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Payé Edahabia</span>
+            <span class="text-[10px] text-on-surface-variant">Certificat médical OK</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-auto flex items-center justify-between pt-4 border-t border-outline-variant/30">
+        <button onclick="openModal('modal-export'); closeModal('modal-inscriptions')" class="px-4 py-2.5 rounded-xl bg-surface silk-raised text-xs font-semibold text-primary flex items-center gap-2">
+          <span class="material-symbols-outlined text-[16px]">file_download</span>Exporter tout
+        </button>
+        <button onclick="closeModal('modal-inscriptions')" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold shadow-[4px_4px_10px_rgba(99,102,241,0.35)]">
+          Fermer le tiroir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 7: TRACÉ GPX & BARRIÈRE -->
+  <!-- ======================================================== -->
+  <div id="modal-gpx" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-surface shadow-[10px_10px_30px_rgba(0,0,0,0.18),-10px_-10px_30px_rgba(255,255,255,0.9)] p-6 md:p-8 flex flex-col gap-5 border border-outline-variant/30">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-surface silk-pressed flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-xl">route</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-on-surface">Tracé GPX &amp; Profil altimétrique</h2>
+            <p class="text-xs text-on-surface-variant">Boucle panoramique de Tlemcen • Ravitaillements &amp; Barrières</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-gpx')" class="w-9 h-9 rounded-xl bg-surface silk-raised flex items-center justify-center text-on-surface-variant hover:text-red-500 transition-all">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <div class="h-44 rounded-2xl bg-surface silk-pressed p-4 flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between z-10">
+          <span class="text-xs font-bold text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Départ : Place El Mechouar (810m)</span>
+          <span class="text-xs font-bold text-primary flex items-center gap-1.5">Dénivelé +142m / -142m</span>
+        </div>
+        <svg class="w-full h-24 overflow-visible" viewBox="0 0 500 100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="grad-elev" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6366f1" stop-opacity="0.35"></stop>
+              <stop offset="100%" stop-color="#6366f1" stop-opacity="0.0"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M0,80 Q70,40 140,55 T280,20 T420,70 L500,80 L500,100 L0,100 Z" fill="url(#grad-elev)"></path>
+          <path d="M0,80 Q70,40 140,55 T280,20 T420,70 L500,80" fill="none" stroke="#6366f1" stroke-width="3"></path>
+        </svg>
+        <div class="flex items-center justify-between text-[10px] text-on-surface-variant font-medium z-10">
+          <span>Km 0 (Départ)</span>
+          <span>Km 5 (Ravitaillement)</span>
+          <span>Km 10 (Arrivée Mechouar)</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-outline-variant/30">
+        <button onclick="showToast('Téléchargement du fichier circuit_10km_zianides.gpx')" class="text-xs font-semibold text-primary flex items-center gap-1.5 hover:underline">
+          <span class="material-symbols-outlined text-[16px]">download</span>Télécharger le fichier .GPX
+        </button>
+        <button onclick="closeModal('modal-gpx')" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold shadow-[4px_4px_10px_rgba(99,102,241,0.35)]">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 8: EXPORT CHRONOMETREUR -->
+  <!-- ======================================================== -->
+  <div id="modal-export" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
+    <div class="w-full max-w-md rounded-3xl bg-surface shadow-[10px_10px_30px_rgba(0,0,0,0.18),-10px_-10px_30px_rgba(255,255,255,0.9)] p-6 flex flex-col gap-5 border border-outline-variant/30">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-surface silk-pressed flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-xl">file_download</span>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-on-surface">Export Chronométrage</h2>
+            <p class="text-xs text-on-surface-variant">Données normées pour logiciel de course</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-export')" class="w-8 h-8 rounded-lg bg-surface silk-raised flex items-center justify-center text-on-surface-variant hover:text-red-500 transition-all">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-3 text-xs">
+        <label class="flex items-center justify-between p-3 rounded-xl bg-surface silk-pressed cursor-pointer">
+          <div class="flex items-center gap-2.5">
+            <input type="radio" name="export-format" checked="" class="text-primary focus:ring-primary">
+            <div>
+              <p class="font-bold text-on-surface">Format Wiclax / Dag System (.CSV)</p>
+              <p class="text-[10px] text-on-surface-variant">Dossard, Nom, Prénom, Cat, Sexe, SAS, RFID</p>
+            </div>
+          </div>
+          <span class="font-bold text-primary">Recommandé</span>
+        </label>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-3 border-t border-outline-variant/30">
+        <button onclick="closeModal('modal-export')" class="px-4 py-2 text-xs font-semibold text-on-surface-variant">Annuler</button>
+        <button onclick="triggerExportDownload()" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold shadow-[4px_4px_10px_rgba(99,102,241,0.35)] flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">download</span>Générer &amp; Télécharger
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 9: PARTAGER L'ÉVÉNEMENT -->
+  <!-- ======================================================== -->
+  <div id="modal-share" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
+    <div class="w-full max-w-md rounded-3xl bg-surface shadow-[10px_10px_30px_rgba(0,0,0,0.18),-10px_-10px_30px_rgba(255,255,255,0.9)] p-6 flex flex-col gap-5 border border-outline-variant/30">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-surface silk-pressed flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-xl">share</span>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-on-surface">Partager la course</h2>
+            <p class="text-xs text-on-surface-variant">Lien direct d'inscription pour les coureurs</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-share')" class="w-8 h-8 rounded-lg bg-surface silk-raised flex items-center justify-center text-on-surface-variant hover:text-red-500 transition-all">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <div class="p-3 rounded-xl bg-surface silk-pressed flex items-center justify-between gap-2">
+          <span class="text-xs text-on-surface truncate font-mono select-all">https://coursedz.com/e/zianides-2026/10k</span>
+          <button onclick="copyShareLink()" class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold shadow-[2px_2px_5px_rgba(99,102,241,0.3)] hover:bg-primary-container transition-all flex items-center gap-1 flex-shrink-0">
+            <span class="material-symbols-outlined text-[14px]">content_copy</span>Copier
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 10: APERÇU PAGE PUBLIQUE -->
+  <!-- ======================================================== -->
+  <div id="modal-public-preview" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-surface shadow-[10px_10px_30px_rgba(0,0,0,0.18),-10px_-10px_30px_rgba(255,255,255,0.9)] p-6 md:p-8 flex flex-col gap-5 border border-outline-variant/30">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-surface silk-pressed flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-xl">visibility</span>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-on-surface">Aperçu fiche coureur (Public)</h2>
+            <p class="text-xs text-on-surface-variant">Vue responsive affichée aux coureurs lors de l'inscription</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-public-preview')" class="w-8 h-8 rounded-lg bg-surface silk-raised flex items-center justify-center text-on-surface-variant hover:text-red-500 transition-all">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-surface silk-pressed flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Inscriptions Ouvertes</span>
+            <h3 class="text-lg font-bold text-on-surface mt-1">Semi-marathon des Zianides 2026</h3>
+            <p class="text-xs text-on-surface-variant">Tlemcen, Algérie • Départ Mechouar</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xl font-bold text-primary">1 200 DA</span>
+            <p class="text-[10px] text-on-surface-variant">Tarif 10 km</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end">
+        <button onclick="closeModal('modal-public-preview')" class="px-5 py-2.5 rounded-xl bg-surface silk-raised text-xs font-semibold text-on-surface">
+          Fermer l'aperçu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 11: SCANNER JOUR J -->
+  <!-- ======================================================== -->
+  <div id="modal-scanner" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+    <div class="w-full max-w-md rounded-3xl bg-surface shadow-[10px_10px_30px_rgba(0,0,0,0.18),-10px_-10px_30px_rgba(255,255,255,0.9)] p-6 flex flex-col gap-5 border border-outline-variant/30">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-surface silk-pressed flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-xl">qr_code_scanner</span>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-on-surface">Scan Dossard • Mode Jour J</h2>
+            <p class="text-xs text-on-surface-variant">Validation émargement &amp; remise pack coureur</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-scanner')" class="w-8 h-8 rounded-lg bg-surface silk-raised flex items-center justify-center text-on-surface-variant hover:text-red-500 transition-all">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+      </div>
+
+      <div class="h-48 rounded-2xl bg-surface-container relative flex flex-col items-center justify-center overflow-hidden border-2 border-dashed border-primary/50 silk-pressed">
+        <div class="w-32 h-32 border-2 border-primary rounded-xl relative flex items-center justify-center animate-pulse">
+          <span class="material-symbols-outlined text-4xl text-primary/50">qr_code_2</span>
+        </div>
+        <span class="text-[11px] font-semibold text-on-surface-variant mt-2">Viser le QR code sur l'e-ticket du coureur</span>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-surface silk-pressed flex items-center justify-between text-xs">
+        <div>
+          <p class="font-bold text-on-surface">Amine Benali (Dossard #1042)</p>
+          <p class="text-[11px] text-emerald-600 font-semibold">✓ Dossard assigné • T-shirt Taille L</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 font-bold text-[10px]">Émargé</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button onclick="showToast('Simulation scan dossard : Valide ✓')" class="flex-1 py-2.5 rounded-xl bg-surface silk-raised text-xs font-semibold text-primary flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">refresh</span>Simuler un scan
+        </button>
+        <button onclick="closeModal('modal-scanner')" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold shadow-[4px_4px_10px_rgba(99,102,241,0.35)]">
+          Terminer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 12: AJOUTER UNE NOUVELLE ÉPREUVE -->
+  <!-- ======================================================== -->
+  <div id="modal-add-race" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="w-full max-w-lg rounded-3xl bg-surface shadow-[10px_10px_30px_rgba(0,0,0,0.18),-10px_-10px_30px_rgba(255,255,255,0.9)] p-6 md:p-8 flex flex-col gap-5 border border-outline-variant/30">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-surface silk-pressed flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-xl">add_circle</span>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-on-surface">Ajouter une nouvelle épreuve</h2>
+            <p class="text-xs text-on-surface-variant">Créer une course enfant, trail ou marche sportive</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-add-race')" class="w-8 h-8 rounded-lg bg-surface silk-raised flex items-center justify-center text-on-surface-variant hover:text-red-500 transition-all">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+      </div>
+
+      <form onsubmit="event.preventDefault(); createNewRace();" class="flex flex-col gap-3.5 text-xs">
+        <div>
+          <label class="block font-semibold text-on-surface mb-1">Nom de l'épreuve</label>
+          <input id="new-race-title" type="text" placeholder="Ex: Course des Gazelles 3 km" required="" class="w-full px-3 py-2 rounded-xl bg-surface silk-pressed border-none outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-on-surface mb-1">Distance (km)</label>
+            <input id="new-race-distance" type="number" step="0.1" placeholder="0.6" required="" class="w-full px-3 py-2 rounded-xl bg-surface silk-pressed border-none outline-none">
+          </div>
+          <div>
+            <label class="block font-semibold text-on-surface mb-1">Tarif (DZD)</label>
+            <input id="new-race-fee" type="number" placeholder="600" required="" class="w-full px-3 py-2 rounded-xl bg-surface silk-pressed border-none outline-none">
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-outline-variant/30">
+          <button type="button" onclick="closeModal('modal-add-race')" class="px-4 py-2 font-semibold text-on-surface-variant">Annuler</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary font-semibold shadow-[4px_4px_10px_rgba(99,102,241,0.35)]">
+            Créer l'épreuve
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- GLOBAL TOAST NOTIFICATION -->
+  <!-- ======================================================== -->
+  <div id="global-toast" class="fixed bottom-6 right-8 z-50 transform transition-all duration-300 pointer-events-none translate-y-24 opacity-0">
+    <div class="px-4 py-3 rounded-2xl bg-surface shadow-[6px_6px_16px_rgba(0,0,0,0.12),-6px_-6px_16px_rgba(255,255,255,0.9)] flex items-center gap-3 border border-outline-variant/30">
+      <div class="w-7 h-7 rounded-lg bg-surface silk-pressed flex items-center justify-center text-primary">
+        <span class="material-symbols-outlined text-[16px]">check_circle</span>
+      </div>
+      <span class="text-xs font-semibold text-on-surface" id="toast-message">Épreuve basculée : Randonnée 5 km</span>
+    </div>
+  </div>
+
+  <!-- SCRIPT LOGIQUE INTERACTIVE & WORKFLOWS -->
+  <script>
+    const racesData = {
+      '10k': {
+        title: '10 km populaire',
+        subtitle: 'Départ 09:15 • 10 km urbain & panoramique',
+        inscrits: 286,
+        max: 400,
+        percent: '71.5%',
+        remaining: '114 dossards restants',
+        time: '09:15',
+        sasText: 'SAS unique / Départ groupé',
+        price: '1 200',
+        barrier: 'Barrière fixée à 01h45',
+        sasSummary: "Départ unique (vague unique pour l'ensemble des 400 coureurs)",
+        catSummary: 'Règles FAA standard appliquées (Cadets, Seniors, Masters)',
+        rewSummary: '3 Podiums Scratch Hommes & Femmes configurés'
+      },
+      'semi': {
+        title: 'Semi-marathon 21.1 km',
+        subtitle: 'Départ 07:30 • 21.1 km label national FAA',
+        inscrits: 850,
+        max: 1000,
+        percent: '85.0%',
+        remaining: '150 dossards restants',
+        time: '07:30',
+        sasText: '3 SAS : Élite, Régulier, Open',
+        price: '2 500',
+        barrier: 'Barrière fixée à 03h00',
+        sasSummary: '3 SAS de départ chronométriques configurés',
+        catSummary: 'Règles FAA standard (Juniors, Espoirs, Seniors, Masters)',
+        rewSummary: 'Podiums Scratch + Primes Record Épreuve (100 000 DZD)'
+      },
+      '5k': {
+        title: 'Randonnée 5 km',
+        subtitle: 'Départ 10:00 • 5 km familiale & solidaire',
+        inscrits: 112,
+        max: 150,
+        percent: '74.6%',
+        remaining: '38 dossards restants',
+        time: '10:00',
+        sasText: 'Départ libre et continu',
+        price: '0',
+        barrier: 'Pas de barrière horaire',
+        sasSummary: 'SAS unique sans contrainte chronométrique',
+        catSummary: 'Ouvert à tous dès 6 ans avec accompagnateur',
+        rewSummary: 'Médaille finisher et diplôme pour tous'
+      }
+    };
+
+    let currentRaceKey = '10k';
+
+    const toggleBtn = document.getElementById('race-dropdown-toggle');
+    const dropdownMenu = document.getElementById('race-dropdown-menu');
+    const chevron = document.getElementById('race-dropdown-chevron');
+
+    if (toggleBtn && dropdownMenu) {
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = dropdownMenu.classList.contains('hidden');
+        if (isHidden) {
+          dropdownMenu.classList.remove('hidden');
+          chevron.style.transform = 'rotate(180deg)';
+        } else {
+          dropdownMenu.classList.add('hidden');
+          chevron.style.transform = 'rotate(0deg)';
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!dropdownMenu.contains(e.target) && !toggleBtn.contains(e.target)) {
+          dropdownMenu.classList.add('hidden');
+          chevron.style.transform = 'rotate(0deg)';
+        }
+      });
+    }
+
+    function switchRace(raceKey) {
+      if (!racesData[raceKey]) return;
+      currentRaceKey = raceKey;
+      const d = racesData[raceKey];
+
+      document.getElementById('race-display-title').textContent = d.title;
+      document.getElementById('race-display-subtitle').textContent = d.subtitle;
+      document.getElementById('dropdown-current-race-label').textContent = d.title;
+      document.getElementById('header-breadcrumb-race').textContent = d.title;
+      document.getElementById('inscr-drawer-race-name').textContent = d.title;
+
+      document.getElementById('metric-inscrits-count').textContent = d.inscrits;
+      document.getElementById('metric-inscrits-max').textContent = `/ ${d.max} max`;
+      document.getElementById('metric-gauge-bar').style.width = d.percent;
+      document.getElementById('metric-gauge-percent').textContent = `${d.percent} de remplissage`;
+      document.getElementById('metric-remaining').textContent = d.remaining;
+      document.getElementById('metric-time').textContent = d.time;
+      document.getElementById('metric-sas-text').textContent = d.sasText;
+      document.getElementById('metric-price').textContent = d.price;
+
+      document.getElementById('quick-inscrits-label').textContent = `${d.inscrits} coureurs confirmés`;
+      document.getElementById('quick-gpx-barrier').textContent = d.barrier;
+      document.getElementById('cfg-sas-summary').textContent = d.sasSummary;
+      document.getElementById('cfg-cat-summary').textContent = d.catSummary;
+      document.getElementById('cfg-rew-summary').textContent = d.rewSummary;
+
+      document.getElementById('input-race-name').value = d.title;
+      document.getElementById('input-race-price').value = d.price.replace(/\s/g, '');
+      document.getElementById('input-race-time').value = d.time;
+      document.getElementById('input-race-quota').value = d.max;
+
+      dropdownMenu.classList.add('hidden');
+      chevron.style.transform = 'rotate(0deg)';
+
+      showToast(`Épreuve basculée : ${d.title}`);
+    }
+
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          document.body.style.overflow = 'auto';
+        }
+      });
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('global-toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    function saveCourseConfig() {
+      const name = document.getElementById('input-race-name').value;
+      const price = document.getElementById('input-race-price').value;
+      const time = document.getElementById('input-race-time').value;
+      const quota = document.getElementById('input-race-quota').value;
+      const barrier = document.getElementById('input-race-barrier').value;
+
+      document.getElementById('race-display-title').textContent = name;
+      document.getElementById('dropdown-current-race-label').textContent = name;
+      document.getElementById('metric-price').textContent = Number(price).toLocaleString('fr-FR');
+      document.getElementById('metric-time').textContent = time;
+      document.getElementById('metric-inscrits-max').textContent = `/ ${quota} max`;
+      document.getElementById('quick-gpx-barrier').textContent = `Barrière fixée à ${barrier}`;
+
+      closeModal('modal-edit-course');
+      showToast('Configuration enregistrée avec succès ✓');
+    }
+
+    function applySasConfig() {
+      closeModal('modal-sas');
+      document.getElementById('metric-sas-text').textContent = '3 SAS actifs (Élite, Confirmé, Open)';
+      document.getElementById('cfg-sas-summary').textContent = '3 SAS configurés avec cadencement 3 min';
+      showToast('Configuration des SAS validée pour cette course');
+    }
+
+    function copyShareLink() {
+      navigator.clipboard.writeText('https://coursedz.com/e/zianides-2026/10k');
+      showToast('Lien public copié dans le presse-papier !');
+    }
+
+    function triggerExportDownload() {
+      closeModal('modal-export');
+      showToast('Export généré : export_10k_zianides_wiclax.csv téléchargé');
+    }
+
+    function createNewRace() {
+      const title = document.getElementById('new-race-title').value;
+      closeModal('modal-add-race');
+      showToast(`Nouvelle épreuve "${title}" créée avec succès`);
+    }
+
+    function notifyTab(tabName) {
+      showToast(`Navigation vers la section : ${tabName}`);
+    }
+  </script>
+
+
+
+
+<script src="nav.js"></script></body></html>

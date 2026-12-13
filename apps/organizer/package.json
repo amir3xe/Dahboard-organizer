@@ -1,0 +1,26 @@
+{
+  "name": "nejri-organizer",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3003",
+    "build": "next build",
+    "start": "next start -p 3003",
+    "typecheck": "tsc --noEmit",
+    "check:tokens": "node scripts/check-tokens.cjs",
+    "check:tokens:strict": "node scripts/check-tokens.cjs --strict"
+  },
+  "dependencies": {
+    "lucide-react": "^1.73.0",
+    "next": "^16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9.3"
+  }
+}

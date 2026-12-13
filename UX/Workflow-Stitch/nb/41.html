@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<!-- Copie noir et blanc de Workflow-Stitch/originaux/41.html. L'original n'est pas modifie. -->
+
+<html lang="fr"><head><meta charset="utf-8"/><title>Gestion du Report ou Annulation de l'Événement — copie noir &amp; blanc | Nejri</title><meta name="description" content="Copie noir et blanc de originaux/41.html"/><link rel="icon" href="data:,"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.neo-raised{box-shadow:6px 6px 14px rgba(0,0,0,0.07),-6px -6px 14px rgba(255,255,255,0.7);}.neo-raised-sm{box-shadow:3px 3px 8px rgba(0,0,0,0.06),-3px -3px 8px rgba(255,255,255,0.65);}.neo-inset{box-shadow:inset 3px 3px 6px rgba(0,0,0,0.06),inset -3px -3px 6px rgba(255,255,255,0.5);}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-secondary-fixed": "#f7f7f7","surface-bright": "#2a2a2a","on-surface": "#f7f7f7","on-tertiary-fixed": "#f7f7f7","tertiary-fixed-dim": "#3a3a3a","primary-fixed-dim": "#3a3a3a","surface-dim": "#111111","surface-tint": "#f7f7f7","on-secondary-container": "#d6d6d6","on-secondary-fixed-variant": "#b8b8b8","outline-variant": "#3a3a3a","on-tertiary": "#181818","on-secondary": "#181818","secondary-fixed": "#2e2e2e","on-background": "#f7f7f7","surface-variant": "#2a2a2a","background": "#181818","error": "#f7f7f7","inverse-surface": "#f7f7f7","surface": "#181818","outline": "#8a8a8a","on-primary-fixed": "#f7f7f7","surface-container-highest": "#2e2e2e","tertiary-fixed": "#2a2a2a","secondary-fixed-dim": "#3a3a3a","primary-fixed": "#2e2e2e","surface-container": "#202020","error-container": "#2e2e2e","on-tertiary-fixed-variant": "#b8b8b8","secondary-container": "#2e2e2e","on-error-container": "#f7f7f7","surface-container-low": "#1c1c1c","on-error": "#181818","on-primary-fixed-variant": "#b8b8b8","tertiary": "#d6d6d6","primary": "#f7f7f7","surface-container-high": "#262626","on-primary-container": "#f7f7f7","secondary": "#d6d6d6","tertiary-container": "#2a2a2a","primary-container": "#2e2e2e","on-primary": "#181818","on-tertiary-container": "#f7f7f7","on-surface-variant": "#b8b8b8","surface-container-lowest": "#111111","inverse-on-surface": "#181818","inverse-primary": "#181818",slate:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},gray:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},zinc:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},neutral:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},stone:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},red:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},orange:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},amber:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},yellow:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},lime:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},green:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},emerald:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},teal:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},cyan:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},sky:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},blue:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},indigo:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},violet:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},purple:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},fuchsia:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},pink:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},rose:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"}},"borderRadius":{"DEFAULT":"0.5rem","lg":"1rem","xl":"1.5rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["Segoe UI"],"display":["Segoe UI"],"body":["Segoe UI"],"label":["Segoe UI"]},"fontSize":{}}}}</script><style id="nb-overrides">
+/* Couche N&B appliquee apres Tailwind : surfaces plates, aucune couleur. */
+html,body{max-width:100%}
+body{font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.neo-raised,.neo-raised-sm{box-shadow:none!important;border:1px solid rgba(255,255,255,.18)!important;background-color:#232323!important}
+.neo-inset{box-shadow:none!important}
+[class*="shadow-"]{box-shadow:none!important}
+[class*="brightness-"] , [class*="hover\:brightness"]{filter:none!important}
+.animate-pulse,.animate-ping,.animate-bounce{animation:none!important}
+.rounded-3xl,.rounded-2xl{border-radius:10px!important}
+:focus-visible{outline:2px solid #f7f7f7;outline-offset:2px}
+input[type="checkbox"],input[type="radio"],input[type="range"],progress{accent-color:#f7f7f7}
+::selection{background:#3a3a3a;color:#f7f7f7}
+[class*="bg-error-container"]{border-inline-start:3px solid #f7f7f7!important}
+[class*="bg-amber-500/10"],[class*="bg-amber-100"]{border-inline-start:3px dashed #b8b8b8!important}
+.text-\[9px\]{font-size:10px!important}.text-\[10px\]{font-size:11px!important}.text-\[11px\]{font-size:12px!important}
+.nb-badge{position:fixed;left:14px;bottom:14px;z-index:60;display:none;gap:8px;align-items:center;padding:7px 10px;border:1px solid rgba(255,255,255,.18);border-radius:8px;background:#232323;color:#b8b8b8;font:600 11px/1 "Segoe UI",Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.nb-badge a{color:#f7f7f7;text-decoration:none}.nb-badge a:hover{text-decoration:underline}
+@media (min-width:1024px){.nb-badge{display:flex}}
+@media (max-width:1024px){
+aside.fixed{position:static!important;width:100%!important;height:auto!important;padding:16px!important}
+.pl-72{padding-left:0!important}
+header.fixed{position:static!important;left:auto!important;right:auto!important;height:auto!important;flex-wrap:wrap;gap:10px;padding:12px 16px!important}
+main.pt-16{padding-top:0!important;padding-left:16px!important;padding-right:16px!important}
+nav[data-active-classes]{flex-direction:row!important;flex-wrap:wrap;gap:4px!important}
+nav[data-active-classes] a{white-space:nowrap}
+}
+</style>
+</head><body class="bg-surface font-body text-on-surface min-h-screen selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-72 bg-surface z-50 flex flex-col justify-between p-5 select-none"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-3 py-2"><div class="w-11 h-11 rounded-xl bg-surface neo-raised flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[26px]">directions_run</span></div><div class="flex flex-col"><span class="font-headline font-bold text-base tracking-tight text-on-surface flex items-center gap-1.5">CourseDZ <span class="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed">Pro</span></span><span class="text-xs text-on-surface-variant font-medium">Espace Organisateur</span></div></div><div class="px-2"><div class="bg-surface-container-low/70 neo-inset rounded-xl p-3 flex flex-col gap-1"><span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">Événement actif</span><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="text-xs font-semibold text-on-surface truncate">Semi-Marathon des Zianides</span></div></div></div><nav class="flex flex-col gap-1.5 px-1" data-active-classes="neo-inset text-primary font-semibold rounded-xl"><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all group" data-path="vue-densemble" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">dashboard</span><span>Vue d'ensemble</span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all group" data-path="mes-evenements" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">calendar_month</span><span>Mes Événements</span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all group" data-path="inscriptions-dossiers" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">badge</span><span>Inscriptions &amp; Dossiers</span></div><span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-primary-fixed text-on-primary-fixed neo-raised-sm">342</span></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all group" data-path="jour-j-retrait" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">qr_code_scanner</span><span>Jour J &amp; Retrait</span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all group" data-path="resultats-import" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">timer</span><span>Résultats &amp; Import</span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all group" data-path="equipe-benevoles" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">groups</span><span>Équipe &amp; Bénévoles</span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all group" data-path="finances-payout" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">payments</span><span>Finances &amp; Payout</span></div></a><a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all group" data-path="parametres" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">settings</span><span>Paramètres</span></div></a></nav></div><div class="flex flex-col gap-3 px-2 pt-4"><div class="bg-surface rounded-xl p-3 neo-raised flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(161, 161, 161, 0.5)]"></div><div class="flex flex-col"><span class="text-[11px] font-semibold text-on-surface leading-tight">BaridiMob &amp; SATIM</span><span class="text-[10px] text-on-surface-variant">Passerelle active</span></div></div><span class="material-symbols-outlined text-primary text-[18px]">verified</span></div><div class="text-center"><span class="text-[11px] text-on-surface-variant font-medium">CourseDZ v2.4 Algérie</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl z-40 flex items-center justify-between px-8 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-2 text-xs font-medium text-on-surface-variant overflow-hidden"><span class="hover:text-on-surface cursor-pointer transition-colors shrink-0">CourseDZ Backoffice</span><span class="material-symbols-outlined text-[14px] shrink-0">chevron_right</span><span class="hover:text-on-surface cursor-pointer transition-colors shrink-0">Espace Événements</span><span class="material-symbols-outlined text-[14px] shrink-0">chevron_right</span><span class="font-semibold text-on-surface truncate">Semi-Marathon des Zianides</span></div><div class="flex items-center gap-5"><div class="hidden xl:flex items-center gap-2.5 bg-surface neo-inset px-3.5 py-1.5 rounded-full"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span class="text-xs font-medium text-on-surface-variant">DZ-Centre : <strong class="text-on-surface font-semibold">Opérationnel</strong></span></div><div class="w-10 h-10 rounded-full bg-surface neo-raised flex items-center justify-center text-on-surface-variant hover:text-primary cursor-pointer transition-all relative"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span></div><div class="flex items-center gap-3 pl-2"><div class="flex flex-col text-right hidden sm:flex"><span class="text-xs font-semibold text-on-surface leading-tight">Rachid B.</span><span class="text-[11px] text-on-surface-variant leading-tight">Directeur de Course</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center neo-raised-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full pb-20">
+<div class="w-full max-w-7xl mx-auto px-6 lg:px-10 py-8 flex flex-col gap-10">
+<!-- Top Emergency Ribbon -->
+<div class="bg-surface rounded-2xl neo-raised p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 relative overflow-hidden">
+<div class="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-error/5 blur-3xl pointer-events-none"></div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface neo-raised flex items-center justify-center text-error shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[28px]">crisis_alert</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3 flex-wrap">
+<span class="text-[11px] font-semibold tracking-widest uppercase text-error px-2.5 py-0.5 rounded-full bg-error-container/50 text-on-error-container">
+              Procédure Critique — Gestion des Aléas &amp; Suspension
+            </span>
+<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant neo-raised-sm">
+<span class="material-symbols-outlined text-[14px] text-primary">verified_user</span>
+              Sécurisé FAA &amp; SATIM
+            </span>
+</div>
+<h1 class="text-2xl lg:text-3xl font-headline font-semibold text-on-surface tracking-tight mt-1">
+            Gestion du Report ou Annulation de l'Événement
+          </h1>
+<p class="text-sm text-on-surface-variant font-medium max-w-3xl leading-relaxed">
+            Gérez l'interruption, configurez les remboursements automatisés et communiquez officiellement avec les 1 480 athlètes inscrits.
+          </p>
+</div>
+</div>
+<div class="flex md:flex-col items-center md:items-end justify-between gap-2 shrink-0 pt-2 md:pt-0">
+<span class="text-[11px] font-medium text-on-surface-variant uppercase tracking-wider">Impact Trésorerie</span>
+<div class="text-right">
+<span class="text-xl font-bold font-headline text-on-surface">3 700 000 DZD</span>
+<span class="block text-[11px] text-on-surface-variant">1 480 dossards validés</span>
+</div>
+</div>
+</div>
+<!-- Stepper Navigation -->
+<div class="bg-surface rounded-2xl neo-raised p-4">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<!-- Step 1 (Active) -->
+<div class="bg-surface rounded-xl neo-inset p-3.5 flex items-center gap-3.5 transition-all">
+<div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold text-sm neo-raised-sm shrink-0">
+            01
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="text-[11px] font-semibold text-primary uppercase tracking-wider">Étape En Cours</span>
+<span class="text-sm font-semibold text-on-surface truncate">Motif &amp; Reprogrammation</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface rounded-xl p-3.5 flex items-center gap-3.5 opacity-80 hover:opacity-100 transition-all">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high text-on-surface-variant flex items-center justify-center font-semibold text-sm neo-raised-sm shrink-0">
+            02
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider">Étape Suivante</span>
+<span class="text-sm font-semibold text-on-surface truncate">Matrice Financière</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface rounded-xl p-3.5 flex items-center gap-3.5 opacity-80 hover:opacity-100 transition-all">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high text-on-surface-variant flex items-center justify-center font-semibold text-sm neo-raised-sm shrink-0">
+            03
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider">Validation Finale</span>
+<span class="text-sm font-semibold text-on-surface truncate">Protocole &amp; Notification</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Mode Selector: Report vs Annulation Définitive -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between px-1">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+          Sélectionnez la trajectoire réglementaire
+        </span>
+<span class="text-xs text-on-surface-variant">Protocole d'arbitrage CourseDZ v2.4</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="decision-toggle-group">
+<!-- Option A: Report (Active State) -->
+<div class="cursor-pointer bg-surface rounded-2xl p-6 transition-all relative overflow-hidden neo-inset" id="btn-report" onclick="selectMode('report')">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface neo-raised flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[26px]">update</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<h3 class="text-base font-semibold text-on-surface font-headline">Report de l'Événement</h3>
+<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-primary-fixed text-on-primary-fixed">Recommandé</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                  Basculement de la date vers un créneau ultérieur. Préservation automatique des 1 480 inscriptions avec garantie de remboursement individuel sans pénalité.
+                </p>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-surface neo-raised flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[16px] font-bold" id="icon-report-check">radio_button_checked</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center gap-4 text-[11px] text-on-surface-variant font-medium">
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Rétention estimée: 82%</span>
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Dossards gelés</span>
+</div>
+</div>
+<!-- Option B: Annulation Définitive -->
+<div class="cursor-pointer bg-surface rounded-2xl p-6 transition-all relative overflow-hidden neo-raised hover:scale-[1.005]" id="btn-cancel" onclick="selectMode('cancel')">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface neo-raised flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-[26px]">cancel</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<h3 class="text-base font-semibold text-on-surface font-headline">Annulation Définitive</h3>
+<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-error-container text-on-error-container">Irréversible</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                  Clôture officielle de l'édition 2026. Déclenchement d'un remboursement intégral et obligatoire pour 100% des participants inscrits.
+                </p>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-surface neo-raised flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[16px]" id="icon-cancel-check">radio_button_unchecked</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center gap-4 text-[11px] text-on-surface-variant font-medium">
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-error"></span>Remboursement: 100%</span>
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant"></span>Rétractation FAA</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 1: Choix du Motif & Circonstances Majeures -->
+<div class="bg-surface rounded-2xl neo-raised p-6 lg:p-8 flex flex-col gap-6">
+<div class="flex items-center justify-between flex-wrap gap-3 pb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface neo-raised flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">assignment_late</span>
+</div>
+<div>
+<h2 class="text-lg font-headline font-semibold text-on-surface">1. Circonstances &amp; Justification Légale</h2>
+<p class="text-xs text-on-surface-variant">Cadre réglementaire exigé par les instances fédérales et l'assurance sportive</p>
+</div>
+</div>
+<span class="text-xs font-semibold px-3 py-1 rounded-full bg-surface-container-high text-on-surface neo-raised-sm">
+          Réf: DEC-DZ-2026-04
+        </span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Radio Reasons -->
+<div class="lg:col-span-7 flex flex-col gap-3">
+<label class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+            Motif Principal Validé
+          </label>
+<div class="flex flex-col gap-2.5">
+<label class="cursor-pointer bg-surface rounded-xl p-3.5 neo-inset flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-primary">cloud_alert</span>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-on-surface">Alerte Météorologique Extrême</span>
+<span class="text-xs text-on-surface-variant">Bulletin Spécial Météo Algérie (Vents violents &gt; 85 km/h &amp; canicule)</span>
+</div>
+</div>
+<input checked="" class="accent-primary w-4 h-4 cursor-pointer" name="reason" type="radio"/>
+</label>
+<label class="cursor-pointer bg-surface rounded-xl p-3.5 neo-raised-sm hover:neo-inset flex items-center justify-between group transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">gavel</span>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-on-surface">Arrêté Préfectoral / Wilaya de Tlemcen</span>
+<span class="text-xs text-on-surface-variant">Injonction des services de sécurité civile ou réquisition de voirie</span>
+</div>
+</div>
+<input class="accent-primary w-4 h-4 cursor-pointer" name="reason" type="radio"/>
+</label>
+<label class="cursor-pointer bg-surface rounded-xl p-3.5 neo-raised-sm hover:neo-inset flex items-center justify-between group transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">route</span>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-on-surface">Aléa Majeur d'Homologation Parcours</span>
+<span class="text-xs text-on-surface-variant">Travaux d'urgence ou impossibilité de sécuriser les boucles kilométriques</span>
+</div>
+</div>
+<input class="accent-primary w-4 h-4 cursor-pointer" name="reason" type="radio"/>
+</label>
+<label class="cursor-pointer bg-surface rounded-xl p-3.5 neo-raised-sm hover:neo-inset flex items-center justify-between group transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">more_horiz</span>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-on-surface">Autre motif de force majeure</span>
+<span class="text-xs text-on-surface-variant">Soumis à validation expresse de la Commission d'Arbitrage</span>
+</div>
+</div>
+<input class="accent-primary w-4 h-4 cursor-pointer" name="reason" type="radio"/>
+</label>
+</div>
+</div>
+<!-- Date Picker & Conflict Detection -->
+<div class="lg:col-span-5 flex flex-col justify-between bg-surface rounded-2xl neo-inset p-5 gap-4">
+<div class="flex flex-col gap-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+              Date de Report Envisagée
+            </span>
+<div class="bg-surface rounded-xl neo-raised p-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[22px]">calendar_today</span>
+<div>
+<span class="text-xs text-on-surface-variant block leading-tight">Date proposée</span>
+<span class="text-sm font-bold text-on-surface font-headline">Samedi 14 Novembre 2026</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface neo-raised flex items-center justify-center text-on-surface hover:text-primary transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+</button>
+</div>
+</div>
+<!-- Conflict Status Card -->
+<div class="bg-surface rounded-xl p-4 neo-raised flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-semibold text-on-surface-variant uppercase">Contrôle Calendrier FAA</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Validé sans conflit
+              </span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+              Aucune course sur route concurrente déclarée dans un rayon de 150 km (Oran / Sidi Bel Abbès / Mostaganem) pour ce week-end.
+            </p>
+<div class="flex items-center gap-2 pt-1 text-[11px] text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-primary">stadium</span>
+<span>Départ Place El Mechouar : Créneau 07h00 - 13h00 réservé</span>
+</div>
+</div>
+<div class="text-[11px] text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary">info</span>
+<span>Un préavis de 21 jours est respecté vis-à-vis des hébergements partenaires.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Matrice de Remboursement & Finances SATIM / BaridiMob -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between flex-wrap gap-2 px-1">
+<div>
+<h2 class="text-lg font-headline font-semibold text-on-surface">2. Matrice Financière &amp; Modalités de Remboursement</h2>
+<p class="text-xs text-on-surface-variant">Répartition instantanée des flux selon le canal d'encaissement d'origine</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium text-on-surface-variant">Taux d'encaissement numérique :</span>
+<span class="text-xs font-bold text-primary px-2.5 py-1 rounded-full bg-primary-fixed">91.9 %</span>
+</div>
+</div>
+<!-- Financial Bento Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<!-- Card 1: Total -->
+<div class="bg-surface rounded-2xl neo-raised p-6 flex flex-col justify-between gap-4">
+<div class="flex items-start justify-between">
+<div class="w-11 h-11 rounded-xl bg-surface neo-inset flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">account_balance_wallet</span>
+</div>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant uppercase">Global</span>
+</div>
+<div>
+<span class="text-xs text-on-surface-variant font-medium">Volume Global Engagé</span>
+<div class="text-2xl font-bold font-headline text-on-surface mt-0.5">3 700 000 DZD</div>
+<div class="text-xs text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="font-semibold text-on-surface">1 480</span> athlètes inscrits
+            </div>
+</div>
+<div class="pt-3 bg-surface rounded-xl neo-inset px-3 py-2 text-[11px] text-on-surface-variant flex items-center justify-between">
+<span>Frais plateforme CourseDZ</span>
+<span class="font-semibold text-emerald-600">0 DA (Garantie Crise)</span>
+</div>
+</div>
+<!-- Card 2: SATIM / BaridiMob -->
+<div class="bg-surface rounded-2xl neo-raised p-6 flex flex-col justify-between gap-4 relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="w-11 h-11 rounded-xl bg-surface neo-inset flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-[24px]">contactless</span>
+</div>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 uppercase">Automatisé</span>
+</div>
+<div>
+<span class="text-xs text-on-surface-variant font-medium">Passerelle SATIM / BaridiMob</span>
+<div class="text-2xl font-bold font-headline text-on-surface mt-0.5">3 404 000 DZD</div>
+<div class="text-xs text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="font-semibold text-on-surface">1 361 paiements</span> recrédités directement
+            </div>
+</div>
+<div class="pt-3 bg-surface rounded-xl neo-inset px-3 py-2 text-[11px] text-on-surface-variant">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-emerald-600">bolt</span>
+              Rétrocession bancaire sous 48-72h ouvrées
+            </span>
+</div>
+</div>
+<!-- Card 3: Espèces / Guichet -->
+<div class="bg-surface rounded-2xl neo-raised p-6 flex flex-col justify-between gap-4">
+<div class="flex items-start justify-between">
+<div class="w-11 h-11 rounded-xl bg-surface neo-inset flex items-center justify-center text-amber-600">
+<span class="material-symbols-outlined text-[24px]">point_of_sale</span>
+</div>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 uppercase">Guichet Physique</span>
+</div>
+<div>
+<span class="text-xs text-on-surface-variant font-medium">Paiements Espèces Club &amp; Ligue</span>
+<div class="text-2xl font-bold font-headline text-on-surface mt-0.5">296 000 DZD</div>
+<div class="text-xs text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="font-semibold text-on-surface">119 coureurs</span> enregistrés hors-ligne
+            </div>
+</div>
+<div class="pt-3 bg-surface rounded-xl neo-inset px-3 py-2 text-[11px] text-on-surface-variant">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-amber-600">schedule</span>
+              Permanence Stade Bir El Djir / Émargement
+            </span>
+</div>
+</div>
+</div>
+<!-- Roll-over Policy Switcher -->
+<div class="bg-surface rounded-2xl neo-raised p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-surface neo-inset flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">swap_horizontal_circle</span>
+</div>
+<div>
+<span class="text-sm font-semibold text-on-surface block">Report automatique sans démarche du dossard vers la nouvelle date</span>
+<span class="text-xs text-on-surface-variant">Les athlètes qui ne sollicitent pas de remboursement conservent leur place pour le 14 Novembre 2026</span>
+</div>
+</div>
+<!-- Neomorphic Toggle -->
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" id="toggle-dossard" type="checkbox"/>
+<div class="w-14 h-8 bg-surface rounded-full neo-inset peer peer-checked:after:translate-x-6 peer-checked:after:bg-primary after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-secondary after:rounded-full after:h-6 after:w-6 after:transition-all after:shadow-md"></div>
+</label>
+</div>
+</div>
+<!-- Section 3: Modèle de Message Officiel Multicanal -->
+<div class="bg-surface rounded-2xl neo-raised p-6 lg:p-8 flex flex-col gap-6">
+<div class="flex items-center justify-between flex-wrap gap-3 pb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface neo-raised flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">campaign</span>
+</div>
+<div>
+<h2 class="text-lg font-headline font-semibold text-on-surface">3. Communication Multicanale Pré-Approuvée</h2>
+<p class="text-xs text-on-surface-variant">Diffusion synchrone certifiée conforme Protection Civile &amp; Fédération</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-xs font-semibold text-on-surface">Routeurs SMS Algérie opérationnels</span>
+</div>
+</div>
+<!-- Channels Pills Status -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-surface rounded-xl neo-inset p-3.5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface neo-raised flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-on-surface">Email Officiel</span>
+<span class="text-[11px] text-on-surface-variant">1 480 destinataires</span>
+</div>
+</div>
+<span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Inclus (0 DA)</span>
+</div>
+<div class="bg-surface rounded-xl neo-inset p-3.5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface neo-raised flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">sms</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-on-surface">SMS Mobilis / Ooredoo / Djezzy</span>
+<span class="text-[11px] text-on-surface-variant">1 480 numéros DZ validés</span>
+</div>
+</div>
+<span class="text-[11px] font-bold text-on-surface bg-surface-container-high px-2 py-0.5 rounded-md">22 200 DZD</span>
+</div>
+<div class="bg-surface rounded-xl neo-inset p-3.5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface neo-raised flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-on-surface">Push In-App CourseDZ</span>
+<span class="text-[11px] text-on-surface-variant">Notification instantanée</span>
+</div>
+</div>
+<span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Inclus (0 DA)</span>
+</div>
+</div>
+<!-- Dynamic Message Composer -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+            Gabarit de Notification Officielle (Éditeur Sécurisé)
+          </label>
+<div class="flex items-center gap-1 text-[11px] text-on-surface-variant">
+<span>Variables auto:</span>
+<span class="font-mono text-primary font-semibold">[Nom_Coureur]</span>,
+            <span class="font-mono text-primary font-semibold">[Dossard]</span>,
+            <span class="font-mono text-primary font-semibold">[Lien_Remboursement]</span>
+</div>
+</div>
+<div class="bg-surface rounded-xl neo-inset p-4 font-mono text-xs text-on-surface leading-relaxed flex flex-col gap-3">
+<div class="text-on-surface-variant font-bold">
+            OBJET : [CourseDZ - Urgent] Report Officiel du Semi-Marathon International des Zianides 2026
+          </div>
+<p class="whitespace-pre-line text-on-surface">
+            Bonjour <span class="text-primary font-bold">[Nom_Coureur]</span> (Dossard #<span class="text-primary font-bold">[Numéro_Dossard]</span>),
+
+            En raison des prévisions d'alerte météorologique émises par Météo Algérie et en concertation stricte avec la Wilaya de Tlemcen et la Fédération Algérienne d'Athlétisme (FAA), le Semi-Marathon International des Zianides initialement prévu ce week-end est officiellement reporté au <strong class="text-on-surface">Samedi 14 Novembre 2026</strong>.
+
+            VOTRE DOSSARD RESTE VALIDE :
+            Votre inscription est automatiquement reconduite pour cette nouvelle date sans aucune démarche requise de votre part.
+
+            VOUS NE POUVEZ PAS ÊTRE PRÉSENT ?
+            Conformément à nos engagements, vous pouvez demander le remboursement intégral (sans frais) de votre dossard via la passerelle sécurisée SATIM / BaridiMob d'ici le 31 octobre 2026 en cliquant ci-dessous :
+            <span class="text-primary underline">https://coursedz.com/zianides/refund/[Token_Securise]</span>
+
+            L'équipe d'organisation reste joignable pour tout complément.
+            La Direction de Course — Club Athlétique Zianide de Tlemcen.
+          </p>
+</div>
+</div>
+</div>
+<!-- Section 4: Zone de Confirmation Forte & Sécurisation -->
+<div class="bg-surface rounded-2xl neo-raised p-6 lg:p-8 flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface neo-raised flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[22px]">lock_reset</span>
+</div>
+<div>
+<h2 class="text-lg font-headline font-semibold text-on-surface">4. Double Clé de Sécurisation &amp; Déclenchement</h2>
+<p class="text-xs text-on-surface-variant">Cette action met à jour l'API publique, bloque la délivrance des dossards et notifie la presse</p>
+</div>
+</div>
+<!-- Warning Box -->
+<div class="bg-surface rounded-xl neo-inset p-5 flex flex-col md:flex-row items-start gap-4">
+<div class="w-9 h-9 rounded-lg bg-surface neo-raised flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+<div class="flex flex-col gap-2">
+<span class="text-sm font-semibold text-on-surface">Avertissement de Responsabilité Organisateur</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+            Le déclenchement de cette commande est journalisé de façon immuable sous l'identifiant <strong class="text-on-surface">DIR-Rachid-B-7741</strong>. Tout remboursement validé vers le serveur monétique SATIM est transmis dans les 15 minutes au centre de compensation d'Alger.
+          </p>
+<div class="flex items-center gap-2 pt-1 text-xs font-semibold text-on-surface">
+<span>Pour autoriser l'opération, veuillez saisir exactement :</span>
+<code class="px-2 py-0.5 rounded bg-surface neo-raised text-primary text-[11px] font-mono select-all">REPORTER SEMI-MARATHON ZIANIDES 2026</code>
+</div>
+</div>
+</div>
+<!-- Challenge Input & Buttons -->
+<div class="flex flex-col gap-5">
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider" for="confirmation-input">
+            Saisie de Déverrouillage Critique
+          </label>
+<input class="w-full bg-surface rounded-xl neo-inset px-4 py-3.5 text-sm font-mono text-on-surface outline-none focus:ring-2 focus:ring-primary/40 transition-all placeholder:text-on-surface-variant/50" id="confirmation-input" oninput="checkPassphrase(this.value)" placeholder="Tapez la phrase exacte ici..." type="text"/>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+<button class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-surface neo-raised text-xs font-semibold text-on-surface-variant hover:text-on-surface active:neo-inset transition-all flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">drafts</span>
+            Enregistrer la simulation en brouillon
+          </button>
+<button class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-surface neo-raised text-xs font-bold text-on-surface-variant/50 cursor-not-allowed transition-all flex items-center justify-center gap-2.5" disabled="" id="btn-submit" onclick="triggerProcedure()" type="button">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span id="submit-text">Valider et Déclencher la Procédure Officielle</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Audit Trace Footer -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-2 text-xs text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-emerald-600">verified</span>
+<span>Conforme aux directives d'annulation de l'IAAF / World Athletics et réglementation FAA Algérie</span>
+</div>
+<div class="font-mono text-[11px]">Horodatage officiel : DZ-TLM-2026-03-31T09:42:18+01:00</div>
+</div>
+</div>
+</div>
+<script>
+  let currentMode = 'report';
+  const expectedPhrase = "REPORTER SEMI-MARATHON ZIANIDES 2026";
+
+  function selectMode(mode) {
+    currentMode = mode;
+    const btnReport = document.getElementById('btn-report');
+    const btnCancel = document.getElementById('btn-cancel');
+    const iconReport = document.getElementById('icon-report-check');
+    const iconCancel = document.getElementById('icon-cancel-check');
+    const submitText = document.getElementById('submit-text');
+
+    if (mode === 'report') {
+      btnReport.className = "cursor-pointer bg-surface rounded-2xl p-6 transition-all relative overflow-hidden neo-inset";
+      btnCancel.className = "cursor-pointer bg-surface rounded-2xl p-6 transition-all relative overflow-hidden neo-raised hover:scale-[1.005]";
+      iconReport.textContent = "radio_button_checked";
+      iconCancel.textContent = "radio_button_unchecked";
+      iconReport.parentElement.className = "w-6 h-6 rounded-full bg-surface neo-raised flex items-center justify-center text-primary shrink-0";
+      iconCancel.parentElement.className = "w-6 h-6 rounded-full bg-surface neo-raised flex items-center justify-center text-on-surface-variant shrink-0";
+      submitText.textContent = "Valider et Déclencher le Report Officiel";
+    } else {
+      btnReport.className = "cursor-pointer bg-surface rounded-2xl p-6 transition-all relative overflow-hidden neo-raised hover:scale-[1.005]";
+      btnCancel.className = "cursor-pointer bg-surface rounded-2xl p-6 transition-all relative overflow-hidden neo-inset";
+      iconReport.textContent = "radio_button_unchecked";
+      iconCancel.textContent = "radio_button_checked";
+      iconReport.parentElement.className = "w-6 h-6 rounded-full bg-surface neo-raised flex items-center justify-center text-on-surface-variant shrink-0";
+      iconCancel.parentElement.className = "w-6 h-6 rounded-full bg-surface neo-raised flex items-center justify-center text-error shrink-0";
+      submitText.textContent = "Confirmer l'Annulation Définitive et Rembourser";
+    }
+  }
+
+  function checkPassphrase(val) {
+    const btn = document.getElementById('btn-submit');
+    const cleaned = val.trim();
+    if (cleaned.toUpperCase() === expectedPhrase) {
+      btn.disabled = false;
+      btn.classList.remove('cursor-not-allowed', 'text-on-surface-variant/50');
+      btn.classList.add('cursor-pointer', 'text-error', 'hover:scale-[1.02]', 'active:neo-inset');
+      btn.style.boxShadow = "6px 6px 14px rgba(113, 113, 113, 0.18), -6px -6px 14px rgba(255,255,255,0.7)";
+    } else {
+      btn.disabled = true;
+      btn.classList.add('cursor-not-allowed', 'text-on-surface-variant/50');
+      btn.classList.remove('cursor-pointer', 'text-error', 'hover:scale-[1.02]', 'active:neo-inset');
+      btn.style.boxShadow = "";
+    }
+  }
+
+  function triggerProcedure() {
+    const btn = document.getElementById('btn-submit');
+    if (btn.disabled) return;
+    btn.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span> Transmission Passerelle SATIM...`;
+    setTimeout(() => {
+      btn.innerHTML = `<span class="material-symbols-outlined text-[18px] text-emerald-600">check_circle</span> Procédure Officiellement Déclenchée`;
+      btn.classList.remove('text-error');
+      btn.classList.add('text-emerald-700');
+    }, 1800);
+  }
+</script></main></div><script src="nav.js"></script><div class="nb-badge"><span>Copie N&amp;B</span><a href="../originaux/41.html">original</a><span aria-hidden="true">/</span><a href="../index.html">planche</a></div>
+</body></html>

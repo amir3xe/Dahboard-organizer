@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary-container":"#dad7ff","on-tertiary":"#ffffff","surface-variant":"#dae2fd","surface-container-lowest":"#ffffff","tertiary":"#703a00","inverse-surface":"#283044","on-tertiary-fixed-variant":"#6e3900","surface-tint":"#4d44e3","on-background":"#131b2e","surface-dim":"#d2d9f4","on-surface-variant":"#464555","primary":"#3525cd","on-tertiary-container":"#ffd2b1","tertiary-container":"#934e00","surface-container-low":"#f2f3ff","on-secondary-fixed-variant":"#005137","tertiary-fixed":"#ffdcc3","on-secondary-container":"#00714e","secondary-fixed":"#85f8c4","on-secondary":"#ffffff","secondary-container":"#82f5c1","on-secondary-fixed":"#002114","surface-container-highest":"#dae2fd","primary-fixed":"#e2dfff","primary-container":"#4f46e5","error":"#ba1a1a","on-tertiary-fixed":"#2f1500","inverse-on-surface":"#eef0ff","surface-container":"#eaedff","surface-container-high":"#e2e7ff","surface-bright":"#faf8ff","inverse-primary":"#c3c0ff","surface":"#faf8ff","secondary":"#006c4a","on-surface":"#131b2e","error-container":"#ffdad6","secondary-fixed-dim":"#68dba9","primary-fixed-dim":"#c3c0ff","on-error":"#ffffff","on-error-container":"#93000a","background":"#faf8ff","on-primary":"#ffffff","on-primary-fixed-variant":"#3323cc","outline":"#777587","outline-variant":"#c7c4d8","on-primary-fixed":"#0f0069","tertiary-fixed-dim":"#ffb77d"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"space-lg":"1.5rem","space-xs":"0.25rem",margin:"1rem","space-md":"1rem","space-sm":"0.5rem","space-xl":"2.5rem","margin-desktop":"2rem",gutter:"1rem","gutter-desktop":"1.5rem"},fontFamily:{display:["Plus Jakarta Sans"],"label-sm":["Inter"],"body-md":["Inter"],"data-mono":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"title-md":["Inter"],"body-sm":["Inter"],"headline-md":["Plus Jakarta Sans"],"label-md":["Inter"],"body-lg":["Inter"]},fontSize:{display:["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"data-mono":["13px",{lineHeight:"18px",letterSpacing:"-0.01em",fontWeight:"500"}],"headline-sm":["18px",{lineHeight:"26px",letterSpacing:"-0.005em",fontWeight:"600"}],"headline-lg-mobile":["26px",{lineHeight:"34px",letterSpacing:"-0.015em",fontWeight:"700"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"title-md":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-md":["13px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"500"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 min-h-0"><div class="h-16 px-space-md flex items-center justify-between bg-surface-container-low"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">timer</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm uppercase tracking-tight text-primary leading-none">Course DZ</span><span class="font-label-sm text-label-sm text-on-surface-variant">Espace Organisateur</span></div></div><div class="px-space-xs py-0.5 rounded bg-surface-container-highest font-label-sm text-label-sm text-on-surface-variant font-mono">v2.4</div></div><div class="px-space-md py-space-sm bg-surface-container"><label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Organisation active</label><button class="w-full flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest text-left shadow-[0_1px_4px_rgba(0,0,0,0.02)] hover:bg-surface-bright transition-colors"><div class="flex items-center gap-space-sm min-w-0"><span class="material-symbols-outlined text-primary text-[18px] shrink-0">stadium</span><div class="min-w-0"><div class="font-label-md text-label-md truncate text-on-surface font-medium">Marathon des Oasis</div><div class="font-body-sm text-body-sm text-on-surface-variant truncate">Club Athlétisme Biskra</div></div></div><span class="material-symbols-outlined text-on-surface-variant text-[16px] shrink-0">unfold_more</span></button></div><div class="px-space-md py-space-sm"><div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-high"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Phase</span></div><span class="font-label-sm text-label-sm text-on-secondary-container bg-secondary-container px-space-xs py-0.5 rounded font-medium">Inscriptions Ouvertes</span></div></div><nav class="flex-1 overflow-y-auto px-space-sm py-space-xs space-y-4" data-active-classes="bg-primary-container text-on-primary-container font-medium rounded-lg"><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Général</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="accueil" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span>Accueil</a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Courses &amp; Épreuves</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="evenements" href="#"><span class="material-symbols-outlined text-[18px]">event_note</span>Mes courses</a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="editions" href="#"><span class="material-symbols-outlined text-[18px]">calendar_month</span>Éditions &amp; Parcours</a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Athlètes &amp; Dossiers</div><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="inscriptions-dossiers" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">group</span>Inscriptions</div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface">148</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="validation-dossiers" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>File de validation</div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary">19</span></a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Opérations Direct</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="jour-j-scan" href="#"><span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>Scan &amp; Dossards</a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="chronometrage-live" href="#"><span class="material-symbols-outlined text-[18px]">speed</span>Télémétrie &amp; Splits</a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Gestion &amp; Admin</div><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="finances-versements" href="#"><span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>Finances &amp; Recettes</a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="equipe-roles" href="#"><span class="material-symbols-outlined text-[18px]">badge</span>Équipe &amp; Bénévoles</a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="parametres-organisation" href="#"><span class="material-symbols-outlined text-[18px]">tune</span>Paramètres</a></div></nav></div><div class="p-space-sm bg-surface-container-low"><div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-2 h-2 rounded-full bg-secondary"></div><div class="font-label-sm text-label-sm text-on-surface-variant">Chrono Synchro: Algérie/CET</div></div><span class="material-symbols-outlined text-secondary text-[16px]">wifi</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40"><div class="h-16 w-full px-space-md flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><span class="hover:text-on-surface">Biskra</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="text-on-surface font-medium">Marathon des Oasis 2025</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="px-space-xs py-0.5 rounded bg-surface-container font-mono text-[11px]">21.1K Semi &amp; 42K</span></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-md px-space-md py-1 rounded bg-surface-container-low"><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant">Dossards payés</span><span class="font-data-mono text-data-mono font-medium text-on-surface">1,240 / 1,500</span></div><div class="h-6 w-px bg-surface-variant"></div><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant">Certificats Validés</span><span class="font-data-mono text-data-mono font-medium text-secondary">92.4%</span></div><div class="h-6 w-px bg-surface-variant"></div><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant">Recettes DZD</span><span class="font-data-mono text-data-mono font-medium text-primary">3,100,000 DA</span></div></div><div class="flex items-center bg-surface-container-high rounded p-0.5"><button class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface text-primary font-medium shadow-[0_1px_2px_rgba(0,0,0,0.05)]">FR</button><button class="px-2 py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface">AR</button></div><button class="relative p-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><button class="p-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">help_outline</span></button><div class="h-6 w-px bg-surface-variant"></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="text-right hidden sm:block"><div class="font-label-md text-label-md text-on-surface font-medium">Karim Mansouri</div><div class="font-label-sm text-label-sm text-on-surface-variant">Directeur de Course</div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Operational Context & Action Strip -->
+<div class="w-full bg-surface-container-low px-space-md py-space-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary-container animate-pulse shrink-0"></div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface">Édition en cours : Marathon des Oasis 2025</span>
+<span class="px-space-xs py-0.5 rounded font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant font-mono">BROUILLON-v3</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Dernière sauvegarde auto il y a 2 minutes • Wilaya de Biskra (07)</span>
+</div>
+</div>
+<!-- Actions Group with Requirements Tooltip Anchor -->
+<div class="flex items-center gap-space-sm self-end md:self-auto">
+<button class="px-space-sm py-1.5 rounded-lg bg-surface text-on-surface-variant hover:text-on-surface font-label-md text-label-md shadow-sm transition-all flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">save</span>
+        Enregistrer brouillon
+      </button>
+<button class="px-space-sm py-1.5 rounded-lg bg-surface text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-bright transition-all flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+        Aperçu page publique
+      </button>
+<!-- Publish Button with Missing Prerequisite Tooltip (Disabled) -->
+<div class="relative group">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-highest text-outline font-label-md text-label-md cursor-not-allowed flex items-center gap-space-xs opacity-80" disabled="">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+          Publier l'événement
+          <span class="w-4 h-4 rounded-full bg-error-container text-on-error-container flex items-center justify-center font-label-sm text-label-sm font-bold">2</span>
+</button>
+<!-- Hover Tooltip -->
+<div class="absolute right-0 top-full mt-2 w-72 p-space-sm rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity z-50">
+<div class="flex items-center gap-space-xs mb-1 font-label-sm text-label-sm font-semibold text-secondary-fixed">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+            Publication verrouillée
+          </div>
+<p class="font-body-sm text-body-sm text-inverse-on-surface mb-2">Veuillez compléter les 2 sections requises :</p>
+<ul class="space-y-1 font-body-sm text-body-sm">
+<li class="flex items-start gap-1.5 text-error-container">
+<span class="material-symbols-outlined text-[14px] shrink-0 mt-0.5">cancel</span>
+<span><strong>Étape 5 :</strong> Formulaire Certificat &amp; CNI non validé</span>
+</li>
+<li class="flex items-start gap-1.5 text-error-container">
+<span class="material-symbols-outlined text-[14px] shrink-0 mt-0.5">cancel</span>
+<span><strong>Étape 6 :</strong> Guichet retrait dossard non configuré</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Workspace Grid Layout: Left Stepper Nav (Sticky) + Main Scrollable Area -->
+<div class="w-full max-w-[1600px] mx-auto p-space-md lg:p-space-lg grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT MINI-NAV / STEPPER (UX Flaw C6 & W2 Fix) -->
+<nav class="lg:col-span-3 sticky top-20 bg-surface-container-lowest rounded-xl shadow-sm p-space-md space-y-1">
+<div class="flex items-center justify-between pb-space-sm mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Parcours de configuration</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono font-bold">5 / 8</span>
+</div>
+<!-- Step 1 -->
+<a class="w-full flex items-center justify-between p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors group" href="#step-1">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[14px] font-bold">check</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">1. Infos Générales &amp; Lieu</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Biskra • 15 Nov 2025</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium shrink-0">Terminé</span>
+</a>
+<!-- Step 2 -->
+<a class="w-full flex items-center justify-between p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors group" href="#step-2">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[14px] font-bold">check</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">2. Formats &amp; Parcours GPX</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">21.1 km homologué FAA</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium shrink-0">Terminé</span>
+</a>
+<!-- Step 3 (Active Focus) -->
+<a class="w-full flex items-center justify-between p-2.5 rounded-lg bg-primary-container text-on-primary-container shadow-sm" href="#step-3">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-mono font-bold text-xs animate-pulse">
+            3
+          </div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md font-semibold truncate text-on-primary-container">3. SAS &amp; Règles d'éligibilité</p>
+<p class="font-body-sm text-body-sm opacity-90 truncate">3 sas configurés</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface/20 text-on-primary font-medium shrink-0">En cours</span>
+</a>
+<!-- Step 4 (Active Focus secondary) -->
+<a class="w-full flex items-center justify-between p-2 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors" href="#step-4">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[14px] font-bold">check</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md font-semibold text-on-surface truncate">4. Tarifs &amp; Quotas DZD</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">2 500 DZD • 1 500 dossards</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium shrink-0">Terminé</span>
+</a>
+<!-- Step 5 -->
+<a class="w-full flex items-center justify-between p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#step-5">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0 font-mono font-bold text-xs">
+            5
+          </div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">5. Conditions &amp; Justificatifs</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Certificat médical, CNI</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold shrink-0">À compléter</span>
+</a>
+<!-- Step 6 -->
+<a class="w-full flex items-center justify-between p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#step-6">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0 font-mono text-xs">
+            6
+          </div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">6. Logistique &amp; Remise Dossards</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Points de retrait, T-shirts</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-medium shrink-0">À faire</span>
+</a>
+<!-- Step 7 -->
+<a class="w-full flex items-center justify-between p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#step-7">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[14px] font-bold">check</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">7. Reversements &amp; SATIM</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Compte CCP / BNA relié</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium shrink-0">Terminé</span>
+</a>
+<!-- Step 8 -->
+<a class="w-full flex items-center justify-between p-2 rounded-lg text-on-surface-variant opacity-60" href="#step-8">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">8. Aperçu &amp; Publication</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Validation finale</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-medium shrink-0">Bloqué</span>
+</a>
+<!-- Progress Meter Summary -->
+<div class="pt-space-md mt-space-sm">
+<div class="flex justify-between items-center mb-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span>Complétion du dossier</span>
+<span class="font-mono font-bold text-primary">75%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all" style="width: 75%;"></div>
+</div>
+</div>
+</nav>
+<!-- MAIN INTERACTIVE WORKSPACE (Col 9) -->
+<div class="lg:col-span-9 space-y-space-lg">
+<!-- PREVENTIVE CONFLICT DETECTOR: Calendar Overlap Algeria & Wilayas Limitrophes -->
+<div class="w-full p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row gap-space-md items-start justify-between">
+<div class="flex gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">event_repeat</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-secondary">Vérification de Calendrier Fédéral (FAA)</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest font-mono text-[11px] text-on-surface-variant">Zone 3 • Sud/Est</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Aucun conflit direct dans la Wilaya de Biskra (07)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              Analyse automatisée sur un rayon de 250 km autour du 15 Novembre 2025. Attention aux événements limitrophes :
+            </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm mt-space-sm">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">location_on</span>
+<div>
+<div class="font-label-md text-label-md font-medium text-on-surface">10 km des Gorges du Rhumel</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Constantine (25) • 14 Nov 2025 (-24h)</div>
+<div class="font-label-sm text-label-sm text-secondary font-medium mt-0.5">Impact coureurs estimé : Faible (12%)</div>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">location_on</span>
+<div>
+<div class="font-label-md text-label-md font-medium text-on-surface">Foulées des Aurès</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Batna (05) • 22 Nov 2025 (+7j)</div>
+<div class="font-label-sm text-label-sm text-secondary font-medium mt-0.5">Aucun impact logistique</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="px-space-sm py-1.5 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_view_week</span>
+          Matrice nationale
+        </button>
+</div>
+<!-- SECTION 3: SAS DE DÉPART & RÈGLES D'ÉLIGIBILITÉ (Active Focus) -->
+<section class="w-full bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden" id="step-3">
+<!-- Section Header -->
+<div class="p-space-md bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container font-mono font-bold flex items-center justify-center text-sm">3</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">SAS de Départ &amp; Règles d'Éligibilité</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Configurez la distribution des dossards et les filtres de performance automatique</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-1 rounded-lg bg-surface font-label-sm text-label-sm text-on-surface-variant shadow-sm">Épreuve : Semi-Marathon 21.1K</span>
+<button class="px-space-sm py-1 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary/90 flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">add</span>
+              Nouveau SAS
+            </button>
+</div>
+</div>
+<div class="p-space-md lg:p-space-lg space-y-space-lg">
+<!-- SAS List Breakdown -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- SAS 1: Élite -->
+<div class="p-space-md rounded-xl bg-surface-container-low relative group">
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-bold tracking-wide">SAS 1 • ÉLITE</span>
+<span class="font-data-mono text-data-mono font-bold text-on-surface">150 places</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface mb-1">Moins de 1h20m</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Justificatif officiel obligatoire. Contrôle pré-course renforcé.</p>
+<div class="p-space-xs rounded bg-surface text-on-surface-variant font-label-sm text-label-sm space-y-1">
+<div class="flex justify-between">
+<span>Dossards attribués :</span>
+<span class="font-mono text-on-surface font-semibold">1001 à 1150</span>
+</div>
+<div class="flex justify-between">
+<span>Vérification CNI/Certif :</span>
+<span class="text-secondary font-semibold">Automatisée + Staff</span>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Couleur dossard : <strong>Rouge</strong></span>
+<button class="text-primary hover:text-on-primary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+                  Paramétrer
+                </button>
+</div>
+</div>
+<!-- SAS 2: Vague 1 -->
+<div class="p-space-md rounded-xl bg-surface-container-low relative">
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant font-bold tracking-wide">SAS 2 • CONFIRMÉ</span>
+<span class="font-data-mono text-data-mono font-bold text-on-surface">450 places</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface mb-1">1h20 à 1h45</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Temps déclaratif vérifiable par lien FFA/FAA ou Strava officiel.</p>
+<div class="p-space-xs rounded bg-surface text-on-surface-variant font-label-sm text-label-sm space-y-1">
+<div class="flex justify-between">
+<span>Dossards attribués :</span>
+<span class="font-mono text-on-surface font-semibold">1151 à 1600</span>
+</div>
+<div class="flex justify-between">
+<span>Départ différé :</span>
+<span class="font-mono text-on-surface font-semibold">+ 04 min 00 s</span>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Couleur dossard : <strong>Bleu</strong></span>
+<button class="text-primary hover:text-on-primary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+                  Paramétrer
+                </button>
+</div>
+</div>
+<!-- SAS 3: Open / Populaire -->
+<div class="p-space-md rounded-xl bg-surface-container-low relative">
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-secondary-container text-on-secondary-container font-bold tracking-wide">SAS 3 • OPEN</span>
+<span class="font-data-mono text-data-mono font-bold text-on-surface">900 places</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface mb-1">Plus de 1h45 &amp; Loisir</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Accès tout public avec certificat médical d'aptitude sportive.</p>
+<div class="p-space-xs rounded bg-surface text-on-surface-variant font-label-sm text-label-sm space-y-1">
+<div class="flex justify-between">
+<span>Dossards attribués :</span>
+<span class="font-mono text-on-surface font-semibold">1601 à 2500</span>
+</div>
+<div class="flex justify-between">
+<span>Départ différé :</span>
+<span class="font-mono text-on-surface font-semibold">+ 10 min 00 s</span>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Couleur dossard : <strong>Vert</strong></span>
+<button class="text-primary hover:text-on-primary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+                  Paramétrer
+                </button>
+</div>
+</div>
+</div>
+<!-- RULE BUILDER (CONSTRUCTEUR DE RÈGLES CLAIR) -->
+<div class="p-space-md rounded-xl bg-surface-container p-space-md space-y-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Constructeur de validation automatique - SAS Élite</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Définissez les conditions d'admission instantanée pour les coureurs compétitifs</p>
+</div>
+<span class="px-2 py-1 rounded bg-surface-container-highest text-primary font-label-sm text-label-sm font-mono">ID: RULE-ELITE-21K</span>
+</div>
+<!-- Visual Condition Builder Blocks -->
+<div class="space-y-space-xs">
+<!-- Condition Row 1 -->
+<div class="p-space-sm rounded-lg bg-surface-container-lowest flex flex-col md:flex-row items-center gap-space-sm">
+<span class="px-2 py-1 rounded bg-primary-container text-on-primary-container font-mono text-xs font-bold uppercase shrink-0">Condition 1</span>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-xs flex-1 w-full">
+<div class="px-space-sm py-1.5 rounded bg-surface-container-low font-body-sm text-body-sm text-on-surface flex items-center justify-between">
+<span>Distance référence</span>
+<strong class="font-medium">Semi-Marathon (21.1 km)</strong>
+</div>
+<div class="px-space-sm py-1.5 rounded bg-surface-container-low font-body-sm text-body-sm text-on-surface flex items-center justify-between">
+<span>Opérateur chrono</span>
+<strong class="font-medium">&lt; Sub 1h 30m 00s</strong>
+</div>
+<div class="px-space-sm py-1.5 rounded bg-surface-container-low font-body-sm text-body-sm text-on-surface flex items-center justify-between">
+<span>Validité historique</span>
+<strong class="font-medium">&lt; 24 derniers mois</strong>
+</div>
+</div>
+<button class="p-1 rounded text-on-surface-variant hover:text-error transition-colors shrink-0">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<!-- Logical Operator Divider -->
+<div class="flex items-center justify-center my-1">
+<span class="px-space-md py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono font-bold text-[11px] uppercase tracking-wider shadow-sm">
+                  OU (Condition alternative)
+                </span>
+</div>
+<!-- Condition Row 2 -->
+<div class="p-space-sm rounded-lg bg-surface-container-lowest flex flex-col md:flex-row items-center gap-space-sm">
+<span class="px-2 py-1 rounded bg-primary-container text-on-primary-container font-mono text-xs font-bold uppercase shrink-0">Condition 2</span>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-xs flex-1 w-full">
+<div class="px-space-sm py-1.5 rounded bg-surface-container-low font-body-sm text-body-sm text-on-surface flex items-center justify-between">
+<span>Distance référence</span>
+<strong class="font-medium">Course 10 km Homologuée</strong>
+</div>
+<div class="px-space-sm py-1.5 rounded bg-surface-container-low font-body-sm text-body-sm text-on-surface flex items-center justify-between">
+<span>Opérateur chrono</span>
+<strong class="font-medium">&lt; Sub 40m 00s</strong>
+</div>
+<div class="px-space-sm py-1.5 rounded bg-surface-container-low font-body-sm text-body-sm text-on-surface flex items-center justify-between">
+<span>Organisme</span>
+<strong class="font-medium">FAA, FFA ou World Athletics</strong>
+</div>
+</div>
+<button class="p-1 rounded text-on-surface-variant hover:text-error transition-colors shrink-0">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Natural Language Synthesis Bar (Key Feature Requested) -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="flex-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Phrase récapitulative générée pour les coureurs :</span>
+<p class="font-headline-sm text-headline-sm text-primary font-bold mt-0.5 leading-snug">
+                  “Sub 1h30 sur semi officiel OU Sub 40min sur 10km homologué”
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Les sportifs inscrits dans ce SAS devront téléverser une attestation ou lien de résultat. Si non validé sous 72h, réaffectation automatique en SAS Vague 1.
+                </p>
+</div>
+<button class="px-space-sm py-1.5 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+                Modifier la règle
+              </button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: TARIFS & QUOTAS DZD + SIMULATEUR FINANCIER NET (UX Flaw C1 & C2 Fix) -->
+<section class="w-full bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden" id="step-4">
+<div class="p-space-md bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container font-mono font-bold flex items-center justify-center text-sm">4</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Tarifs, Quotas &amp; Simulation Nette DZD</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Modélisation immédiate des rentrées réelles après commission et passerelle de paiement algérienne</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container font-semibold">Prêt pour encaissement</span>
+</div>
+<div class="p-space-md lg:p-space-lg space-y-space-lg">
+<!-- Quota & Base Pricing Inputs -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-2">
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Prix public dossard</label>
+<div class="flex items-center justify-between bg-surface-container-lowest p-space-sm rounded-lg shadow-sm">
+<span class="font-display text-headline-md font-bold text-primary font-mono">2 500</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold">DZD (TTC)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Prix unitaire réglé par le participant via carte CIB / Edahabia</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-2">
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Jauge maximale (Quota dossards)</label>
+<div class="flex items-center justify-between bg-surface-container-lowest p-space-sm rounded-lg shadow-sm">
+<span class="font-display text-headline-md font-bold text-on-surface font-mono">1 500</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold">Athlètes max</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Verrouillage automatique des formulaires dès saturation</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-2">
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Tarif Club &amp; Écoles Fédérales</label>
+<div class="flex items-center justify-between bg-surface-container-lowest p-space-sm rounded-lg shadow-sm">
+<span class="font-display text-headline-md font-bold text-on-surface font-mono">1 800</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold">DZD (-28%)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Applicable sur présentation d'une licence FAA en cours</p>
+</div>
+</div>
+<!-- PROMINENT FINANCIAL SIMULATION CARD (Direct Net Calculation) -->
+<div class="p-space-md lg:p-space-lg rounded-xl bg-surface-container shadow-sm space-y-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Rendement Trésorerie Garanti</span>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">Vous touchez</h3>
+<span class="font-headline-lg text-headline-lg text-secondary font-mono font-extrabold">2 340 DZD net</span>
+<span class="font-title-md text-title-md text-on-surface-variant font-normal">par participant</span>
+</div>
+</div>
+<!-- High Volume Total Projection Pill -->
+<div class="px-space-md py-space-sm rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-space-md">
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Recette nette projetée (100% jauge)</span>
+<div class="font-headline-sm text-headline-sm text-primary font-mono font-bold">3 510 000 DZD</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+</div>
+</div>
+<!-- COLLAPSIBLE TRANSPARENT COST BREAKDOWN (Resolves C1 & C2) -->
+<details class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm" open="">
+<summary class="p-space-md cursor-pointer flex items-center justify-between select-none hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">analytics</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Détail transparent des déductions par dossard (2 500 DZD)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant group-open:hidden">Afficher le détail</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant hidden group-open:inline">Masquer</span>
+<span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform text-[18px]">expand_more</span>
+</div>
+</summary>
+<div class="px-space-md pb-space-md pt-space-xs space-y-space-sm">
+<!-- Breakdown Line 1: Platform Fee -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">terminal</span>
+<div>
+<span class="font-label-md text-label-md font-medium text-on-surface">Commission SaaS Course DZ</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Maintenance serveur, scan QR codes jour-J, hébergement fichiers CNI/Certificats</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-data-mono text-data-mono font-bold text-on-surface">- 90 DZD</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">3.6%</span>
+</div>
+</div>
+<!-- Breakdown Line 2: Interbank Switch SATIM / CIB / Edahabia -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary-container text-[18px]">credit_card</span>
+<div>
+<span class="font-label-md text-label-md font-medium text-on-surface">Frais passerelle bancaire SATIM / GIE Monétique</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Commissions interbancaires directes de compensation CIB et Poste Algérie</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-data-mono text-data-mono font-bold text-on-surface">- 70 DZD</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">2.8%</span>
+</div>
+</div>
+<!-- Net Total Calculation Summary Strip -->
+<div class="p-space-sm rounded-lg bg-secondary-container/30 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<div>
+<span class="font-label-md text-label-md font-bold text-on-surface">Total net versé sur votre compte Biskra Athlétisme</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Virement automatique à J+3 après chaque palier de 500 000 DZD</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm font-extrabold text-secondary font-mono">+ 2 340 DZD</span>
+<span class="block font-label-sm text-label-sm text-secondary font-semibold">93.6% conservé</span>
+</div>
+</div>
+</div>
+</details>
+<!-- Algerian Payment Channels Active -->
+<div class="pt-space-xs flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Moyens de paiement activés :</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest font-mono font-semibold text-xs text-on-surface shadow-sm">Carte Edahabia (Poste)</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest font-mono font-semibold text-xs text-on-surface shadow-sm">Cartes CIB Interbancaires</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest font-mono font-semibold text-xs text-on-surface-variant shadow-sm opacity-70">Espèces au retrait (Quota 10%)</span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-secondary">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+                Contrat VAD certifié SATIM #DZ-2025-0982
+              </div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5 PREVIEW BANNER: Conditions & Justificatifs (Pending) -->
+<section class="w-full bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col sm:flex-row items-center justify-between gap-space-md" id="step-5">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center font-mono font-bold text-lg shrink-0">
+            5
+          </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Étape suivante : Conditions &amp; Justificatifs Médicaux</h3>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-semibold">Requis pour publier</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+              Configurez le modèle de certificat de non-contre-indication et la vérification automatique des pièces d'identité algériennes (CNI / Permis / Passeport).
+            </p>
+</div>
+</div>
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary hover:bg-primary/90 font-label-md text-label-md font-semibold transition-all shrink-0 flex items-center gap-space-xs shadow-sm">
+<span>Configurer l'étape 5</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</section>
+<!-- BOTTOM AUDIT STRIP -->
+<div class="w-full p-space-md rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-sm font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary">shield</span>
+<span>Conforme à la circulaire ministérielle MJS n° 14/2023 sur les compétitions d'athlétisme sur route</span>
+</div>
+<div class="flex items-center gap-space-md font-mono text-[12px]">
+<span>Trace ID : #CFG-882-ALG</span>
+<button class="text-primary hover:underline">Consulter le log des modifications</button>
+</div>
+</div>
+</div>
+</div>
+</div></main></div><script src="nav.js"></script></body></html>

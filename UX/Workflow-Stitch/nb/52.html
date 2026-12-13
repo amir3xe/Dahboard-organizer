@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<!-- Copie noir et blanc de Workflow-Stitch/originaux/52.html. L'original n'est pas modifie. -->
+
+<html lang="en"><head><meta charset="utf-8"/><title>Simulateur de Navigation Hiérarchie CourseDZ — copie noir &amp; blanc | Nejri</title><meta name="description" content="Copie noir et blanc de originaux/52.html"/><link rel="icon" href="data:,"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"tertiary-container": "#e8e8e8","on-surface-variant": "#505050","inverse-primary": "#d6d6d6","secondary-container": "#e8e8e8","primary": "#181818","surface-bright": "#ffffff","on-primary": "#ffffff","surface": "#f7f7f7","on-error": "#ffffff","secondary-fixed": "#e8e8e8","surface-dim": "#e8e8e8","primary-fixed-dim": "#d6d6d6","on-tertiary-fixed": "#181818","inverse-on-surface": "#f7f7f7","on-background": "#181818","outline-variant": "#d6d6d6","surface-tint": "#181818","secondary-fixed-dim": "#d6d6d6","on-primary-fixed": "#181818","on-primary-container": "#181818","tertiary-fixed": "#f0f0f0","surface-container": "#ececec","background": "#f7f7f7","on-primary-fixed-variant": "#505050","on-surface": "#181818","surface-container-highest": "#e4e4e4","on-tertiary-fixed-variant": "#505050","secondary": "#505050","surface-variant": "#ededed","primary-container": "#e8e8e8","surface-container-low": "#f2f2f2","on-tertiary": "#ffffff","on-error-container": "#181818","error": "#181818","on-tertiary-container": "#181818","error-container": "#ededed","tertiary": "#505050","tertiary-fixed-dim": "#d6d6d6","on-secondary": "#ffffff","inverse-surface": "#181818","on-secondary-fixed": "#181818","primary-fixed": "#e8e8e8","on-secondary-container": "#505050","outline": "#737373","surface-container-lowest": "#ffffff","on-secondary-fixed-variant": "#505050","surface-container-high": "#eeeeee",slate:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},gray:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},zinc:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},neutral:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},stone:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},red:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},orange:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},amber:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},yellow:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},lime:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},green:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},emerald:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},teal:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},cyan:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},sky:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},blue:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},indigo:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},violet:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},purple:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},fuchsia:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},pink:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},rose:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"}},"borderRadius":{"DEFAULT":"0.5rem","lg":"1rem","xl":"1.5rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["Segoe UI"],"display":["Segoe UI"],"body":["Segoe UI"],"label":["Segoe UI"]},"fontSize":{}}}}</script><style id="nb-overrides">
+/* Couche N&B appliquee apres Tailwind : surfaces plates, aucune couleur. */
+html,body{max-width:100%}
+body{font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.neo-raised,.neo-raised-sm{box-shadow:none!important;border:1px solid #d6d6d6!important;background-color:#ffffff!important}
+.neo-inset{box-shadow:none!important}
+[class*="shadow-"]{box-shadow:none!important}
+[class*="brightness-"] , [class*="hover\:brightness"]{filter:none!important}
+.animate-pulse,.animate-ping,.animate-bounce{animation:none!important}
+.rounded-3xl,.rounded-2xl{border-radius:10px!important}
+:focus-visible{outline:2px solid #181818;outline-offset:2px}
+input[type="checkbox"],input[type="radio"],input[type="range"],progress{accent-color:#181818}
+::selection{background:#d6d6d6;color:#181818}
+[class*="bg-error-container"]{border-inline-start:3px solid #181818!important}
+[class*="bg-amber-500/10"],[class*="bg-amber-100"]{border-inline-start:3px dashed #505050!important}
+.text-\[9px\]{font-size:10px!important}.text-\[10px\]{font-size:11px!important}.text-\[11px\]{font-size:12px!important}
+.nb-badge{position:fixed;left:14px;bottom:14px;z-index:60;display:none;gap:8px;align-items:center;padding:7px 10px;border:1px solid #d6d6d6;border-radius:8px;background:#ffffff;color:#505050;font:600 11px/1 "Segoe UI",Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.nb-badge a{color:#181818;text-decoration:none}.nb-badge a:hover{text-decoration:underline}
+@media (min-width:1024px){.nb-badge{display:flex}}
+@media (max-width:1024px){
+aside.fixed{position:static!important;width:100%!important;height:auto!important;padding:16px!important}
+.pl-72{padding-left:0!important}
+header.fixed{position:static!important;left:auto!important;right:auto!important;height:auto!important;flex-wrap:wrap;gap:10px;padding:12px 16px!important}
+main.pt-16{padding-top:0!important;padding-left:16px!important;padding-right:16px!important}
+nav[data-active-classes]{flex-direction:row!important;flex-wrap:wrap;gap:4px!important}
+nav[data-active-classes] a{white-space:nowrap}
+}
+</style>
+</head><body class="bg-surface font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface z-50 flex flex-col justify-between p-6 shadow-[6px_0_16px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-2"><div class="w-10 h-10 rounded-xl bg-surface flex items-center justify-center shadow-[4px_4px_8px_rgba(0,0,0,0.08),-4px_-4px_8px_rgba(255,255,255,0.7)] text-primary"><span class="material-symbols-outlined text-2xl">directions_run</span></div><div><span class="font-headline font-semibold text-base tracking-tight text-on-surface block leading-tight">CourseDZ</span><span class="text-xs text-on-surface-variant font-medium">Organizer Space</span></div></div><div class="p-1.5 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-center gap-1"><button class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-surface text-primary shadow-[3px_3px_6px_rgba(0,0,0,0.07),-3px_-3px_6px_rgba(255,255,255,0.7)] transition-all flex items-center justify-center gap-1.5" type="button"><span class="material-symbols-outlined text-[16px]">event</span><span>Event Scope</span></button><button class="flex-1 py-1.5 px-3 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-1.5" type="button"><span class="material-symbols-outlined text-[16px]">public</span><span>Global</span></button></div><div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-surface shadow-[4px_4px_10px_rgba(0,0,0,0.06),-4px_-4px_10px_rgba(255,255,255,0.7)]"><div class="flex flex-col min-w-0 pr-2"><span class="text-[10px] uppercase font-semibold text-on-surface-variant tracking-wider">Active Event</span><span class="text-xs font-semibold text-on-surface truncate">Marathon d'Alger 2025</span></div><span class="material-symbols-outlined text-on-surface-variant text-base cursor-pointer hover:text-primary transition-colors">unfold_more</span></div><nav class="flex flex-col gap-1.5" data-active-classes="shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] text-primary font-semibold"><a aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] text-primary font-semibold" data-path="overview" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Overview</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all" data-path="courses-management" href="#"><span class="material-symbols-outlined text-[20px]">route</span><span>Courses &amp; Circuits</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all" data-path="sas-waves-config" href="#"><span class="material-symbols-outlined text-[20px]">flag</span><span>SAS &amp; Start Waves</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all" data-path="registrations-bibs" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span>Registrations &amp; BIBs</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all" data-path="timing-live-tracking" href="#"><span class="material-symbols-outlined text-[20px]">timer</span><span>Timing &amp; Checkpoints</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all" data-path="volunteers-logistics" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Volunteers &amp; Posts</span></a></nav></div><div class="flex flex-col gap-3 pt-4"><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all" data-path="organizer-settings" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span>Event Settings</span></a><div class="p-3 rounded-xl bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.04),inset_-2px_-2px_4px_rgba(255,255,255,0.5)] flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="text-xs text-on-surface-variant font-medium">Live Sync Ready</span></div><span class="text-[10px] font-semibold text-primary px-1.5 py-0.5 rounded bg-surface shadow-[2px_2px_4px_rgba(0,0,0,0.06),-2px_-2px_4px_rgba(255,255,255,0.7)]">v2.4</span></div></div></aside><div class="pl-72 min-h-screen bg-surface flex flex-col"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl z-40 flex items-center justify-between px-8 shadow-[0_4px_12px_rgba(0,0,0,0.02)]"><div class="flex items-center gap-2 text-xs font-medium text-on-surface-variant"><span class="hover:text-on-surface transition-colors cursor-pointer flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">workspace_premium</span><span>Marathon d'Alger 2025</span></span><span class="material-symbols-outlined text-xs text-outline">chevron_right</span><span class="hover:text-on-surface transition-colors cursor-pointer">Semi-Marathon 21K</span><span class="material-symbols-outlined text-xs text-outline">chevron_right</span><span class="px-2 py-1 rounded-lg bg-surface text-primary font-semibold shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">SAS 1 (Elite &lt;1h30)</span></div><div class="flex items-center gap-4"><button aria-label="Search" class="w-9 h-9 rounded-xl bg-surface flex items-center justify-center text-on-surface-variant hover:text-on-surface shadow-[3px_3px_7px_rgba(0,0,0,0.06),-3px_-3px_7px_rgba(255,255,255,0.7)] active:shadow-[inset_2px_2px_5px_rgba(0,0,0,0.08),inset_-2px_-2px_5px_rgba(255,255,255,0.6)] transition-all" type="button"><span class="material-symbols-outlined text-[18px]">search</span></button><button aria-label="Notifications" class="relative w-9 h-9 rounded-xl bg-surface flex items-center justify-center text-on-surface-variant hover:text-on-surface shadow-[3px_3px_7px_rgba(0,0,0,0.06),-3px_-3px_7px_rgba(255,255,255,0.7)] active:shadow-[inset_2px_2px_5px_rgba(0,0,0,0.08),inset_-2px_-2px_5px_rgba(255,255,255,0.6)] transition-all" type="button"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span></button><div class="h-6 w-px bg-outline-variant/60 mx-1"></div><div class="flex items-center gap-3 pl-1"><div class="flex flex-col text-right hidden sm:flex"><span class="text-xs font-semibold text-on-surface leading-tight">Amine Mansouri</span><span class="text-[11px] text-on-surface-variant">Race Director</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[2px_2px_5px_rgba(0,0,0,0.1),-2px_-2px_5px_rgba(255,255,255,0.6)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 px-8 py-6 flex-1 bg-surface"><div class="flex flex-col w-full gap-8 pb-16">
+<!-- Top Bar Context & Controller Strip -->
+<section class="w-full rounded-2xl bg-surface p-6 shadow-[8px_8px_16px_rgba(0,0,0,0.06),-8px_-8px_16px_rgba(255,255,255,0.7)] flex flex-col gap-6">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface flex items-center justify-center shadow-[4px_4px_8px_rgba(0,0,0,0.08),-4px_-4px_8px_rgba(255,255,255,0.7)] text-primary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">alt_route</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-[11px] uppercase tracking-wider font-semibold text-primary px-2 py-0.5 rounded-md bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">IA Architecture Lab</span>
+<span class="text-[11px] font-medium text-on-surface-variant">Architecture Scope v3.0</span>
+</div>
+<h1 class="text-xl font-headline font-semibold text-on-surface">Simulateur de Navigation &amp; Hiérarchie CourseDZ</h1>
+</div>
+</div>
+<!-- Quick Preset Mode Pills -->
+<div class="flex items-center gap-2 overflow-x-auto p-1.5 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)]">
+<button class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant transition-all hover:text-on-surface flex items-center gap-1.5" id="btn-preset-global" onclick="setPreset('global')">
+<span class="material-symbols-outlined text-[15px]">public</span>
+<span>1. Global</span>
+</button>
+<button class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant transition-all hover:text-on-surface flex items-center gap-1.5" id="btn-preset-no-course" onclick="setPreset('no-course')">
+<span class="material-symbols-outlined text-[15px]">event</span>
+<span>2. Sans épreuves</span>
+</button>
+<button class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant transition-all hover:text-on-surface flex items-center gap-1.5" id="btn-preset-courses-no-sas" onclick="setPreset('courses-no-sas')">
+<span class="material-symbols-outlined text-[15px]">directions_run</span>
+<span>3. Courses sans SAS</span>
+</button>
+<button class="preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface text-primary shadow-[3px_3px_6px_rgba(0,0,0,0.07),-3px_-3px_6px_rgba(255,255,255,0.7)] transition-all flex items-center gap-1.5" id="btn-preset-full" onclick="setPreset('full')">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">domain_verification</span>
+<span>4. Multi-Courses + SAS</span>
+</button>
+<button class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant transition-all hover:text-on-surface flex items-center gap-1.5" id="btn-preset-mixed" onclick="setPreset('mixed')">
+<span class="material-symbols-outlined text-[15px]">schema</span>
+<span>5. Mixte Hybride</span>
+</button>
+</div>
+</div>
+<!-- Live Simulated Dynamic Breadcrumb Strip -->
+<div class="p-4 rounded-xl bg-surface shadow-[inset_3px_3px_8px_rgba(0,0,0,0.06),inset_-3px_-3px_8px_rgba(255,255,255,0.6)] flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center flex-wrap gap-2 text-xs">
+<span class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant/80 mr-1 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span> Live Path:
+        </span>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface text-on-surface font-semibold shadow-[2px_2px_5px_rgba(0,0,0,0.06),-2px_-2px_5px_rgba(255,255,255,0.6)] hover:text-primary transition-all flex items-center gap-1" onclick="setSimulationLevel(1)">
+<span class="material-symbols-outlined text-[14px]">home</span>
+<span id="bc-level-1">CourseDZ</span>
+</button>
+<span class="material-symbols-outlined text-outline text-[14px]">chevron_right</span>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface text-primary font-semibold shadow-[2px_2px_5px_rgba(0,0,0,0.06),-2px_-2px_5px_rgba(255,255,255,0.6)] hover:text-primary-container transition-all flex items-center gap-1" id="bc-badge-event" onclick="setSimulationLevel(2)">
+<span class="material-symbols-outlined text-[14px]">workspace_premium</span>
+<span id="bc-level-2">Semi-Marathon des Zianides 2025</span>
+</button>
+<span class="material-symbols-outlined text-outline text-[14px]" id="bc-sep-course">chevron_right</span>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface text-on-surface font-medium shadow-[2px_2px_5px_rgba(0,0,0,0.06),-2px_-2px_5px_rgba(255,255,255,0.6)] hover:text-primary transition-all flex items-center gap-1" id="bc-badge-course" onclick="setSimulationLevel(3)">
+<span class="material-symbols-outlined text-[14px]">straighten</span>
+<span id="bc-level-3">21.1 km Élite &amp; Populaire</span>
+</button>
+<span class="material-symbols-outlined text-outline text-[14px]" id="bc-sep-sas">chevron_right</span>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface text-primary font-semibold shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)] flex items-center gap-1" id="bc-badge-sas" onclick="setSimulationLevel(4)">
+<span class="material-symbols-outlined text-[14px]">flag</span>
+<span id="bc-level-4">SAS 1 - Élite &lt; 1h25</span>
+</button>
+</div>
+<!-- Action status pill -->
+<div class="flex items-center gap-3">
+<span class="text-[11px] font-semibold text-primary px-3 py-1 rounded-full bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05),inset_-2px_-2px_4px_rgba(255,255,255,0.6)] flex items-center gap-1.5" id="status-chip">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+          Contexte: Granulaire SAS
+        </span>
+<button class="p-1.5 rounded-lg bg-surface text-on-surface-variant hover:text-on-surface shadow-[2px_2px_5px_rgba(0,0,0,0.06),-2px_-2px_5px_rgba(255,255,255,0.6)] active:shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06)]" onclick="resetDefaults()" title="Réinitialiser le simulateur">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+</button>
+</div>
+</div>
+<!-- Triple Cascading Context Selectors -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<!-- Selector 1: Event Scope -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface-variant flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">event_note</span>1. Événement Actif</span>
+<span class="text-[10px] text-primary px-1.5 rounded bg-surface shadow-[inset_1px_1px_2px_rgba(0,0,0,0.05),inset_-1px_-1px_2px_rgba(255,255,255,0.6)]" id="count-events">4 dispos</span>
+</label>
+<div class="relative">
+<select class="w-full text-xs font-semibold text-on-surface bg-surface rounded-xl py-3 px-4 shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] outline-none appearance-none cursor-pointer pr-10 focus:text-primary transition-all" id="select-event" onchange="onEventChanged()">
+<option value="none">-- Aucun événement (Vue Globale) --</option>
+<option selected="" value="zianides">Semi-Marathon des Zianides (Tlemcen)</option>
+<option value="chrea">10K Trail National de Chréa</option>
+<option value="alger">Marathon International d'Alger 2025</option>
+<option value="sahara">Sahara Ultra Trail Taghit (1 épreuve)</option>
+<option value="create">+ Créer un nouvel événement...</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-on-surface-variant text-[18px]">unfold_more</span>
+</div>
+</div>
+<!-- Selector 2: Course / Circuit -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface-variant flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">route</span>2. Course / Épreuve</span>
+<span class="text-[10px] text-primary px-1.5 rounded bg-surface shadow-[inset_1px_1px_2px_rgba(0,0,0,0.05),inset_-1px_-1px_2px_rgba(255,255,255,0.6)]" id="count-courses">3 épreuves</span>
+</label>
+<div class="relative">
+<select class="w-full text-xs font-semibold text-on-surface bg-surface rounded-xl py-3 px-4 shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] outline-none appearance-none cursor-pointer pr-10 focus:text-primary transition-all" id="select-course" onchange="onCourseChanged()">
+<option value="all">Toutes les courses confondues</option>
+<option selected="" value="semi-21">Semi-Marathon 21.1 km (Chrono FFA)</option>
+<option value="pop-10">10 km Populaire Citadin</option>
+<option value="fun-5">5 km Marche &amp; Fun Run</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-on-surface-variant text-[18px]">unfold_more</span>
+</div>
+</div>
+<!-- Selector 3: SAS / Wave -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface-variant flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">cloud_download</span>3. Vague / SAS Départ</span>
+<span class="text-[10px] text-primary px-1.5 rounded bg-surface shadow-[inset_1px_1px_2px_rgba(0,0,0,0.05),inset_-1px_-1px_2px_rgba(255,255,255,0.6)]" id="count-sas">4 vagues</span>
+</label>
+<div class="relative">
+<select class="w-full text-xs font-semibold text-on-surface bg-surface rounded-xl py-3 px-4 shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] outline-none appearance-none cursor-pointer pr-10 focus:text-primary transition-all" id="select-sas" onchange="onSasChanged()">
+<option value="all">Tous les SAS (Départ Global)</option>
+<option selected="" value="sas-1">SAS 1 - Élite &lt; 1h25 (Dossards 1-150)</option>
+<option value="sas-2">SAS 2 - Régulier 1h25 - 1h45</option>
+<option value="sas-3">SAS 3 - Open &gt; 1h45</option>
+<option value="sas-handi">SAS Fauteuils &amp; Handi-Sport (07h50)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-on-surface-variant text-[18px]">unfold_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Sandbox: Dual-Pane Live Demonstration -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+<!-- Left Pane: Interactive Live Sidebar & App Shell Simulator (Col 4) -->
+<div class="xl:col-span-4 rounded-2xl bg-surface p-5 shadow-[8px_8px_16px_rgba(0,0,0,0.06),-8px_-8px_16px_rgba(255,255,255,0.7)] flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="text-xs uppercase tracking-wider font-semibold text-on-surface">Simulation Sidebar Live</span>
+</div>
+<span class="text-[10px] font-bold text-primary px-2 py-0.5 rounded-md bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]" id="shell-mode-tag">Contextuel Événement</span>
+</div>
+<!-- Simulated Sidebar Component Shell -->
+<div class="p-4 rounded-xl bg-surface shadow-[inset_3px_3px_8px_rgba(0,0,0,0.05),inset_-3px_-3px_8px_rgba(255,255,255,0.6)] flex flex-col gap-4">
+<!-- Event Switcher Header inside sidebar -->
+<div class="p-3 rounded-xl bg-surface shadow-[4px_4px_10px_rgba(0,0,0,0.06),-4px_-4px_10px_rgba(255,255,255,0.7)] flex flex-col gap-2" id="sidebar-context-header">
+<div class="flex items-center justify-between">
+<span class="text-[10px] uppercase font-semibold text-on-surface-variant tracking-wider">Événement Actif</span>
+<button class="text-[10px] font-semibold text-primary hover:text-on-surface flex items-center gap-0.5 transition-colors" onclick="setPreset('global')">
+<span class="material-symbols-outlined text-[13px]">arrow_back</span> Quitter
+            </button>
+</div>
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-surface flex items-center justify-center text-primary shadow-[2px_2px_4px_rgba(0,0,0,0.06),-2px_-2px_4px_rgba(255,255,255,0.7)]">
+<span class="material-symbols-outlined text-base" id="sidebar-event-icon">directions_run</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate" id="sidebar-event-name">Semi-Marathon des Zianides</span>
+<span class="text-[10px] text-on-surface-variant truncate" id="sidebar-event-sub">Tlemcen - 18 Mai 2025</span>
+</div>
+</div>
+</div>
+<!-- Simulated Context Scope Bar in Sidebar -->
+<div class="p-2.5 rounded-lg bg-surface shadow-[inset_2px_2px_5px_rgba(0,0,0,0.04),inset_-2px_-2px_5px_rgba(255,255,255,0.5)] flex flex-col gap-1.5 text-[11px]" id="sidebar-filter-summary">
+<div class="flex items-center justify-between text-on-surface-variant font-medium">
+<span>Filtre Course:</span>
+<span class="font-semibold text-primary" id="sim-filter-course">21.1 km</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-medium">
+<span>Filtre SAS:</span>
+<span class="font-semibold text-tertiary" id="sim-filter-sas">SAS 1 (&lt; 1h25)</span>
+</div>
+</div>
+<!-- Dynamic Nav Links mapped to current state -->
+<div class="flex flex-col gap-1 text-xs" id="sim-nav-links">
+<!-- Links will be rendered via JS based on selected state -->
+</div>
+<!-- System state pill -->
+<div class="pt-2 flex items-center justify-between text-[11px] text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            Mode: Synchro URL params
+          </span>
+<span class="font-mono text-[10px] text-on-surface-variant/80 truncate max-w-[130px]" id="sim-url-badge">?e=zia&amp;c=21&amp;s=1</span>
+</div>
+</div>
+<!-- Action test trigger -->
+<div class="p-3.5 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.05),-4px_-4px_8px_rgba(255,255,255,0.7)] flex flex-col gap-2">
+<span class="text-xs font-semibold text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">touch_app</span>
+          Test d'interactivité rapide
+        </span>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">
+          Cliquez sur les dashboards ci-dessous pour simuler comment l'URL et le contexte s'adaptent instantanément sans recharger la page.
+        </p>
+<div class="grid grid-cols-2 gap-2 pt-1">
+<button class="py-2 px-3 rounded-lg text-xs font-semibold bg-surface text-on-surface shadow-[2px_2px_5px_rgba(0,0,0,0.06),-2px_-2px_5px_rgba(255,255,255,0.6)] hover:text-primary active:shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06)] transition-all text-center" onclick="simulateNavigation('inscriptions')">
+            Inscriptions
+          </button>
+<button class="py-2 px-3 rounded-lg text-xs font-semibold bg-surface text-on-surface shadow-[2px_2px_5px_rgba(0,0,0,0.06),-2px_-2px_5px_rgba(255,255,255,0.6)] hover:text-primary active:shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06)] transition-all text-center" onclick="simulateNavigation('scan')">
+            Jour J &amp; Scan
+          </button>
+</div>
+</div>
+</div>
+<!-- Right Pane: Active Workspace Simulation (Col 8) -->
+<div class="xl:col-span-8 flex flex-col gap-6">
+<!-- Active Level Indicator Bar -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<button class="lvl-tab p-3.5 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.7)] flex flex-col gap-1 transition-all text-left" id="tab-lvl-1" onclick="setSimulationLevel(1)">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-semibold text-on-surface-variant uppercase">Niveau 1</span>
+<span class="material-symbols-outlined text-[16px] text-primary">public</span>
+</div>
+<span class="text-xs font-semibold text-on-surface">Espace Global</span>
+<span class="text-[10px] text-on-surface-variant">Multi-événements</span>
+</button>
+<button class="lvl-tab p-3.5 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.7)] flex flex-col gap-1 transition-all text-left" id="tab-lvl-2" onclick="setSimulationLevel(2)">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-semibold text-on-surface-variant uppercase">Niveau 2</span>
+<span class="material-symbols-outlined text-[16px] text-primary">event_available</span>
+</div>
+<span class="text-xs font-semibold text-on-surface">Hub Événement</span>
+<span class="text-[10px] text-on-surface-variant">Vue d'ensemble</span>
+</button>
+<button class="lvl-tab p-3.5 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.7)] flex flex-col gap-1 transition-all text-left" id="tab-lvl-3" onclick="setSimulationLevel(3)">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-semibold text-on-surface-variant uppercase">Niveau 3</span>
+<span class="material-symbols-outlined text-[16px] text-primary">route</span>
+</div>
+<span class="text-xs font-semibold text-on-surface">Focus Course</span>
+<span class="text-[10px] text-on-surface-variant">Tracé &amp; Quotas</span>
+</button>
+<button class="lvl-tab p-3.5 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex flex-col gap-1 transition-all text-left text-primary" id="tab-lvl-4" onclick="setSimulationLevel(4)">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-semibold text-primary uppercase">Niveau 4</span>
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">flag</span>
+</div>
+<span class="text-xs font-semibold text-primary">Focus SAS</span>
+<span class="text-[10px] text-on-surface-variant">Vagues &amp; Guichets</span>
+</button>
+</div>
+<!-- Main Dynamic Content Workspace Card -->
+<div class="rounded-2xl bg-surface p-6 shadow-[8px_8px_16px_rgba(0,0,0,0.06),-8px_-8px_16px_rgba(255,255,255,0.7)] flex flex-col gap-6" id="sim-workspace-panel">
+<!-- Content will adapt dynamically via JS -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-semibold text-primary px-2.5 py-0.5 rounded-full bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]" id="screen-scope-badge">
+                Filtre Actif: 21.1 km • SAS 1 Élite
+              </span>
+<span class="text-xs text-on-surface-variant">Données partitionnées en temps réel</span>
+</div>
+<h2 class="text-lg font-headline font-semibold text-on-surface mt-1" id="screen-title">Inscriptions &amp; Retrait Dossards</h2>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface text-primary shadow-[3px_3px_7px_rgba(0,0,0,0.06),-3px_-3px_7px_rgba(255,255,255,0.7)] active:shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06)] transition-all flex items-center gap-1.5" onclick="toggleDataGranularity()">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span>
+<span id="btn-toggle-granularity">Basculer en Vue Course</span>
+</button>
+</div>
+</div>
+<!-- Dynamic Metrics Row (Tailored to active context) -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="sim-metrics-grid">
+<div class="p-4 rounded-xl bg-surface shadow-[4px_4px_10px_rgba(0,0,0,0.05),-4px_-4px_10px_rgba(255,255,255,0.7)] flex flex-col gap-1">
+<span class="text-[10px] font-semibold text-on-surface-variant uppercase">Coureurs assignés</span>
+<div class="flex items-baseline gap-1">
+<span class="text-xl font-headline font-semibold text-on-surface" id="metric-1-val">150</span>
+<span class="text-xs text-on-surface-variant" id="metric-1-max">/ 150</span>
+</div>
+<span class="text-[10px] text-primary font-medium" id="metric-1-sub">SAS complet à 100%</span>
+</div>
+<div class="p-4 rounded-xl bg-surface shadow-[4px_4px_10px_rgba(0,0,0,0.05),-4px_-4px_10px_rgba(255,255,255,0.7)] flex flex-col gap-1">
+<span class="text-[10px] font-semibold text-on-surface-variant uppercase">Dossards retirés</span>
+<div class="flex items-baseline gap-1">
+<span class="text-xl font-headline font-semibold text-on-surface" id="metric-2-val">138</span>
+<span class="text-xs text-on-surface-variant font-medium" id="metric-2-sub-pct">(92%)</span>
+</div>
+<span class="text-[10px] text-emerald-600 font-medium">Guichet A1 &amp; A2</span>
+</div>
+<div class="p-4 rounded-xl bg-surface shadow-[4px_4px_10px_rgba(0,0,0,0.05),-4px_-4px_10px_rgba(255,255,255,0.7)] flex flex-col gap-1">
+<span class="text-[10px] font-semibold text-on-surface-variant uppercase">Heure Départ SAS</span>
+<div class="flex items-baseline gap-1">
+<span class="text-xl font-headline font-semibold text-primary" id="metric-3-val">08:00</span>
+<span class="text-xs text-on-surface-variant">GMT+1</span>
+</div>
+<span class="text-[10px] text-on-surface-variant">Vague 1 (Élite)</span>
+</div>
+<div class="p-4 rounded-xl bg-surface shadow-[4px_4px_10px_rgba(0,0,0,0.05),-4px_-4px_10px_rgba(255,255,255,0.7)] flex flex-col gap-1">
+<span class="text-[10px] font-semibold text-on-surface-variant uppercase">Allure Max Autorisée</span>
+<div class="flex items-baseline gap-1">
+<span class="text-xl font-headline font-semibold text-on-surface" id="metric-4-val">&lt; 4:02</span>
+<span class="text-xs text-on-surface-variant">min/km</span>
+</div>
+<span class="text-[10px] text-on-surface-variant">Justif. FFA obligatoire</span>
+</div>
+</div>
+<!-- Interactive Visual Sample Table / Data Preview -->
+<div class="p-4 rounded-xl bg-surface shadow-[inset_3px_3px_8px_rgba(0,0,0,0.05),inset_-3px_-3px_8px_rgba(255,255,255,0.6)] flex flex-col gap-3">
+<div class="flex items-center justify-between text-xs font-semibold text-on-surface">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">filter_list</span>
+              Échantillon des participants filtrés selon le contexte
+            </span>
+<span class="text-[11px] text-on-surface-variant">Affichage synchronisé aux menus déroulants</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="text-[11px] font-semibold text-on-surface-variant uppercase border-b border-outline-variant/30">
+<th class="py-2.5 px-3">Dossard</th>
+<th class="py-2.5 px-3">Participant</th>
+<th class="py-2.5 px-3">Course</th>
+<th class="py-2.5 px-3">SAS Assigné</th>
+<th class="py-2.5 px-3">Chrono Justificatif</th>
+<th class="py-2.5 px-3 text-right">Statut Dossard</th>
+</tr>
+</thead>
+<tbody class="font-medium text-on-surface divide-y divide-outline-variant/20" id="sim-table-body">
+<!-- Dynamically populated rows -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- Architectural Tip Box -->
+<div class="p-3.5 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.05),-4px_-4px_8px_rgba(255,255,255,0.7)] flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">lightbulb</span>
+<div class="flex flex-col text-xs leading-relaxed text-on-surface-variant">
+<span class="font-semibold text-on-surface mb-0.5">Avantage Architectural CourseDZ:</span>
+<span id="arch-tip-text">
+              La sélection d'un SAS ou d'une Course ne surcharge JAMAIS la sidebar gauche. Les dashboards conservent des URL canoniques et reçoivent les paramètres en filtres globaux dans le bandeau supérieur.
+            </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Navigation Matrix: Visual Schema Map -->
+<section class="w-full rounded-2xl bg-surface p-6 shadow-[8px_8px_16px_rgba(0,0,0,0.06),-8px_-8px_16px_rgba(255,255,255,0.7)] flex flex-col gap-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-semibold text-tertiary px-2 py-0.5 rounded-md bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">Cartographie Système</span>
+<span class="text-xs text-on-surface-variant">8 Dashboards interconnectés</span>
+</div>
+<h2 class="text-lg font-headline font-semibold text-on-surface mt-1">Matrice de Navigation &amp; Impact des Filtres</h2>
+</div>
+<div class="flex items-center gap-2 text-xs font-medium text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span> Sensible au SAS</span>
+<span class="flex items-center gap-1 ml-2"><span class="w-2 h-2 rounded-full bg-tertiary"></span> Sensible Course seule</span>
+<span class="flex items-center gap-1 ml-2"><span class="w-2 h-2 rounded-full bg-outline"></span> Global Événement</span>
+</div>
+</div>
+<!-- Matrix Cards Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Matrix Item 1 -->
+<div class="matrix-card p-4 rounded-xl bg-surface shadow-[4px_4px_10px_rgba(0,0,0,0.06),-4px_-4px_10px_rgba(255,255,255,0.7)] hover:shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.8)] transition-all cursor-pointer flex flex-col justify-between h-40" onclick="simulateNavigation('vue-ensemble')">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center text-primary shadow-[2px_2px_5px_rgba(0,0,0,0.06),-2px_-2px_5px_rgba(255,255,255,0.7)]">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</span>
+<span class="text-[9px] font-bold text-on-surface-variant px-1.5 py-0.5 rounded bg-surface shadow-[inset_1px_1px_3px_rgba(0,0,0,0.05),inset_-1px_-1px_3px_rgba(255,255,255,0.6)]">GLOBAL EVENT</span>
+</div>
+<h3 class="text-xs font-semibold text-on-surface">1. Vue d'ensemble</h3>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-tight">Chiffres consolidés, revenus, météo, alertes sécurité et chronomètre global.</p>
+</div>
+<div class="text-[10px] text-outline font-medium flex items-center gap-1">
+<span>Hérite: Événement actif</span>
+</div>
+</div>
+<!-- Matrix Item 2 -->
+<div class="matrix-card p-4 rounded-xl bg-surface shadow-[inset_2px_2px_5px_rgba(0,0,0,0.05),inset_-2px_-2px_5px_rgba(255,255,255,0.6)] ring-1 ring-primary/20 transition-all cursor-pointer flex flex-col justify-between h-40" onclick="simulateNavigation('inscriptions')">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center text-primary shadow-[2px_2px_5px_rgba(0,0,0,0.06),-2px_-2px_5px_rgba(255,255,255,0.7)]">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+</span>
+<span class="text-[9px] font-bold text-primary px-1.5 py-0.5 rounded bg-surface shadow-[inset_1px_1px_3px_rgba(0,0,0,0.05),inset_-1px_-1px_3px_rgba(255,255,255,0.6)]">FILTRE TOTAL</span>
+</div>
+<h3 class="text-xs font-semibold text-primary">2. Inscriptions &amp; Dossards</h3>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-tight">Filtrable jusqu'au SAS individuel pour la gestion fine des coureurs et attribution.</p>
+</div>
+<div class="text-[10px] text-primary font-semibold flex items-center gap-1">
+<span>Filtre: Événement + Course + SAS</span>
+</div>
+</div>
+<!-- Matrix Item 3 -->
+<div class="matrix-card p-4 rounded-xl bg-surface shadow-[4px_4px_10px_rgba(0,0,0,0.06),-4px_-4px_10px_rgba(255,255,255,0.7)] hover:shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.8)] transition-all cursor-pointer flex flex-col justify-between h-40" onclick="simulateNavigation('retrait')">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center text-primary shadow-[2px_2px_5px_rgba(0,0,0,0.06),-2px_-2px_5px_rgba(255,255,255,0.7)]">
+<span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+</span>
+<span class="text-[9px] font-bold text-primary px-1.5 py-0.5 rounded bg-surface shadow-[inset_1px_1px_3px_rgba(0,0,0,0.05),inset_-1px_-1px_3px_rgba(255,255,255,0.6)]">MULTI-GUICHETS</span>
+</div>
+<h3 class="text-xs font-semibold text-on-surface">3. Retrait Dossards &amp; SAS</h3>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-tight">File d'attente, scanners guichets par SAS et remise des dotations t-shirts.</p>
+</div>
+<div class="text-[10px] text-primary font-medium flex items-center gap-1">
+<span>Filtre: Vague &amp; Guichet SAS</span>
+</div>
+</div>
+<!-- Matrix Item 4 -->
+<div class="matrix-card p-4 rounded-xl bg-surface shadow-[4px_4px_10px_rgba(0,0,0,0.06),-4px_-4px_10px_rgba(255,255,255,0.7)] hover:shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.8)] transition-all cursor-pointer flex flex-col justify-between h-40" onclick="simulateNavigation('recompenses')">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center text-tertiary shadow-[2px_2px_5px_rgba(0,0,0,0.06),-2px_-2px_5px_rgba(255,255,255,0.7)]">
+<span class="material-symbols-outlined text-[18px]">military_tech</span>
+</span>
+<span class="text-[9px] font-bold text-tertiary px-1.5 py-0.5 rounded bg-surface shadow-[inset_1px_1px_3px_rgba(0,0,0,0.05),inset_-1px_-1px_3px_rgba(255,255,255,0.6)]">COURSE SEULE</span>
+</div>
+<h3 class="text-xs font-semibold text-on-surface">4. Récompenses &amp; Podiums</h3>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-tight">Médailles finisseurs, trophées catégories M/F et primes spécifiques par distance.</p>
+</div>
+<div class="text-[10px] text-tertiary font-medium flex items-center gap-1">
+<span>Filtre: Course seule (SAS ignoré)</span>
+</div>
+</div>
+<!-- Matrix Item 5 -->
+<div class="matrix-card p-4 rounded-xl bg-surface shadow-[4px_4px_10px_rgba(0,0,0,0.06),-4px_-4px_10px_rgba(255,255,255,0.7)] hover:shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.8)] transition-all cursor-pointer flex flex-col justify-between h-40" onclick="simulateNavigation('staff')">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center text-on-surface-variant shadow-[2px_2px_5px_rgba(0,0,0,0.06),-2px_-2px_5px_rgba(255,255,255,0.7)]">
+<span class="material-symbols-outlined text-[18px]">diversity_3</span>
+</span>
+<span class="text-[9px] font-bold text-on-surface-variant px-1.5 py-0.5 rounded bg-surface shadow-[inset_1px_1px_3px_rgba(0,0,0,0.05),inset_-1px_-1px_3px_rgba(255,255,255,0.6)]">GLOBAL LOGISTIQUE</span>
+</div>
+<h3 class="text-xs font-semibold text-on-surface">5. Équipe &amp; Bénévoles</h3>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-tight">Affectations aux carrefours, signaleurs et chefs de SAS avec radios.</p>
+</div>
+<div class="text-[10px] text-on-surface-variant font-medium flex items-center gap-1">
+<span>Filtre: Événement complet</span>
+</div>
+</div>
+<!-- Matrix Item 6 -->
+<div class="matrix-card p-4 rounded-xl bg-surface shadow-[4px_4px_10px_rgba(0,0,0,0.06),-4px_-4px_10px_rgba(255,255,255,0.7)] hover:shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.8)] transition-all cursor-pointer flex flex-col justify-between h-40" onclick="simulateNavigation('scan')">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center text-primary shadow-[2px_2px_5px_rgba(0,0,0,0.06),-2px_-2px_5px_rgba(255,255,255,0.7)]">
+<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+</span>
+<span class="text-[9px] font-bold text-primary px-1.5 py-0.5 rounded bg-surface shadow-[inset_1px_1px_3px_rgba(0,0,0,0.05),inset_-1px_-1px_3px_rgba(255,255,255,0.6)]">SAS CRITIQUE</span>
+</div>
+<h3 class="text-xs font-semibold text-on-surface">6. Jour J &amp; Entrée SAS</h3>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-tight">Scan RFID / QR-code d'entrée dans les sas pour éviter les fraudes au départ.</p>
+</div>
+<div class="text-[10px] text-primary font-medium flex items-center gap-1">
+<span>Filtre: SAS Actif temps réel</span>
+</div>
+</div>
+<!-- Matrix Item 7 -->
+<div class="matrix-card p-4 rounded-xl bg-surface shadow-[4px_4px_10px_rgba(0,0,0,0.06),-4px_-4px_10px_rgba(255,255,255,0.7)] hover:shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.8)] transition-all cursor-pointer flex flex-col justify-between h-40" onclick="simulateNavigation('chrono')">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center text-primary shadow-[2px_2px_5px_rgba(0,0,0,0.06),-2px_-2px_5px_rgba(255,255,255,0.7)]">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+</span>
+<span class="text-[9px] font-bold text-primary px-1.5 py-0.5 rounded bg-surface shadow-[inset_1px_1px_3px_rgba(0,0,0,0.05),inset_-1px_-1px_3px_rgba(255,255,255,0.6)]">TEMPS RÉEL</span>
+</div>
+<h3 class="text-xs font-semibold text-on-surface">7. Résultats &amp; Chrono</h3>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-tight">Tapis intermédiaires 5K, 10K, temps réel Net vs Gun time selon la vague de départ.</p>
+</div>
+<div class="text-[10px] text-primary font-medium flex items-center gap-1">
+<span>Filtre: Course &amp; Vague</span>
+</div>
+</div>
+<!-- Matrix Item 8 -->
+<div class="matrix-card p-4 rounded-xl bg-surface shadow-[4px_4px_10px_rgba(0,0,0,0.06),-4px_-4px_10px_rgba(255,255,255,0.7)] hover:shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.8)] transition-all cursor-pointer flex flex-col justify-between h-40" onclick="simulateNavigation('gestion-crise')">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center text-error shadow-[2px_2px_5px_rgba(0,0,0,0.06),-2px_-2px_5px_rgba(255,255,255,0.7)]">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</span>
+<span class="text-[9px] font-bold text-error px-1.5 py-0.5 rounded bg-surface shadow-[inset_1px_1px_3px_rgba(0,0,0,0.05),inset_-1px_-1px_3px_rgba(255,255,255,0.6)]">ACTIONS CHOC</span>
+</div>
+<h3 class="text-xs font-semibold text-on-surface">8. Annulation &amp; Report</h3>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-tight">Procédure météo extrême: décaler un SAS, neutraliser une épreuve ou annuler.</p>
+</div>
+<div class="text-[10px] text-error font-medium flex items-center gap-1">
+<span>Portée: Globale ou par SAS</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4 Architectural Principles & Corner-Case Guidance -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+<!-- Card 1 -->
+<div class="p-5 rounded-2xl bg-surface shadow-[6px_6px_14px_rgba(0,0,0,0.06),-6px_-6px_14px_rgba(255,255,255,0.7)] flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-surface flex items-center justify-center shadow-[3px_3px_6px_rgba(0,0,0,0.06),-3px_-3px_6px_rgba(255,255,255,0.7)] text-primary">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</div>
+<span class="text-xs font-semibold text-on-surface">Niveau Global Perpétuel</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+          Lorsqu'aucun événement n'est sélectionné, la sidebar affiche le calendrier global, la trésorerie multi-courses, et l'annuaire organisateurs.
+        </p>
+</div>
+<div class="p-2 rounded-lg bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05),inset_-2px_-2px_4px_rgba(255,255,255,0.6)] text-[10px] text-on-surface-variant font-mono">
+        Scope: organizer.coursedz.com/
+      </div>
+</div>
+<!-- Card 2 -->
+<div class="p-5 rounded-2xl bg-surface shadow-[6px_6px_14px_rgba(0,0,0,0.06),-6px_-6px_14px_rgba(255,255,255,0.7)] flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-surface flex items-center justify-center shadow-[3px_3px_6px_rgba(0,0,0,0.06),-3px_-3px_6px_rgba(255,255,255,0.7)] text-primary">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+</div>
+<span class="text-xs font-semibold text-on-surface">Bascule de Contexte Claire</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+          Dès qu'un événement s'ouvre, le bouton de retour immédiat <code class="text-primary font-semibold">"← Tous les événements"</code> apparaît en haut de la barre pour éviter toute sensation de piège.
+        </p>
+</div>
+<div class="p-2 rounded-lg bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05),inset_-2px_-2px_4px_rgba(255,255,255,0.6)] text-[10px] text-primary font-mono">
+        Action: Context Switcher One-Click
+      </div>
+</div>
+<!-- Card 3 -->
+<div class="p-5 rounded-2xl bg-surface shadow-[6px_6px_14px_rgba(0,0,0,0.06),-6px_-6px_14px_rgba(255,255,255,0.7)] flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-surface flex items-center justify-center shadow-[3px_3px_6px_rgba(0,0,0,0.06),-3px_-3px_6px_rgba(255,255,255,0.7)] text-tertiary">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</div>
+<span class="text-xs font-semibold text-on-surface">Zéro Saturation Sidebar</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+          Les 10 km, 21 km ou SAS ne génèrent aucun sous-menu latéral interminable. Ils sont sélectionnés via le bandeau horizontal supérieur universel.
+        </p>
+</div>
+<div class="p-2 rounded-lg bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05),inset_-2px_-2px_4px_rgba(255,255,255,0.6)] text-[10px] text-tertiary font-mono">
+        UI Clean: Max 7 liens constants
+      </div>
+</div>
+<!-- Card 4 -->
+<div class="p-5 rounded-2xl bg-surface shadow-[6px_6px_14px_rgba(0,0,0,0.06),-6px_-6px_14px_rgba(255,255,255,0.7)] flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-surface flex items-center justify-center shadow-[3px_3px_6px_rgba(0,0,0,0.06),-3px_-3px_6px_rgba(255,255,255,0.7)] text-primary">
+<span class="material-symbols-outlined text-[20px]">handyman</span>
+</div>
+<span class="text-xs font-semibold text-on-surface">Cas Particuliers Gérés</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+          Si l'événement n'a qu'une seule épreuve ou aucun SAS configuré, les menus déroulants secondaires se désactivent avec élégance et indiquent leur indisponibilité.
+        </p>
+</div>
+<div class="p-2 rounded-lg bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05),inset_-2px_-2px_4px_rgba(255,255,255,0.6)] text-[10px] text-on-surface-variant font-mono">
+        State: Auto-collapse sans cassure
+      </div>
+</div>
+</section>
+</div>
+<script>
+  // Complete Mock State Engine for CourseDZ Simulator
+  const mockDatabase = {
+    events: {
+      none: {
+        name: "Aucun événement actif",
+        sub: "Espace Général Organisateur",
+        icon: "public",
+        courses: [],
+        hasSAS: false
+      },
+      zianides: {
+        name: "Semi-Marathon des Zianides",
+        sub: "Tlemcen - 18 Mai 2025",
+        icon: "directions_run",
+        courses: [
+          { id: "semi-21", name: "Semi-Marathon 21.1 km (Chrono FFA)", sas: ["sas-1", "sas-2", "sas-3", "sas-handi"] },
+          { id: "pop-10", name: "10 km Populaire Citadin", sas: ["sas-open"] },
+          { id: "fun-5", name: "5 km Marche & Fun Run", sas: [] }
+        ],
+        hasSAS: true
+      },
+      chrea: {
+        name: "10K Trail National de Chréa",
+        sub: "Blida - 27 Juin 2025",
+        icon: "landscape",
+        courses: [
+          { id: "trail-10", name: "10 km D+ 650m Découverte", sas: [] },
+          { id: "trail-25", name: "25 km D+ 1450m Expert", sas: [] }
+        ],
+        hasSAS: false
+      },
+      alger: {
+        name: "Marathon International d'Alger 2025",
+        sub: "Alger Centre - 12 Octobre 2025",
+        icon: "workspace_premium",
+        courses: [
+          { id: "marathon-42", name: "Marathon 42.195 km", sas: ["sas-sub3", "sas-sub330", "sas-sub4"] },
+          { id: "semi-21-alg", name: "Semi-Marathon 21.1 km", sas: ["sas-1-alg", "sas-2-alg"] }
+        ],
+        hasSAS: true
+      },
+      sahara: {
+        name: "Sahara Ultra Trail Taghit",
+        sub: "Béchar - 4 Décembre 2025",
+        icon: "desert",
+        courses: [
+          { id: "ultra-50", name: "50 km Dunes & Oasis", sas: [] }
+        ],
+        hasSAS: false
+      }
+    },
+    sasLabels: {
+      "sas-1": "SAS 1 - Élite < 1h25 (Dossards 1-150)",
+      "sas-2": "SAS 2 - Régulier 1h25 - 1h45",
+      "sas-3": "SAS 3 - Open > 1h45",
+      "sas-handi": "SAS Fauteuils & Handi-Sport (07h50)",
+      "sas-open": "Vague Unique Open",
+      "sas-sub3": "SAS Élite < 3h00",
+      "sas-sub330": "SAS Vague 2 < 3h30",
+      "sas-sub4": "SAS Libre > 3h30",
+      "sas-1-alg": "SAS Performance",
+      "sas-2-alg": "SAS Loisir"
+    },
+    runners: [
+      { bib: "001", name: "Reda Bellahcene", course: "21.1 km", sas: "SAS 1 - Élite", time: "1h12m40s", status: "Retiré (Guichet A1)", badge: "bg-emerald-500" },
+      { bib: "004", name: "Amina Khelifi", course: "21.1 km", sas: "SAS 1 - Élite", time: "1h19m12s", status: "Retiré (Guichet A1)", badge: "bg-emerald-500" },
+      { bib: "012", name: "Sofiane Mebarki", course: "21.1 km", sas: "SAS 1 - Élite", time: "1h21m05s", status: "En attente", badge: "bg-primary" },
+      { bib: "089", name: "Yacine Cherif", course: "21.1 km", sas: "SAS 1 - Élite", time: "1h24m50s", status: "Retiré (Guichet A2)", badge: "bg-emerald-500" },
+      { bib: "210", name: "Karim Zerrouki", course: "21.1 km", sas: "SAS 2 - Régulier", time: "1h34m15s", status: "Retiré (Guichet B1)", badge: "bg-emerald-500" },
+      { bib: "512", name: "Nadia Bouzid", course: "10 km Populaire", sas: "Open", time: "Sans justificatif", status: "Retiré (Guichet C1)", badge: "bg-emerald-500" }
+    ]
+  };
+
+  let currentLevel = 4;
+  let activeDashboard = "inscriptions";
+
+  function updateSimulatorUI() {
+    const eventKey = document.getElementById("select-event").value;
+    const courseKey = document.getElementById("select-course").value;
+    const sasKey = document.getElementById("select-sas").value;
+    const eventData = mockDatabase.events[eventKey] || mockDatabase.events.none;
+
+    // 1. Sidebar Header updates
+    const sbHeader = document.getElementById("sidebar-context-header");
+    const sbEventName = document.getElementById("sidebar-event-name");
+    const sbEventSub = document.getElementById("sidebar-event-sub");
+    const sbEventIcon = document.getElementById("sidebar-event-icon");
+    const sbTag = document.getElementById("shell-mode-tag");
+
+    if (eventKey === "none") {
+      sbHeader.classList.add("opacity-50");
+      sbEventName.innerText = "Tous les événements";
+      sbEventSub.innerText = "Portail Global CourseDZ";
+      sbEventIcon.innerText = "public";
+      sbTag.innerText = "Mode Global";
+    } else {
+      sbHeader.classList.remove("opacity-50");
+      sbEventName.innerText = eventData.name;
+      sbEventSub.innerText = eventData.sub;
+      sbEventIcon.innerText = eventData.icon;
+      sbTag.innerText = "Contextuel Événement";
+    }
+
+    // 2. Sidebar Navigation Links Rendering based on state
+    renderSidebarNav(eventKey);
+
+    // 3. Update breadcrumbs text & visibility
+    const bcLevel1 = document.getElementById("bc-level-1");
+    const bcLevel2 = document.getElementById("bc-level-2");
+    const bcLevel3 = document.getElementById("bc-level-3");
+    const bcLevel4 = document.getElementById("bc-level-4");
+
+    const bcBadgeEvent = document.getElementById("bc-badge-event");
+    const bcSepCourse = document.getElementById("bc-sep-course");
+    const bcBadgeCourse = document.getElementById("bc-badge-course");
+    const bcSepSas = document.getElementById("bc-sep-sas");
+    const bcBadgeSas = document.getElementById("bc-badge-sas");
+
+    if (eventKey === "none") {
+      bcBadgeEvent.style.display = "none";
+      bcSepCourse.style.display = "none";
+      bcBadgeCourse.style.display = "none";
+      bcSepSas.style.display = "none";
+      bcBadgeSas.style.display = "none";
+      document.getElementById("status-chip").innerHTML = "<span class='w-1.5 h-1.5 rounded-full bg-primary'></span> Contexte: Multi-Événements";
+    } else {
+      bcBadgeEvent.style.display = "inline-flex";
+      bcLevel2.innerText = eventData.name;
+
+      if (courseKey === "all" || eventData.courses.length === 0) {
+        bcSepCourse.style.display = "none";
+        bcBadgeCourse.style.display = "none";
+        bcSepSas.style.display = "none";
+        bcBadgeSas.style.display = "none";
+        document.getElementById("status-chip").innerHTML = "<span class='w-1.5 h-1.5 rounded-full bg-primary'></span> Contexte: Événement Complet";
+      } else {
+        bcSepCourse.style.display = "inline-flex";
+        bcBadgeCourse.style.display = "inline-flex";
+        
+        const selCourseEl = document.getElementById("select-course");
+        bcLevel3.innerText = selCourseEl.options[selCourseEl.selectedIndex]?.text.split("(")[0] || "Course Active";
+
+        if (sasKey === "all" || !eventData.hasSAS) {
+          bcSepSas.style.display = "none";
+          bcBadgeSas.style.display = "none";
+          document.getElementById("status-chip").innerHTML = "<span class='w-1.5 h-1.5 rounded-full bg-primary'></span> Contexte: Course Unique";
+        } else {
+          bcSepSas.style.display = "inline-flex";
+          bcBadgeSas.style.display = "inline-flex";
+          const selSasEl = document.getElementById("select-sas");
+          bcLevel4.innerText = selSasEl.options[selSasEl.selectedIndex]?.text.split("(")[0] || "SAS Actif";
+          document.getElementById("status-chip").innerHTML = "<span class='w-1.5 h-1.5 rounded-full bg-primary'></span> Contexte: Granulaire SAS";
+        }
+      }
+    }
+
+    // 4. Update sidebar filter summary pill
+    const simCourseEl = document.getElementById("sim-filter-course");
+    const simSasEl = document.getElementById("sim-filter-sas");
+    const selCourseObj = document.getElementById("select-course");
+    const selSasObj = document.getElementById("select-sas");
+
+    simCourseEl.innerText = eventKey === "none" ? "N/A (Global)" : selCourseObj.options[selCourseObj.selectedIndex]?.text.split("(")[0];
+    simSasEl.innerText = (eventKey === "none" || sasKey === "all") ? "Tous ou Non requis" : selSasObj.options[selSasObj.selectedIndex]?.text.split("(")[0];
+
+    // 5. Update simulated URL query preview
+    const urlString = `?event=${eventKey}&course=${courseKey}&sas=${sasKey}&dash=${activeDashboard}`;
+    document.getElementById("sim-url-badge").innerText = urlString;
+
+    // 6. Update Table & Metrics Data Preview
+    renderWorkspaceData(eventKey, courseKey, sasKey);
+  }
+
+  function renderSidebarNav(eventKey) {
+    const navContainer = document.getElementById("sim-nav-links");
+    if (eventKey === "none") {
+      navContainer.innerHTML = `
+        <div class="px-3 py-2 rounded-xl text-primary font-semibold shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+          <span>Calendrier National</span>
+        </div>
+        <div class="px-3 py-2 rounded-xl text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+          <span>Finances & Virements</span>
+        </div>
+        <div class="px-3 py-2 rounded-xl text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px]">badge</span>
+          <span>Tous les Inscrits</span>
+        </div>
+        <div class="px-3 py-2 rounded-xl text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px]">settings</span>
+          <span>Configuration Club</span>
+        </div>
+      `;
+    } else {
+      const activeInsc = activeDashboard === "inscriptions" ? "text-primary font-semibold shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)]" : "text-on-surface-variant";
+      const activeScan = activeDashboard === "scan" ? "text-primary font-semibold shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)]" : "text-on-surface-variant";
+
+      navContainer.innerHTML = `
+        <div onclick="simulateNavigation('vue-ensemble')" class="px-3 py-2 rounded-xl cursor-pointer ${activeDashboard === 'vue-ensemble' ? 'text-primary font-semibold shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)]' : 'text-on-surface-variant hover:text-on-surface'} transition-all flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px]">grid_view</span>
+          <span>Vue d'ensemble</span>
+        </div>
+        <div onclick="simulateNavigation('inscriptions')" class="px-3 py-2 rounded-xl cursor-pointer ${activeInsc} transition-all flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px]">badge</span>
+          <span>Inscriptions & Dossards</span>
+        </div>
+        <div onclick="simulateNavigation('retrait')" class="px-3 py-2 rounded-xl cursor-pointer ${activeDashboard === 'retrait' ? 'text-primary font-semibold shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)]' : 'text-on-surface-variant hover:text-on-surface'} transition-all flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+          <span>Retrait Dossards & SAS</span>
+        </div>
+        <div onclick="simulateNavigation('scan')" class="px-3 py-2 rounded-xl cursor-pointer ${activeScan} transition-all flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+          <span>Jour J & Scan SAS</span>
+        </div>
+        <div onclick="simulateNavigation('chrono')" class="px-3 py-2 rounded-xl cursor-pointer ${activeDashboard === 'chrono' ? 'text-primary font-semibold shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)]' : 'text-on-surface-variant hover:text-on-surface'} transition-all flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px]">timer</span>
+          <span>Résultats & Chrono</span>
+        </div>
+      `;
+    }
+  }
+
+  function renderWorkspaceData(eventKey, courseKey, sasKey) {
+    const tableBody = document.getElementById("sim-table-body");
+    const m1 = document.getElementById("metric-1-val");
+    const m1Sub = document.getElementById("metric-1-sub");
+    const m2 = document.getElementById("metric-2-val");
+    const m3 = document.getElementById("metric-3-val");
+    const m4 = document.getElementById("metric-4-val");
+    const title = document.getElementById("screen-title");
+    const scopeBadge = document.getElementById("screen-scope-badge");
+
+    if (eventKey === "none") {
+      title.innerText = "Console Multi-Événements CourseDZ";
+      scopeBadge.innerText = "Scope: Tous les événements";
+      m1.innerText = "4";
+      m1Sub.innerText = "Événements actifs";
+      m2.innerText = "3,480";
+      m3.innerText = "12";
+      m4.innerText = "DZD";
+      tableBody.innerHTML = `
+        <tr>
+          <td class="py-3 px-3 font-semibold text-primary">EVT-01</td>
+          <td class="py-3 px-3">Semi-Marathon des Zianides</td>
+          <td class="py-3 px-3">3 Courses</td>
+          <td class="py-3 px-3">4 SAS</td>
+          <td class="py-3 px-3">18 Mai 2025</td>
+          <td class="py-3 px-3 text-right"><span class="px-2 py-0.5 rounded-full text-[10px] bg-surface font-semibold text-emerald-600 shadow-[inset_1px_1px_3px_rgba(0,0,0,0.05),inset_-1px_-1px_3px_rgba(255,255,255,0.6)]">Inscriptions Ouvertes</span></td>
+        </tr>
+        <tr>
+          <td class="py-3 px-3 font-semibold text-primary">EVT-02</td>
+          <td class="py-3 px-3">10K Trail National Chréa</td>
+          <td class="py-3 px-3">2 Courses</td>
+          <td class="py-3 px-3">0 SAS</td>
+          <td class="py-3 px-3">27 Juin 2025</td>
+          <td class="py-3 px-3 text-right"><span class="px-2 py-0.5 rounded-full text-[10px] bg-surface font-semibold text-emerald-600 shadow-[inset_1px_1px_3px_rgba(0,0,0,0.05),inset_-1px_-1px_3px_rgba(255,255,255,0.6)]">Inscriptions Ouvertes</span></td>
+        </tr>
+      `;
+      return;
+    }
+
+    if (activeDashboard === "scan") {
+      title.innerText = "Point de Contrôle & SAS Scan Live";
+      scopeBadge.innerText = `Porte SAS Actif: ${sasKey === 'all' ? 'Toutes les portes' : sasKey.toUpperCase()}`;
+      m1.innerText = "142";
+      m1Sub.innerText = "Coureurs dans l'enclos";
+      m2.innerText = "8";
+      m3.innerText = "07:45";
+      m4.innerText = "Porte A";
+    } else {
+      title.innerText = "Inscriptions & Attribution Dossards";
+      scopeBadge.innerText = `Filtre Actif: ${courseKey.toUpperCase()} • ${sasKey.toUpperCase()}`;
+      m1.innerText = sasKey === "all" ? "1,250" : "150";
+      m1Sub.innerText = sasKey === "all" ? "Sur 1,500 places" : "Quota max SAS atteint";
+      m2.innerText = sasKey === "all" ? "912" : "138";
+      m3.innerText = "08:00";
+      m4.innerText = "< 4:02";
+    }
+
+    // Dynamic runner filtering simulation
+    let filtered = mockDatabase.runners;
+    if (sasKey === "sas-1") {
+      filtered = mockDatabase.runners.filter(r => r.sas.includes("Élite"));
+    }
+
+    let rowsHtml = "";
+    filtered.forEach(runner => {
+      rowsHtml += `
+        <tr class="hover:bg-surface-bright/40 transition-colors">
+          <td class="py-3 px-3 font-semibold text-primary font-mono">#${runner.bib}</td>
+          <td class="py-3 px-3 font-medium">${runner.name}</td>
+          <td class="py-3 px-3 text-on-surface-variant">${runner.course}</td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-surface shadow-[inset_1px_1px_2px_rgba(0,0,0,0.04),inset_-1px_-1px_2px_rgba(255,255,255,0.5)] font-semibold text-primary text-[10px]">${runner.sas}</span></td>
+          <td class="py-3 px-3 text-on-surface-variant">${runner.time}</td>
+          <td class="py-3 px-3 text-right">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] bg-surface font-semibold text-on-surface shadow-[inset_1px_1px_2px_rgba(0,0,0,0.05),inset_-1px_-1px_2px_rgba(255,255,255,0.6)]">
+              <span class="w-1.5 h-1.5 rounded-full ${runner.badge}"></span>
+              ${runner.status}
+            </span>
+          </td>
+        </tr>
+      `;
+    });
+    tableBody.innerHTML = rowsHtml;
+  }
+
+  function onEventChanged() {
+    const selEvent = document.getElementById("select-event").value;
+    const courseSelect = document.getElementById("select-course");
+    const sasSelect = document.getElementById("select-sas");
+    const countCourses = document.getElementById("count-courses");
+    const countSas = document.getElementById("count-sas");
+
+    if (selEvent === "create") {
+      alert("Simulation CourseDZ: Ouverture du modal de création d'événement guidé.");
+      document.getElementById("select-event").value = "zianides";
+      return;
+    }
+
+    const evt = mockDatabase.events[selEvent];
+
+    if (selEvent === "none" || !evt) {
+      courseSelect.innerHTML = `<option value="none">Aucune course applicable</option>`;
+      sasSelect.innerHTML = `<option value="none">Aucun SAS applicable</option>`;
+      courseSelect.disabled = true;
+      sasSelect.disabled = true;
+      countCourses.innerText = "0 épreuves";
+      countSas.innerText = "0 vagues";
+      setSimulationLevel(1);
+    } else {
+      courseSelect.disabled = false;
+      let courseOpts = `<option value="all">Toutes les courses confondues</option>`;
+      evt.courses.forEach(c => {
+        courseOpts += `<option value="${c.id}">${c.name}</option>`;
+      });
+      courseSelect.innerHTML = courseOpts;
+      countCourses.innerText = `${evt.courses.length} épreuve(s)`;
+
+      onCourseChanged();
+      setSimulationLevel(2);
+    }
+    updateSimulatorUI();
+  }
+
+  function onCourseChanged() {
+    const selEvent = document.getElementById("select-event").value;
+    const selCourse = document.getElementById("select-course").value;
+    const sasSelect = document.getElementById("select-sas");
+    const countSas = document.getElementById("count-sas");
+    const evt = mockDatabase.events[selEvent];
+
+    if (!evt || selCourse === "all") {
+      sasSelect.innerHTML = `<option value="all">Tous les SAS de l'événement</option>`;
+      countSas.innerText = evt?.hasSAS ? "Plusieurs" : "Sans SAS";
+      updateSimulatorUI();
+      return;
+    }
+
+    const currentCourse = evt.courses.find(c => c.id === selCourse);
+    if (!currentCourse || currentCourse.sas.length === 0) {
+      sasSelect.innerHTML = `<option value="none">Départ en masse (Aucun SAS)</option>`;
+      sasSelect.disabled = true;
+      countSas.innerText = "0 vague";
+    } else {
+      sasSelect.disabled = false;
+      let sasOpts = `<option value="all">Tous les SAS (Départ Global)</option>`;
+      currentCourse.sas.forEach(sId => {
+        const label = mockDatabase.sasLabels[sId] || sId;
+        sasOpts += `<option value="${sId}">${label}</option>`;
+      });
+      sasSelect.innerHTML = sasOpts;
+      countSas.innerText = `${currentCourse.sas.length} vagues`;
+    }
+    updateSimulatorUI();
+  }
+
+  function onSasChanged() {
+    updateSimulatorUI();
+  }
+
+  function setPreset(type) {
+    // Reset active button styling
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.className = "preset-btn px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant transition-all hover:text-on-surface flex items-center gap-1.5";
+    });
+
+    const activeBtn = document.getElementById(`btn-preset-${type}`);
+    if (activeBtn) {
+      activeBtn.className = "preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface text-primary shadow-[3px_3px_6px_rgba(0,0,0,0.07),-3px_-3px_6px_rgba(255,255,255,0.7)] transition-all flex items-center gap-1.5";
+    }
+
+    if (type === "global") {
+      document.getElementById("select-event").value = "none";
+      onEventChanged();
+      setSimulationLevel(1);
+    } else if (type === "no-course") {
+      // Event without courses configured yet
+      document.getElementById("select-event").value = "sahara";
+      onEventChanged();
+      document.getElementById("select-course").value = "all";
+      setSimulationLevel(2);
+    } else if (type === "courses-no-sas") {
+      document.getElementById("select-event").value = "chrea";
+      onEventChanged();
+      document.getElementById("select-course").value = "trail-10";
+      onCourseChanged();
+      setSimulationLevel(3);
+    } else if (type === "full") {
+      document.getElementById("select-event").value = "zianides";
+      onEventChanged();
+      document.getElementById("select-course").value = "semi-21";
+      onCourseChanged();
+      document.getElementById("select-sas").value = "sas-1";
+      setSimulationLevel(4);
+    } else if (type === "mixed") {
+      document.getElementById("select-event").value = "zianides";
+      onEventChanged();
+      document.getElementById("select-course").value = "pop-10";
+      onCourseChanged();
+      setSimulationLevel(3);
+    }
+  }
+
+  function setSimulationLevel(level) {
+    currentLevel = level;
+    for (let i = 1; i <= 4; i++) {
+      const tab = document.getElementById(`tab-lvl-${i}`);
+      if (i === level) {
+        tab.className = "lvl-tab p-3.5 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex flex-col gap-1 transition-all text-left text-primary";
+      } else {
+        tab.className = "lvl-tab p-3.5 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.7)] flex flex-col gap-1 transition-all text-left text-on-surface-variant hover:text-on-surface";
+      }
+    }
+
+    const archTip = document.getElementById("arch-tip-text");
+    if (level === 1) {
+      archTip.innerText = "Niveau 1 (Global): Permet à un organisateur multi-villes de voir ses métriques consolidées (finances, total inscrits, prochain départ) sans biaiser vers un événement.";
+    } else if (level === 2) {
+      archTip.innerText = "Niveau 2 (Hub Événement): L'organisateur gère les métriques transversales de l'événement (sécurité, bénévoles, sponsors) qui s'appliquent à toutes les courses en même temps.";
+    } else if (level === 3) {
+      archTip.innerText = "Niveau 3 (Course Spécifique): Isole les quotas, tarifs et parcours GPX. Pratique pour ajuster un tarif sans toucher aux autres distances.";
+    } else if (level === 4) {
+      archTip.innerText = "Niveau 4 (SAS Ultra-Ciblé): Le niveau le plus granulaire pour le jour J. Permet aux bénévoles des sas de filtrer uniquement les coureurs de leur file sans confusion.";
+    }
+    updateSimulatorUI();
+  }
+
+  function simulateNavigation(dashKey) {
+    activeDashboard = dashKey;
+    updateSimulatorUI();
+  }
+
+  function toggleDataGranularity() {
+    const selSas = document.getElementById("select-sas");
+    const toggleBtn = document.getElementById("btn-toggle-granularity");
+    if (selSas.value === "all") {
+      selSas.value = "sas-1";
+      toggleBtn.innerText = "Basculer en Vue Course";
+      setSimulationLevel(4);
+    } else {
+      selSas.value = "all";
+      toggleBtn.innerText = "Basculer en Vue SAS 1";
+      setSimulationLevel(3);
+    }
+    updateSimulatorUI();
+  }
+
+  function resetDefaults() {
+    setPreset('full');
+  }
+
+  // Initialize on load
+  document.addEventListener("DOMContentLoaded", () => {
+    updateSimulatorUI();
+  });
+</script></main></div><script src="nav.js"></script><div class="nb-badge"><span>Copie N&amp;B</span><a href="../originaux/52.html">original</a><span aria-hidden="true">/</span><a href="../index.html">planche</a></div>
+</body></html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container-lowest":"#f0f2f8","primary-fixed-dim":"#a5b4fc","secondary":"#6c6e7e","surface":"#e8eaf0","on-primary-container":"#e0e2ff","inverse-on-surface":"#e8eaf0","primary-container":"#818cf8","on-surface":"#2e3040","tertiary-container":"#a78bfa","on-primary-fixed-variant":"#4338ca","secondary-fixed":"#d8dae6","on-error-container":"#991b1b","inverse-primary":"#a5b4fc","surface-dim":"#d4d6dc","surface-container":"#e2e4ea","outline-variant":"#d0d2dc","on-background":"#2e3040","tertiary-fixed-dim":"#c4b5fd","on-error":"#ffffff","on-surface-variant":"#585a68","tertiary-fixed":"#ede9fe","background":"#e8eaf0","on-secondary-fixed-variant":"#404252","surface-tint":"#6366f1","surface-container-low":"#e5e7ed","on-secondary":"#ffffff","surface-bright":"#edeef4","on-tertiary":"#ffffff","inverse-surface":"#2e3040","on-secondary-fixed":"#1a1b26","tertiary":"#7c3aed","on-secondary-container":"#585a68","secondary-fixed-dim":"#b8baca","on-tertiary-container":"#3b1f63","on-tertiary-fixed":"#2e1065","surface-container-highest":"#d6d8de","outline":"#8a8c9a","surface-container-high":"#dcdee4","primary":"#6366f1","error":"#dc2626","surface-variant":"#dcdee4","on-primary-fixed":"#1e1b4b","on-tertiary-fixed-variant":"#5b21b6","error-container":"#fee2e2","secondary-container":"#d8dae6","primary-fixed":"#e0e2ff","on-primary":"#ffffff"},borderRadius:{"DEFAULT":"0.5rem","lg":"1rem","xl":"1.5rem","full":"9999px"},spacing:{},fontFamily:{headline:["Plus Jakarta Sans"],display:["Plus Jakarta Sans"],body:["Plus Jakarta Sans"],label:["Plus Jakarta Sans"]},fontSize:{}}}}</script></head><body class="bg-surface font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface z-50 flex flex-col p-6 shadow-[6px_0_16px_rgba(0,0,0,0.05),-2px_0_8px_rgba(255,255,255,0.7)]"><div class="flex items-center gap-3 px-3 py-2 mb-8"><div class="w-10 h-10 rounded-xl bg-surface flex items-center justify-center shadow-[4px_4px_8px_rgba(0,0,0,0.08),-4px_-4px_8px_rgba(255,255,255,0.7)] text-primary"><span class="material-symbols-outlined text-2xl">sprint</span></div><div><div class="font-headline font-bold text-base text-on-surface tracking-tight leading-tight">CourseDZ</div><div class="text-xs text-on-surface-variant font-medium tracking-wide">Organisateur</div></div></div><nav class="flex-1 flex flex-col gap-2.5" data-active-classes="shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] text-primary font-semibold"><a class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all shadow-[3px_3px_6px_rgba(0,0,0,0.04),-3px_-3px_6px_rgba(255,255,255,0.6)]" data-path="vue-densemble" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Vue d'ensemble</span></a><a class="flex items-center justify-between px-4 py-3 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all shadow-[3px_3px_6px_rgba(0,0,0,0.04),-3px_-3px_6px_rgba(255,255,255,0.6)]" data-path="mes-evenements" href="#"><div class="flex items-center gap-3.5"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span>Mes Événements</span></div><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-surface text-primary shadow-[inset_2px_2px_4px_rgba(0,0,0,0.08),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">4</span></a><a class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all shadow-[3px_3px_6px_rgba(0,0,0,0.04),-3px_-3px_6px_rgba(255,255,255,0.6)]" data-path="inscriptions-et-dossiers" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span>Inscriptions &amp; Dossiers</span></a><a class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all shadow-[3px_3px_6px_rgba(0,0,0,0.04),-3px_-3px_6px_rgba(255,255,255,0.6)]" data-path="jour-j-et-retrait" href="#"><span class="material-symbols-outlined text-[20px]">qr_code_scanner</span><span>Jour J &amp; Retrait</span></a><a class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all shadow-[3px_3px_6px_rgba(0,0,0,0.04),-3px_-3px_6px_rgba(255,255,255,0.6)]" data-path="finances-et-payout" href="#"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span>Finances &amp; Payout</span></a><a class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all shadow-[3px_3px_6px_rgba(0,0,0,0.04),-3px_-3px_6px_rgba(255,255,255,0.6)]" data-path="parametres" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Paramètres</span></a></nav><div class="pt-4"><div class="p-3.5 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.05),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-center justify-between"><div class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_rgba(99,102,241,0.6)]"></span><span class="text-xs text-on-surface-variant font-medium">Édition Alger 2025</span></div><span class="text-[10px] uppercase font-semibold text-primary px-1.5 py-0.5 rounded bg-surface shadow-[2px_2px_4px_rgba(0,0,0,0.06),-2px_-2px_4px_rgba(255,255,255,0.7)]">Actif</span></div></div></aside><div class="pl-72 min-h-screen flex flex-col bg-surface"><header class="fixed top-0 left-72 right-0 h-20 bg-surface/90 backdrop-blur-md z-40 px-8 flex items-center justify-between shadow-[0_4px_12px_rgba(0,0,0,0.03)]"><div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-lg">dashboard</span><span class="text-on-surface-variant">Plateforme Organisateur</span><span class="material-symbols-outlined text-sm">chevron_right</span><span class="font-medium text-on-surface">Tableau de bord</span></div><div class="flex items-center gap-5"><div class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.05),inset_-3px_-3px_6px_rgba(255,255,255,0.6)]"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span><span class="text-xs font-medium text-on-surface-variant">SATIM / BaridiMob Connecté</span></div><button aria-label="Notifications" class="w-10 h-10 rounded-xl bg-surface flex items-center justify-center text-on-surface-variant hover:text-on-surface shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.7)] active:shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] transition-all" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="flex items-center gap-3 pl-2"><div class="text-right hidden sm:block"><div class="text-xs font-semibold text-on-surface">Rachid B.</div><div class="text-[11px] text-on-surface-variant">Directeur de Course</div></div><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shadow-[3px_3px_6px_rgba(0,0,0,0.1),-3px_-3px_6px_rgba(255,255,255,0.8)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 px-8 pb-12 flex-1 bg-surface"><div class="flex flex-col w-full pb-16">
+<!-- Stepper & Top Helper Bar -->
+<div class="w-full mb-10 flex flex-col gap-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-primary mb-1">
+<span>Assistant de Configuration</span>
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+<span>Étape 1 sur 3</span>
+</div>
+<h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-on-surface">Créer un événement sportif</h1>
+</div>
+<div class="flex items-center gap-2 self-start md:self-auto px-4 py-2 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.05),inset_-3px_-3px_6px_rgba(255,255,255,0.6)]">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-xs text-on-surface-variant font-medium">Modifiable à tout moment en brouillon • Sauvegarde automatique active</span>
+</div>
+</div>
+<!-- Stepper Navigation Pills -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-2 rounded-2xl bg-surface shadow-[inset_4px_4px_8px_rgba(0,0,0,0.06),inset_-4px_-4px_8px_rgba(255,255,255,0.6)]">
+<!-- Step 1: Active -->
+<div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-surface shadow-[5px_5px_10px_rgba(0,0,0,0.08),-5px_-5px_10px_rgba(255,255,255,0.7)] text-primary">
+<div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center font-bold text-sm text-primary shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.7)]">
+          1
+        </div>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-primary tracking-tight">Étape en cours</span>
+<span class="text-sm font-bold text-on-surface">Identité &amp; Jauge</span>
+</div>
+</div>
+<!-- Step 2: Upcoming -->
+<div class="flex items-center gap-3 px-5 py-3 rounded-xl opacity-60">
+<div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center font-semibold text-sm text-on-surface-variant shadow-[3px_3px_6px_rgba(0,0,0,0.04),-3px_-3px_6px_rgba(255,255,255,0.6)]">
+          2
+        </div>
+<div class="flex flex-col">
+<span class="text-xs text-on-surface-variant font-medium">À venir</span>
+<span class="text-sm font-semibold text-on-surface">Formats, Parcours &amp; GPX</span>
+</div>
+</div>
+<!-- Step 3: Upcoming -->
+<div class="flex items-center gap-3 px-5 py-3 rounded-xl opacity-60">
+<div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center font-semibold text-sm text-on-surface-variant shadow-[3px_3px_6px_rgba(0,0,0,0.04),-3px_-3px_6px_rgba(255,255,255,0.6)]">
+          3
+        </div>
+<div class="flex flex-col">
+<span class="text-xs text-on-surface-variant font-medium">Finalisation</span>
+<span class="text-sm font-semibold text-on-surface">SAS, Logistique &amp; Retrait</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Form Canvas -->
+<form class="flex flex-col gap-10" id="step-one-form" onsubmit="event.preventDefault();">
+<!-- Section 1: Identité Générale -->
+<div class="p-8 lg:p-10 rounded-2xl bg-surface shadow-[6px_6px_14px_rgba(0,0,0,0.07),-6px_-6px_14px_rgba(255,255,255,0.7)] flex flex-col gap-8">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-surface flex items-center justify-center text-primary shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.7)]">
+<span class="material-symbols-outlined text-2xl">flag</span>
+</div>
+<div>
+<h2 class="text-lg font-bold text-on-surface leading-tight">1. Identité générale de l'épreuve</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Informations officielles déclarées auprès de la ligue et visibles sur le dossard.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Event Name -->
+<div class="md:col-span-8 flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface flex items-center justify-between" for="event-name">
+<span>Nom public de l'événement <span class="text-primary">*</span></span>
+<span class="text-[11px] font-normal text-on-surface-variant">Caractères recommandés: 20-60</span>
+</label>
+<div class="relative rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)]">
+<input class="w-full bg-transparent px-4 py-3.5 text-sm text-on-surface placeholder:text-outline outline-none rounded-xl" id="event-name" placeholder="ex: Marathon International d'Alger 2027" type="text" value="Marathon International de Tipaza &amp; Chenoua"/>
+</div>
+</div>
+<!-- Edition -->
+<div class="md:col-span-4 flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface" for="event-edition">Édition / Série</label>
+<div class="relative rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)]">
+<input class="w-full bg-transparent px-4 py-3.5 text-sm text-on-surface placeholder:text-outline outline-none rounded-xl" id="event-edition" placeholder="ex: 4ème Édition" type="text" value="6ème Édition"/>
+</div>
+</div>
+<!-- Wilaya Dropdown -->
+<div class="md:col-span-6 flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface" for="event-wilaya">Wilaya d'accueil <span class="text-primary">*</span></label>
+<div class="relative rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-center pr-3">
+<select class="w-full bg-transparent px-4 py-3.5 text-sm text-on-surface outline-none appearance-none cursor-pointer rounded-xl" id="event-wilaya">
+<option selected="" value="42">42 - Tipaza</option>
+<option value="16">16 - Alger</option>
+<option value="09">09 - Blida</option>
+<option value="31">31 - Oran</option>
+<option value="13">13 - Tlemcen</option>
+<option value="25">25 - Constantine</option>
+<option value="15">15 - Tizi Ouzou</option>
+<option value="06">06 - Béjaïa</option>
+<option value="35">35 - Boumerdès</option>
+</select>
+<span class="material-symbols-outlined text-on-surface-variant pointer-events-none text-lg">expand_more</span>
+</div>
+</div>
+<!-- Commune / Central Point -->
+<div class="md:col-span-6 flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface" for="event-location-point">Commune &amp; Point de rassemblement / Départ <span class="text-primary">*</span></label>
+<div class="relative rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)]">
+<input class="w-full bg-transparent px-4 py-3.5 text-sm text-on-surface placeholder:text-outline outline-none rounded-xl" id="event-location-point" placeholder="ex: Complexe Sportif / Esplanade du Port" type="text" value="Esplanade du Port Antique &amp; Ruines Romaines"/>
+</div>
+</div>
+<!-- Media Upload Banner -->
+<div class="md:col-span-12 flex flex-col gap-2 mt-2">
+<label class="text-xs font-semibold text-on-surface flex items-center justify-between">
+<span>Photo de couverture &amp; Bannière de l'épreuve</span>
+<span class="text-[11px] font-normal text-on-surface-variant">Ratio 2.4:1 recommandé (1200 x 500 px)</span>
+</label>
+<div class="group relative rounded-2xl bg-surface shadow-[inset_3px_3px_8px_rgba(0,0,0,0.06),inset_-3px_-3px_8px_rgba(255,255,255,0.6)] p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:shadow-[inset_4px_4px_10px_rgba(0,0,0,0.09),inset_-4px_-4px_10px_rgba(255,255,255,0.7)] transition-all">
+<input class="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10" type="file"/>
+<div class="w-14 h-14 rounded-2xl bg-surface flex items-center justify-center text-primary shadow-[4px_4px_8px_rgba(0,0,0,0.07),-4px_-4px_8px_rgba(255,255,255,0.7)] group-hover:scale-105 transition-transform mb-3">
+<span class="material-symbols-outlined text-2xl">add_photo_alternate</span>
+</div>
+<p class="text-sm font-semibold text-on-surface mb-1">
+              Glissez et déposez votre visuel ou <span class="text-primary underline">parcourir les fichiers</span>
+</p>
+<p class="text-xs text-on-surface-variant max-w-sm">
+              PNG, JPG ou WEBP jusqu'à 8 Mo. Cette image figurera sur le portail d'inscription et les badges officiels.
+            </p>
+<div class="mt-4 flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface shadow-[2px_2px_4px_rgba(0,0,0,0.04),-2px_-2px_4px_rgba(255,255,255,0.6)]">
+<span class="material-symbols-outlined text-xs text-secondary">aspect_ratio</span>
+<span class="text-[11px] font-medium text-on-surface-variant">Aperçu adaptatif HD prêt</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Dates & Calendrier Intelligent -->
+<div class="p-8 lg:p-10 rounded-2xl bg-surface shadow-[6px_6px_14px_rgba(0,0,0,0.07),-6px_-6px_14px_rgba(255,255,255,0.7)] flex flex-col gap-8">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-surface flex items-center justify-center text-primary shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.7)]">
+<span class="material-symbols-outlined text-2xl">event_available</span>
+</div>
+<div>
+<h2 class="text-lg font-bold text-on-surface leading-tight">2. Dates &amp; Calendrier intelligent</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Vérification instantanée avec l'agenda fédéral FAA et les courses régionales.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Date Start -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface" for="event-date-start">Date de début / Retrait des dossards <span class="text-primary">*</span></label>
+<div class="relative rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-center px-4">
+<span class="material-symbols-outlined text-on-surface-variant text-lg mr-2">calendar_today</span>
+<input class="w-full bg-transparent py-3.5 text-sm text-on-surface outline-none cursor-pointer" id="event-date-start" type="date" value="2027-04-16"/>
+</div>
+</div>
+<!-- Date End -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface" for="event-date-end">Date de clôture / Épreuves principales <span class="text-primary">*</span></label>
+<div class="relative rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-center px-4">
+<span class="material-symbols-outlined text-on-surface-variant text-lg mr-2">event</span>
+<input class="w-full bg-transparent py-3.5 text-sm text-on-surface outline-none cursor-pointer" id="event-date-end" type="date" value="2027-04-18"/>
+</div>
+</div>
+</div>
+<!-- FAA Smart Conflict Verification Banner -->
+<div class="p-4 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.04),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-start sm:items-center gap-3.5">
+<div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center text-emerald-600 shadow-[2px_2px_4px_rgba(0,0,0,0.06),-2px_-2px_4px_rgba(255,255,255,0.7)] shrink-0">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between w-full gap-2">
+<div>
+<span class="text-xs font-bold text-on-surface">Aucun conflit d'épreuve FAA majeure détecté dans cette Wilaya ce weekend.</span>
+<p class="text-[11px] text-on-surface-variant">Ligue d'Athlétisme Centre : créneau libre pour homologation officielle et secours de la Protection Civile.</p>
+</div>
+<span class="text-[10px] font-semibold tracking-wide uppercase px-2.5 py-1 rounded bg-surface text-emerald-600 shadow-[1px_1px_3px_rgba(0,0,0,0.05),-1px_-1px_3px_rgba(255,255,255,0.7)] shrink-0 self-start sm:self-auto">
+            Créneau Validé
+          </span>
+</div>
+</div>
+</div>
+<!-- Section 3: Jauge Globale & Modèle Économique -->
+<div class="p-8 lg:p-10 rounded-2xl bg-surface shadow-[6px_6px_14px_rgba(0,0,0,0.07),-6px_-6px_14px_rgba(255,255,255,0.7)] flex flex-col gap-8">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-surface flex items-center justify-center text-primary shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.7)]">
+<span class="material-symbols-outlined text-2xl">groups</span>
+</div>
+<div>
+<h2 class="text-lg font-bold text-on-surface leading-tight">3. Jauge globale &amp; Modèle économique</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Capacité d'accueil sécuritaire, monnaie d'encaissement et méthodes de paiement autorisées.</p>
+</div>
+</div>
+<!-- Capacity Slider + Number input -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<label class="text-xs font-semibold text-on-surface" for="event-capacity-range">Jauge maximale totale autorisée (Coureurs)</label>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">
+<input class="w-16 bg-transparent text-right font-bold text-sm text-primary outline-none" id="event-capacity-input" max="15000" min="100" step="50" type="number" value="2500"/>
+<span class="text-xs font-medium text-on-surface-variant">dossards</span>
+</div>
+</div>
+<!-- Neomorphic styled Range Slider Track -->
+<div class="p-2 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-center">
+<input class="w-full h-2 bg-secondary-fixed rounded-lg appearance-none cursor-pointer accent-primary" id="event-capacity-range" max="10000" min="100" oninput="document.getElementById('event-capacity-input').value = this.value" step="100" type="range" value="2500"/>
+</div>
+<div class="flex justify-between text-[11px] text-on-surface-variant px-1">
+<span>100 coureurs (Course locale)</span>
+<span>2 500 recommandés</span>
+<span>10 000+ (Grand format)</span>
+</div>
+</div>
+<!-- Pricing & Currency -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface" for="event-base-fee">Tarif indicatif moyen dossard (DZD)</label>
+<div class="relative rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-center px-4">
+<input class="w-full bg-transparent py-3.5 text-sm text-on-surface outline-none" id="event-base-fee" placeholder="ex: 1500" type="number" value="2200"/>
+<span class="text-xs font-bold text-on-surface-variant">DZD</span>
+</div>
+<span class="text-[11px] text-on-surface-variant">Les sous-formats (ex: 10K, Semi, Marathon) auront leurs prix spécifiques à l'étape 2.</span>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold text-on-surface">Canaux d'inscriptions autorisés</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<!-- Option 1 -->
+<label class="flex items-center gap-3 p-3 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.05),-4px_-4px_8px_rgba(255,255,255,0.7)] cursor-pointer active:shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06)] transition-all">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer accent-primary" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-on-surface">Paiement En ligne</span>
+<span class="text-[10px] text-on-surface-variant">BaridiMob &amp; CIB / SATIM</span>
+</div>
+</label>
+<!-- Option 2 -->
+<label class="flex items-center gap-3 p-3 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.05),-4px_-4px_8px_rgba(255,255,255,0.7)] cursor-pointer active:shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06)] transition-all">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer accent-primary" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-on-surface">Guichet &amp; Club</span>
+<span class="text-[10px] text-on-surface-variant">Espèces &amp; Retrait direct</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Stepper Bottom Navigation Controls -->
+<div class="pt-4 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
+<button class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-surface text-secondary hover:text-on-surface text-xs font-semibold tracking-wide shadow-[5px_5px_10px_rgba(0,0,0,0.06),-5px_-5px_10px_rgba(255,255,255,0.7)] active:shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] transition-all flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-base">save</span>
+<span>Annuler &amp; Sauvegarder brouillon</span>
+</button>
+<button class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-surface text-primary font-bold text-xs tracking-wide shadow-[5px_5px_10px_rgba(0,0,0,0.08),-5px_-5px_10px_rgba(255,255,255,0.7)] hover:shadow-[7px_7px_14px_rgba(0,0,0,0.1),-7px_-7px_14px_rgba(255,255,255,0.8)] active:shadow-[inset_3px_3px_6px_rgba(0,0,0,0.07),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] transition-all flex items-center justify-center gap-2 group" type="submit">
+<span>Continuer vers Formats &amp; Tracés GPX</span>
+<span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+<script>
+  (function() {
+    const rangeInput = document.getElementById('event-capacity-range');
+    const numInput = document.getElementById('event-capacity-input');
+    
+    if (rangeInput && numInput) {
+      numInput.addEventListener('input', (e) => {
+        rangeInput.value = e.target.value;
+      });
+    }
+  })();
+</script></main></div><script src="nav.js"></script></body></html>

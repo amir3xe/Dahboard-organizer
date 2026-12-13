@@ -1,0 +1,16 @@
+KIT DE MARQUE NEJRI
+===================
+Commencez par : nejri-brand-guidelines.pdf (guide de marque complet, 16 pages)
+Version courte : nejri-guide-de-marque.pdf (3 pages)
+Puis regardez : nejri-maquettes.png        (le logo en situation)
+
+Dossiers
+- svg/  Logos vectoriels (qualité maximale : impression, enseignes, site web)
+- png/  Les mêmes logos en image, fond transparent (documents, réseaux, présentations)
+- web/  Favicon, icône d'appli, icône iPhone + head-snippet.html (à donner à la personne qui gère le site)
+
+Quel fichier choisir ?
+- Fond clair  -> "couleur"      - Fond sombre -> "couleur-fond-sombre" ou "blanc"
+- Un seul encre / tampon -> "noir"
+- Très petit (moins de 32 px) -> "symbole-petite-taille" ou "icone-carree-petite-taille"
+- La version arabe est un BROUILLON : à faire relire/redessiner avant tout usage officiel.

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.neo-raised{box-shadow:6px 6px 12px rgba(0,0,0,0.08),-6px -6px 12px rgba(255,255,255,0.6);}.neo-inset{box-shadow:inset 4px 4px 8px rgba(0,0,0,0.06),inset -4px -4px 8px rgba(255,255,255,0.5);}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-error":"#ffffff","on-error-container":"#991b1b","surface-tint":"#6366f1","secondary-fixed-dim":"#b8baca","on-secondary-fixed":"#1a1b26","on-tertiary-container":"#3b1f63","on-tertiary-fixed":"#2e1065","surface":"#e8eaf0","surface-container-highest":"#d6d8de","surface-container":"#e2e4ea","on-primary":"#ffffff","error":"#dc2626","inverse-on-surface":"#e8eaf0","tertiary":"#7c3aed","tertiary-container":"#a78bfa","surface-container-high":"#dcdee4","on-secondary":"#ffffff","on-secondary-fixed-variant":"#404252","on-secondary-container":"#585a68","inverse-surface":"#2e3040","surface-bright":"#edeef4","primary":"#6366f1","on-background":"#2e3040","on-tertiary":"#ffffff","outline-variant":"#d0d2dc","tertiary-fixed-dim":"#c4b5fd","surface-container-lowest":"#f0f2f8","primary-fixed-dim":"#a5b4fc","on-surface":"#2e3040","surface-dim":"#d4d6dc","on-primary-fixed-variant":"#4338ca","on-surface-variant":"#585a68","primary-fixed":"#e0e2ff","tertiary-fixed":"#ede9fe","secondary":"#6c6e7e","inverse-primary":"#a5b4fc","primary-container":"#818cf8","on-tertiary-fixed-variant":"#5b21b6","secondary-fixed":"#d8dae6","surface-container-low":"#e5e7ed","outline":"#8a8c9a","on-primary-fixed":"#1e1b4b","surface-variant":"#dcdee4","on-primary-container":"#e0e2ff","background":"#e8eaf0","error-container":"#fee2e2","secondary-container":"#d8dae6"},"borderRadius":{"DEFAULT":"0.5rem","lg":"1rem","xl":"1.5rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["Plus Jakarta Sans"],"display":["Plus Jakarta Sans"],"body":["Plus Jakarta Sans"],"label":["Plus Jakarta Sans"]},"fontSize":{}}}}</script></head><body class="bg-surface font-body text-on-surface min-h-screen"><aside class="fixed left-0 top-0 h-full w-72 bg-surface z-50 flex flex-col justify-between py-6 px-5 neo-raised border-r border-transparent"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-3 py-2"><div class="w-11 h-11 rounded-xl bg-surface neo-raised flex items-center justify-center text-primary"><span class="material-symbols-outlined text-2xl">sprint</span></div><div><div class="font-headline font-bold text-base tracking-tight text-on-surface flex items-center gap-1.5">CourseDZ<span class="text-[11px] font-semibold tracking-wide uppercase px-2 py-0.5 rounded-full bg-primary/10 text-primary">Org</span></div><p class="text-xs text-on-surface-variant font-medium">Backoffice Organisateur</p></div></div><nav class="flex flex-col gap-2 pt-2" data-active-classes="neo-inset text-primary font-semibold"><a class="flex items-center justify-between px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface transition-all neo-raised hover:neo-inset" data-path="vue-d-ensemble" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="text-sm font-medium">Vue d'ensemble</span></div></a><a class="flex items-center justify-between px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface transition-all neo-raised hover:neo-inset" data-path="mes-evenements" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span class="text-sm font-medium">Mes Événements</span></div></a><a class="flex items-center justify-between px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface transition-all neo-raised hover:neo-inset" data-path="inscriptions-dossiers" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">badge</span><span class="text-sm font-medium">Inscriptions &amp; Dossiers</span></div><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-tertiary-container text-on-tertiary-container neo-inset">1,420</span></a><a class="flex items-center justify-between px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface transition-all neo-raised hover:neo-inset" data-path="jour-j-retrait" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">check_circle</span><span class="text-sm font-medium">Jour J &amp; Retrait</span></div></a><a class="flex items-center justify-between px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface transition-all neo-raised hover:neo-inset" data-path="resultats-import" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">timer</span><span class="text-sm font-medium">Résultats &amp; Import</span></div></a><a class="flex items-center justify-between px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface transition-all neo-raised hover:neo-inset" data-path="finances-payout" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span class="text-sm font-medium">Finances &amp; Payout</span></div></a><a class="flex items-center justify-between px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface transition-all neo-raised hover:neo-inset" data-path="parametres" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">settings</span><span class="text-sm font-medium">Paramètres</span></div></a></nav></div><div class="p-4 rounded-xl bg-surface neo-inset flex flex-col gap-2"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span><span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface">Système Actif</span></div><p class="text-xs text-on-surface-variant leading-relaxed">Passerelle SATIM BaridiMob connectée sans latence.</p></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl z-40 px-8 flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-3 text-sm"><div class="w-8 h-8 rounded-lg bg-surface neo-raised flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">home</span></div><span class="text-outline">/</span><span class="text-on-surface-variant font-medium">CourseDZ Backoffice</span><span class="text-outline">/</span><span class="text-on-surface font-semibold capitalize" id="breadcrumb-current">Espace Événements</span></div><div class="flex items-center gap-4"><div class="hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface neo-inset text-xs"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span class="font-medium text-on-surface">Serveur DZ-Centre</span><span class="text-outline">|</span><span class="text-on-surface-variant font-medium">SATIM BaridiMob Opérationnel</span></div><button aria-label="Notifications" class="w-10 h-10 rounded-xl bg-surface neo-raised flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-all active:neo-inset relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary"></span></button><div class="h-8 w-px bg-outline-variant/60 mx-1"></div><div class="flex items-center gap-3 pl-1"><div class="text-right hidden sm:block"><div class="text-sm font-semibold text-on-surface leading-tight">Rachid B.</div><div class="text-xs text-on-surface-variant leading-tight">Directeur de Course</div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 px-8 py-8 flex-1 bg-surface"><div class="flex flex-col w-full pb-16 space-y-8">
+<!-- En-tête & Sélecteur d'Épreuve -->
+<section class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<div class="space-y-1">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full neo-inset text-xs text-primary font-medium">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+        Chronométrage &amp; Homologation FAA
+      </div>
+<h1 class="text-2xl lg:text-3xl font-headline font-bold text-on-surface tracking-tight">
+        Importation &amp; Publication des Résultats
+      </h1>
+<p class="text-sm text-on-surface-variant max-w-2xl leading-relaxed">
+        Synchronisez les chronos officiels issus de vos boîtiers de tapis RFID (DAG System, Chrono DZ, Chronelec, Matsport) et publiez instantanément les classements officiels.
+      </p>
+</div>
+<!-- Sélecteurs Événement & Format -->
+<div class="flex flex-wrap items-center gap-3">
+<div class="relative min-w-[240px]">
+<div class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-surface neo-raised cursor-pointer hover:neo-inset transition-all">
+<span class="material-symbols-outlined text-primary text-[20px]">emoji_events</span>
+<div class="flex flex-col text-left">
+<span class="text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">Événement Actif</span>
+<span class="text-xs font-semibold text-on-surface truncate">Semi-Marathon des Zianides 2026</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px] ml-auto">expand_more</span>
+</div>
+</div>
+<div class="relative min-w-[180px]">
+<div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface neo-inset cursor-pointer">
+<span class="material-symbols-outlined text-tertiary text-[20px]">directions_run</span>
+<div class="flex flex-col text-left">
+<span class="text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">Format d'Épreuve</span>
+<span class="text-xs font-semibold text-primary truncate">Semi 21.1 km (Principal)</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px] ml-auto">arrow_drop_down</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Stepper de Progression en 3 Étapes -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Étape 1 -->
+<div class="p-4 rounded-xl bg-surface neo-raised flex items-center gap-4 transition-all">
+<div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-semibold neo-inset">
+<span class="material-symbols-outlined text-[22px]">check</span>
+</div>
+<div>
+<div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Étape 1 • Validée</div>
+<div class="text-sm font-semibold text-on-surface">Fichier Source Détecté</div>
+<div class="text-xs text-on-surface-variant">CSV/Excel décodé sans erreur</div>
+</div>
+</div>
+<!-- Étape 2 -->
+<div class="p-4 rounded-xl bg-surface neo-inset flex items-center gap-4 transition-all">
+<div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center font-bold text-sm shadow-md">
+        2
+      </div>
+<div>
+<div class="text-[11px] font-bold uppercase tracking-wider text-primary">Étape 2 • En cours</div>
+<div class="text-sm font-semibold text-on-surface">Correspondance des Colonnes</div>
+<div class="text-xs text-on-surface-variant">8 variables reconnues automatiquement</div>
+</div>
+</div>
+<!-- Étape 3 -->
+<div class="p-4 rounded-xl bg-surface neo-raised opacity-75 flex items-center gap-4 transition-all">
+<div class="w-10 h-10 rounded-xl bg-surface neo-inset text-on-surface-variant flex items-center justify-center font-semibold text-sm">
+        3
+      </div>
+<div>
+<div class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Étape 3 • En attente</div>
+<div class="text-sm font-semibold text-on-surface">Contrôle &amp; Diffusion Live</div>
+<div class="text-xs text-on-surface-variant">Publication et diplômes dématérialisés</div>
+</div>
+</div>
+</section>
+<!-- Zone Fichier Détecté & Source -->
+<section class="p-6 rounded-2xl bg-surface neo-raised flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-5 w-full md:w-auto">
+<div class="w-16 h-16 rounded-2xl bg-surface neo-inset flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-3xl">description</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="text-base font-semibold text-on-surface">resultats_semi_zianides_final_v1.csv</span>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary uppercase">Prêt</span>
+</div>
+<div class="flex items-center flex-wrap gap-x-4 gap-y-1 text-xs text-on-surface-variant font-medium">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">data_array</span> 1 392 lignes athlètes</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">hard_drive</span> 340 Ko (Encodage UTF-8)</span>
+<span class="flex items-center gap-1 text-emerald-600"><span class="material-symbols-outlined text-[14px]">verified</span> Séparateur point-virgule (;)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto justify-end">
+<button class="px-4 py-2.5 rounded-xl bg-surface neo-raised hover:neo-inset transition-all text-xs font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">download</span>
+        Modèle de fichier CSV type
+      </button>
+<button class="px-4 py-2.5 rounded-xl bg-surface neo-raised hover:neo-inset transition-all text-xs font-semibold text-on-surface-variant hover:text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">cached</span>
+        Remplacer le fichier
+      </button>
+</div>
+</section>
+<!-- Mappage Intelligent des Colonnes -->
+<section class="p-6 rounded-2xl bg-surface neo-raised space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h2 class="text-lg font-headline font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">tune</span>
+          Correspondance Intelligente des Colonnes (Chrono DZ Mapping)
+        </h2>
+<p class="text-xs text-on-surface-variant mt-0.5">
+          Notre algorithme a détecté et apparié 100% des colonnes nécessaires. Vous pouvez réajuster les liaisons si nécessaire.
+        </p>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs text-on-surface-variant font-medium">Préréglage :</span>
+<span class="px-3 py-1 rounded-xl bg-surface neo-inset text-xs font-semibold text-primary">Chrono DZ / DAG System</span>
+</div>
+</div>
+<!-- Tableau de Correspondance -->
+<div class="overflow-x-auto rounded-xl bg-surface neo-inset p-3">
+<table class="w-full text-left text-xs border-separate border-spacing-y-2">
+<thead>
+<tr class="text-on-surface-variant uppercase text-[10px] tracking-wider font-bold">
+<th class="px-4 py-2">Champ Requis CourseDZ</th>
+<th class="px-4 py-2">Colonne du Fichier Détectée</th>
+<th class="px-4 py-2 hidden md:table-cell">Aperçu Ligne 1</th>
+<th class="px-4 py-2 text-right">Statut IA</th>
+</tr>
+</thead>
+<tbody class="text-on-surface font-medium">
+<!-- Ligne 1 -->
+<tr class="bg-surface rounded-xl neo-raised">
+<td class="px-4 py-3 rounded-l-xl font-semibold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+              N° de Dossard (Bib)
+            </td>
+<td class="px-4 py-3">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface neo-inset font-mono text-primary font-medium">
+                dossard_num
+                <span class="material-symbols-outlined text-outline text-[16px]">sync_alt</span>
+</div>
+</td>
+<td class="px-4 py-3 hidden md:table-cell font-mono text-on-surface-variant">"1024"</td>
+<td class="px-4 py-3 rounded-r-xl text-right">
+<span class="inline-flex items-center gap-1 text-emerald-600 font-semibold text-[11px] bg-emerald-500/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> 100% Match
+              </span>
+</td>
+</tr>
+<!-- Ligne 2 -->
+<tr class="bg-surface rounded-xl neo-raised">
+<td class="px-4 py-3 rounded-l-xl font-semibold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+              Nom &amp; Prénom Athlète
+            </td>
+<td class="px-4 py-3">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface neo-inset font-mono text-primary font-medium">
+                nom_athlete
+                <span class="material-symbols-outlined text-outline text-[16px]">sync_alt</span>
+</div>
+</td>
+<td class="px-4 py-3 hidden md:table-cell text-on-surface-variant">"Amine Mebarki"</td>
+<td class="px-4 py-3 rounded-r-xl text-right">
+<span class="inline-flex items-center gap-1 text-emerald-600 font-semibold text-[11px] bg-emerald-500/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> 100% Match
+              </span>
+</td>
+</tr>
+<!-- Ligne 3 -->
+<tr class="bg-surface rounded-xl neo-raised">
+<td class="px-4 py-3 rounded-l-xl font-semibold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+              Temps Net (Puce à Puce)
+            </td>
+<td class="px-4 py-3">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface neo-inset font-mono text-primary font-medium">
+                temps_net
+                <span class="material-symbols-outlined text-outline text-[16px]">sync_alt</span>
+</div>
+</td>
+<td class="px-4 py-3 hidden md:table-cell font-mono text-on-surface-variant">"01:14:22"</td>
+<td class="px-4 py-3 rounded-r-xl text-right">
+<span class="inline-flex items-center gap-1 text-emerald-600 font-semibold text-[11px] bg-emerald-500/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Format HH:MM:SS
+              </span>
+</td>
+</tr>
+<!-- Ligne 4 -->
+<tr class="bg-surface rounded-xl neo-raised">
+<td class="px-4 py-3 rounded-l-xl font-semibold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+              Temps Brut / Officiel (Gun)
+            </td>
+<td class="px-4 py-3">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface neo-inset font-mono text-primary font-medium">
+                temps_officiel
+                <span class="material-symbols-outlined text-outline text-[16px]">sync_alt</span>
+</div>
+</td>
+<td class="px-4 py-3 hidden md:table-cell font-mono text-on-surface-variant">"01:14:28"</td>
+<td class="px-4 py-3 rounded-r-xl text-right">
+<span class="inline-flex items-center gap-1 text-emerald-600 font-semibold text-[11px] bg-emerald-500/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Format HH:MM:SS
+              </span>
+</td>
+</tr>
+<!-- Ligne 5 -->
+<tr class="bg-surface rounded-xl neo-raised">
+<td class="px-4 py-3 rounded-l-xl font-semibold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+              Classement Général (Scratch)
+            </td>
+<td class="px-4 py-3">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface neo-inset font-mono text-primary font-medium">
+                rang_general
+                <span class="material-symbols-outlined text-outline text-[16px]">sync_alt</span>
+</div>
+</td>
+<td class="px-4 py-3 hidden md:table-cell font-mono text-on-surface-variant">"12"</td>
+<td class="px-4 py-3 rounded-r-xl text-right">
+<span class="inline-flex items-center gap-1 text-emerald-600 font-semibold text-[11px] bg-emerald-500/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Entier Strict
+              </span>
+</td>
+</tr>
+<!-- Ligne 6 -->
+<tr class="bg-surface rounded-xl neo-raised">
+<td class="px-4 py-3 rounded-l-xl font-semibold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+              Classement Catégorie
+            </td>
+<td class="px-4 py-3">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface neo-inset font-mono text-primary font-medium">
+                rang_cat
+                <span class="material-symbols-outlined text-outline text-[16px]">sync_alt</span>
+</div>
+</td>
+<td class="px-4 py-3 hidden md:table-cell text-on-surface-variant">"3 (Senior H)"</td>
+<td class="px-4 py-3 rounded-r-xl text-right">
+<span class="inline-flex items-center gap-1 text-emerald-600 font-semibold text-[11px] bg-emerald-500/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Reformaté auto
+              </span>
+</td>
+</tr>
+<!-- Ligne 7 (Optionnel) -->
+<tr class="bg-surface rounded-xl neo-raised opacity-90">
+<td class="px-4 py-3 rounded-l-xl font-semibold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+              Split KM 10 (Intermédiaire)
+            </td>
+<td class="px-4 py-3">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface neo-inset font-mono text-on-surface font-medium">
+                split_10k
+                <span class="material-symbols-outlined text-outline text-[16px]">sync_alt</span>
+</div>
+</td>
+<td class="px-4 py-3 hidden md:table-cell font-mono text-on-surface-variant">"00:35:10"</td>
+<td class="px-4 py-3 rounded-r-xl text-right">
+<span class="inline-flex items-center gap-1 text-tertiary font-semibold text-[11px] bg-tertiary/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">info</span> Optionnel
+              </span>
+</td>
+</tr>
+<!-- Ligne 8 -->
+<tr class="bg-surface rounded-xl neo-raised">
+<td class="px-4 py-3 rounded-l-xl font-semibold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+              Statut d'Arrivée
+            </td>
+<td class="px-4 py-3">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface neo-inset font-mono text-primary font-medium">
+                statut
+                <span class="material-symbols-outlined text-outline text-[16px]">sync_alt</span>
+</div>
+</td>
+<td class="px-4 py-3 hidden md:table-cell text-on-surface-variant font-semibold">"FINISHER"</td>
+<td class="px-4 py-3 rounded-r-xl text-right">
+<span class="inline-flex items-center gap-1 text-emerald-600 font-semibold text-[11px] bg-emerald-500/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> FIN / DNF / DSQ
+              </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Rapport d'Audit & Contrôle de Cohérence -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-headline font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">analytics</span>
+        Audit d'Intégrité &amp; Concordance CourseDZ
+      </h2>
+<span class="text-xs text-on-surface-variant">Dernier scan : il y a 2 minutes</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Indicateur 1 -->
+<div class="p-5 rounded-2xl bg-surface neo-raised flex flex-col justify-between space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Coureurs Appariés</span>
+<div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center neo-inset">
+<span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+</div>
+</div>
+<div>
+<div class="text-2xl font-headline font-bold text-on-surface">1 385 <span class="text-xs text-emerald-600 font-semibold">/ 1 392</span></div>
+<div class="text-xs text-on-surface-variant mt-0.5">Taux de conciliation : 99.5%</div>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface neo-inset overflow-hidden">
+<div class="h-full bg-emerald-500 rounded-full" style="width: 99.5%;"></div>
+</div>
+</div>
+<!-- Indicateur 2 (Alerte douce) -->
+<div class="p-5 rounded-2xl bg-surface neo-raised flex flex-col justify-between space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Écarts Détectés</span>
+<div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center neo-inset">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</div>
+</div>
+<div>
+<div class="text-2xl font-headline font-bold text-on-surface">7 <span class="text-xs text-amber-600 font-medium">dossards inconnus</span></div>
+<div class="text-xs text-on-surface-variant mt-0.5">Non enregistrés sur CourseDZ</div>
+</div>
+<button class="text-xs font-semibold text-primary hover:underline text-left flex items-center gap-1">
+          Résoudre les 7 cas <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<!-- Indicateur 3 -->
+<div class="p-5 rounded-2xl bg-surface neo-raised flex flex-col justify-between space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Doublons Chrono</span>
+<div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center neo-inset">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+</div>
+<div>
+<div class="text-2xl font-headline font-bold text-on-surface">0 <span class="text-xs text-emerald-600 font-medium">conflit</span></div>
+<div class="text-xs text-on-surface-variant mt-0.5">Aucun passage double détecté</div>
+</div>
+<div class="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> Données puces saines
+        </div>
+</div>
+<!-- Indicateur 4 -->
+<div class="p-5 rounded-2xl bg-surface neo-raised flex flex-col justify-between space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Barrière Horaire</span>
+<div class="w-8 h-8 rounded-lg bg-surface neo-inset text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+</div>
+</div>
+<div>
+<div class="text-2xl font-headline font-bold text-on-surface">03h00 <span class="text-xs text-on-surface-variant">max</span></div>
+<div class="text-xs text-on-surface-variant mt-0.5">Dernier rentré : 02:48:19</div>
+</div>
+<div class="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> 100% dans les délais
+        </div>
+</div>
+</div>
+</section>
+<!-- Options de Déploiement & Publication -->
+<section class="p-6 rounded-2xl bg-surface neo-raised space-y-6">
+<div class="flex flex-col space-y-1">
+<h2 class="text-lg font-headline font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">share</span>
+        Actions de Déploiement &amp; Options Immédiates
+      </h2>
+<p class="text-xs text-on-surface-variant">
+        Configurez l'expérience post-course des participants lors de la bascule en direct.
+      </p>
+</div>
+<!-- Toggle Controls -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Option 1 -->
+<label class="p-4 rounded-xl bg-surface neo-inset cursor-pointer flex items-start gap-3.5 select-none">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-on-surface">Génération automatique du Diplôme Finisher</span>
+<span class="text-xs text-on-surface-variant leading-relaxed">
+            Chaque athlète pourra télécharger son diplôme officiel CourseDZ certifié avec nom, chrono net, rang et signatures de la ligue d'athlétisme.
+          </span>
+</div>
+</label>
+<!-- Option 2 -->
+<label class="p-4 rounded-xl bg-surface neo-inset cursor-pointer flex items-start gap-3.5 select-none">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-on-surface">Diffusion Notification SMS &amp; Email Algérie Télécom / Ooredoo / Djezzy</span>
+<span class="text-xs text-on-surface-variant leading-relaxed">
+            Envoi d'un SMS instantané avec le chrono officiel et le lien personnalisé pour consulter la vidéo d'arrivée et les photos.
+          </span>
+</div>
+</label>
+</div>
+<!-- Barre d'Actions de Fin -->
+<div class="flex flex-col sm:flex-row items-center justify-between pt-4 gap-4">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-tertiary">lock</span>
+        Publication certifiée conforme aux règles techniques d'arbitrage FAA.
+      </div>
+<div class="flex items-center gap-3 w-full sm:w-auto">
+<button class="w-full sm:w-auto px-5 py-3 rounded-xl bg-surface neo-raised hover:neo-inset transition-all text-xs font-semibold text-on-surface">
+          Enregistrer en brouillon sans publier
+        </button>
+<button class="w-full sm:w-auto px-6 py-3 rounded-xl bg-primary text-on-primary font-semibold text-xs tracking-wide uppercase flex items-center justify-center gap-2 shadow-lg hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+          Publier les Résultats Officiels en Direct
+        </button>
+</div>
+</div>
+</section>
+</div></main></div><script src="nav.js"></script></body></html>

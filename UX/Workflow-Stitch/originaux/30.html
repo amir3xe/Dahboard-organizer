@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>CourseDZ — Espace Organisateur</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; } .neo-raised { box-shadow: 6px 6px 14px rgba(0,0,0,0.06), -6px -6px 14px rgba(255,255,255,0.7); } .neo-raised-sm { box-shadow: 3px 3px 8px rgba(0,0,0,0.05), -3px -3px 8px rgba(255,255,255,0.8); } .neo-inset { box-shadow: inset 3px 3px 6px rgba(0,0,0,0.06), inset -3px -3px 6px rgba(255,255,255,0.7); }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed": "#2e1065", "on-tertiary-container": "#3b1f63", "on-error": "#ffffff", "inverse-on-surface": "#e8eaf0", "on-surface": "#2e3040", "tertiary-fixed-dim": "#c4b5fd", "surface-container-lowest": "#f0f2f8", "on-secondary-container": "#585a68", "tertiary": "#7c3aed", "outline": "#8a8c9a", "on-primary-fixed": "#1e1b4b", "on-secondary-fixed": "#1a1b26", "error": "#dc2626", "on-tertiary-fixed-variant": "#5b21b6", "on-tertiary": "#ffffff", "primary-fixed": "#e0e2ff", "surface-dim": "#d4d6dc", "tertiary-container": "#a78bfa", "surface-variant": "#dcdee4", "on-error-container": "#991b1b", "surface-container-high": "#dcdee4", "on-primary-fixed-variant": "#4338ca", "error-container": "#fee2e2", "surface-bright": "#edeef4", "secondary-container": "#d8dae6", "secondary-fixed": "#d8dae6", "primary-container": "#818cf8", "on-primary": "#ffffff", "secondary": "#6c6e7e", "primary": "#6366f1", "inverse-primary": "#a5b4fc", "primary-fixed-dim": "#a5b4fc", "surface-container": "#e2e4ea", "surface-container-highest": "#d6d8de", "background": "#e8eaf0", "outline-variant": "#d0d2dc", "secondary-fixed-dim": "#b8baca", "surface": "#e8eaf0", "inverse-surface": "#2e3040", "on-surface-variant": "#585a68", "on-secondary": "#ffffff", "tertiary-fixed": "#ede9fe", "on-background": "#2e3040", "on-secondary-fixed-variant": "#404252", "surface-container-low": "#e5e7ed", "on-primary-container": "#e0e2ff", "surface-tint": "#6366f1" }, "borderRadius": { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "body": ["Plus Jakarta Sans"], "label": ["Plus Jakarta Sans"] }, "fontSize": {} } } }</script></head><body class="bg-surface font-body text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between"><a class="flex items-center gap-3 group" data-path="pourquoi-coursedz" href="#"><div class="w-11 h-11 rounded-xl bg-surface neo-raised flex items-center justify-center text-primary transition-transform duration-200 group-hover:scale-[0.98]"><span class="material-symbols-outlined text-[24px]">timer</span></div><div class="flex flex-col"><span class="font-headline font-bold text-lg tracking-tight text-on-surface leading-tight">Course<span class="text-primary">DZ</span></span><span class="text-[10px] uppercase font-semibold tracking-wider text-on-surface-variant leading-none">Course Algérie</span></div></a><nav class="hidden lg:flex items-center gap-2" data-active-classes="text-primary font-semibold neo-inset px-4 py-2 rounded-xl"><a class="text-sm px-3 py-2 rounded-xl text-on-surface-variant hover:text-on-surface transition-all" data-path="pourquoi-coursedz" href="#">Pourquoi CourseDZ</a><a class="text-sm px-3 py-2 rounded-xl text-on-surface-variant hover:text-on-surface transition-all" data-path="comment-ca-marche" href="#">Comment ça marche</a><a class="text-sm px-3 py-2 rounded-xl text-on-surface-variant hover:text-on-surface transition-all" data-path="tarifs-et-simulateur" href="#">Tarifs &amp; Simulateur</a><a class="text-sm px-3 py-2 rounded-xl text-on-surface-variant hover:text-on-surface transition-all" data-path="faq-organisateurs" href="#">FAQ</a></nav><div class="flex items-center gap-3"><a class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl bg-surface neo-raised-sm text-sm font-semibold text-on-surface-variant hover:text-on-surface transition-all active:scale-[0.98]" data-path="connexion-organisateur" href="#">Connexion Organisateur</a><a class="inline-flex items-center px-5 py-2.5 rounded-xl bg-surface neo-raised text-sm font-semibold text-primary hover:text-tertiary transition-all active:scale-[0.98]" data-path="devenir-organisateur" href="#"><span class="material-symbols-outlined mr-1.5 text-[18px]">add_circle</span>Devenir organisateur</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- Subtle ambient decorative glow -->
+<div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+<!-- SECTION 1: HEADER & PHILOSOPHY -->
+<header class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 relative"><div class="absolute -top-10 left-1/2 -translate-x-1/2 w-full max-w-4xl h-72 pointer-events-none -z-10 overflow-hidden rounded-3xl opacity-35 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDRGaJiqmMxUE7BTYq48PLeNvm2cwZlHeQBXVv9pfqb3uCJHszkuTT46gK4MW-Dox8_6jTxF-Ok_cDOQlJGKnc59YxvLzJHE-_RmoE0mN1wkzv_EqDkA6pBaJQ7GnfmO_TVYsZVQLb-h1vLTzCyXD-oHbzpKDwcYFS5yKIfLPH6iUH7NmgKEKDMMEmXtx7gEeiVZKOvWwoeDvPzUUWYIPwUb_OwqKIrjL9D6ZvPP9s" alt="CourseDZ 3D ribbons background" class="w-full h-full object-cover object-center filter saturate-125"></div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface neo-inset mb-4">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Conformité Monétique &amp; Reversements CCP</span>
+</div>
+<h1 class="text-3xl sm:text-4xl lg:text-5xl font-headline font-bold text-on-surface tracking-tight leading-tight mb-4">
+        Tarification transparente. <span class="text-primary">Zéro frais cachés.</span>
+</h1>
+<p class="text-base sm:text-lg text-on-surface-variant leading-relaxed mb-8">
+        Choisissez votre formule et estimez exactement vos recettes nettes reversées directement sur votre compte CCP ou bancaire algérien.
+      </p>
+<!-- Billing Cycle Toggle (Silk style) -->
+<div class="inline-flex items-center p-1.5 rounded-xl bg-surface neo-inset">
+<button class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 bg-surface neo-raised text-primary cursor-pointer" id="toggle-edition" type="button">
+          Par édition (ponctuel)
+        </button>
+<button class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-on-surface-variant hover:text-on-surface flex items-center gap-2 cursor-pointer" id="toggle-annual" type="button">
+          Abonnement annuel
+          <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-surface neo-raised text-primary">-20%</span>
+</button>
+</div>
+</header>
+<!-- SECTION 2: FORMULES D'ABONNEMENT (Silk Cards) -->
+<section aria-label="Formules d'abonnement" class="mb-16">
+<div class="relative w-full"><div class="flex items-center justify-between mb-4 px-2"><div class="flex items-center gap-2"><span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">view_carousel</span> Formules à la carte ou annuelles</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-surface neo-inset text-primary font-semibold hidden sm:inline-block">4 formules modulaires</span></div><div class="flex items-center gap-3"><div class="hidden sm:flex items-center gap-1.5 p-1 rounded-full bg-surface neo-inset"><button type="button" onclick="document.getElementById('plans-carousel').scrollBy({left: -340, behavior: 'smooth'})" class="w-8 h-8 rounded-full bg-surface neo-raised flex items-center justify-center text-on-surface-variant hover:text-primary active:neo-inset transition-all cursor-pointer" aria-label="Formule précédente"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button><button type="button" onclick="document.getElementById('plans-carousel').scrollBy({left: 340, behavior: 'smooth'})" class="w-8 h-8 rounded-full bg-surface neo-raised flex items-center justify-center text-on-surface-variant hover:text-primary active:neo-inset transition-all cursor-pointer" aria-label="Formule suivante"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button></div></div></div><div id="plans-carousel" class="overflow-x-auto flex gap-6 pb-6 pt-3 px-2 [scroll-behavior:smooth] [scrollbar-width:none] [-ms-overflow-style:none] snap-x snap-mandatory"><div class="plan-card snap-center shrink-0 w-[300px] sm:w-[320px] lg:w-[335px] cursor-pointer rounded-xl bg-surface neo-raised p-6 flex flex-col justify-between transition-all duration-200 hover:scale-[1.01] relative" id="card-plan-club" onclick="selectPlan('club')" style="box-shadow: rgba(99, 102, 241, 0.06) 8px 12px 28px, rgba(0, 0, 0, 0.05) 4px 6px 14px, rgba(255, 255, 255, 0.9) 0px 1px 1px inset; border: 1px solid rgba(255, 255, 255, 0.6);"><div><div class="flex items-center justify-between mb-4"><span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">01 • Démarrage</span><div class="w-6 h-6 rounded-full bg-surface neo-inset flex items-center justify-center plan-radio-indicator"><span class="w-2.5 h-2.5 rounded-full bg-transparent"></span></div></div><h3 class="text-xl font-headline font-semibold text-on-surface mb-1.5">Club &amp; Course Locale</h3><p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Idéal pour foulées de wilaya, cross scolaires et 1 à 2 éditions annuelles conviviales.</p><div class="p-3 rounded-lg bg-surface neo-inset mb-5"><div class="flex justify-between items-center text-[11px] mb-1.5"><span class="text-on-surface-variant font-medium">Jauge coureurs</span><span class="font-bold text-on-surface">500 max</span></div><div class="h-2 w-full rounded-full bg-surface-container-high overflow-hidden p-0.5"><div class="h-full rounded-full bg-primary/70" style="width: 20%;"></div></div></div><div class="mb-5 pb-5 border-b border-outline-variant/10"><div class="flex items-baseline gap-1.5"><span class="text-3xl font-headline font-bold text-on-surface plan-price" data-annual="24 000" data-edition="0">0</span><span class="text-xs font-semibold text-on-surface-variant">DZD <span class="plan-period">/ édition</span></span></div><p class="text-[11px] text-on-surface-variant mt-1">+ 4.5% par dossard vendu</p></div><ul class="space-y-2.5 text-xs text-on-surface-variant mb-6"><li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span><span>Encaissement BaridiMob &amp; SATIM</span></li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span><span>Contrôle dossards par scan QR</span></li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span><span>Reversement garanti sous 72h</span></li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span><span>Export émargement tableur</span></li></ul></div><div class="pt-2"><button class="w-full py-2.5 rounded-lg bg-surface neo-raised-sm text-xs font-semibold text-on-surface hover:text-primary active:neo-inset transition-all" type="button">Choisir Club</button></div></div><div class="plan-card active-plan snap-center shrink-0 w-[300px] sm:w-[330px] lg:w-[345px] cursor-pointer rounded-xl bg-surface neo-raised p-6 flex flex-col justify-between transition-all duration-200 hover:scale-[1.01] relative ring-2 ring-primary/40" id="card-plan-pro" onclick="selectPlan('pro')" style="box-shadow: rgba(99, 102, 241, 0.22) 0px 18px 40px -6px, rgba(0, 0, 0, 0.06) 6px 8px 18px, rgba(255, 255, 255, 0.95) 0px 1px 2px inset; border: 1px solid rgba(99, 102, 241, 0.45);"><div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-surface neo-raised flex items-center gap-1.5 shadow-sm border border-primary/20"><span class="material-symbols-outlined text-primary text-[14px]">star</span><span class="text-[10px] font-bold uppercase tracking-wider text-primary">Recommandé ligues &amp; clubs</span></div><div><div class="flex items-center justify-between mb-4"><span class="text-xs font-semibold uppercase tracking-wider text-primary">02 • Semi-Marathon</span><div class="w-6 h-6 rounded-full bg-surface neo-inset flex items-center justify-center plan-radio-indicator"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span></div></div><h3 class="text-xl font-headline font-bold text-on-surface mb-1.5">Pro &amp; Semi-Marathon</h3><p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Pour semi-marathons, trails régionaux et 10k avec émargement multi-sas simultané.</p><div class="p-3 rounded-lg bg-surface neo-inset mb-5"><div class="flex justify-between items-center text-[11px] mb-1.5"><span class="text-primary font-semibold">Jauge coureurs</span><span class="font-bold text-primary">2 500 coureurs</span></div><div class="h-2 w-full rounded-full bg-surface-container-high overflow-hidden p-0.5"><div class="h-full rounded-full bg-primary" style="width: 65%;"></div></div></div><div class="mb-5 pb-5 border-b border-outline-variant/10"><div class="flex items-baseline gap-1.5"><span class="text-3xl font-headline font-bold text-primary plan-price" data-annual="45 000" data-edition="18 000">18 000</span><span class="text-xs font-semibold text-on-surface-variant">DZD <span class="plan-period">/ édition</span></span></div><p class="text-[11px] text-on-surface-variant mt-1">+ 3.2% par dossard vendu</p></div><ul class="space-y-2.5 text-xs text-on-surface-variant mb-6"><li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span><span>Vérification OCR certificats médicaux</span></li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span><span>5 postes émargement hors-ligne synchronisés</span></li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span><span>Envoi SMS convocations &amp; sas de départ</span></li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span><span>Export compatible GM &amp; RaceResult</span></li></ul></div><div class="pt-2"><button class="w-full py-2.5 rounded-lg bg-surface neo-inset text-xs font-bold text-primary transition-all" type="button">Formule Sélectionnée</button></div></div><div class="plan-card snap-center shrink-0 w-[300px] sm:w-[320px] lg:w-[335px] cursor-pointer rounded-xl bg-surface neo-raised p-6 flex flex-col justify-between transition-all duration-200 hover:scale-[1.01] relative" id="card-plan-elite" onclick="selectPlan('elite')" style="box-shadow: rgba(99, 102, 241, 0.06) 8px 12px 28px, rgba(0, 0, 0, 0.05) 4px 6px 14px, rgba(255, 255, 255, 0.9) 0px 1px 1px inset; border: 1px solid rgba(255, 255, 255, 0.6);"><div><div class="flex items-center justify-between mb-4"><span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">03 • Grande Envergure</span><div class="w-6 h-6 rounded-full bg-surface neo-inset flex items-center justify-center plan-radio-indicator"><span class="w-2.5 h-2.5 rounded-full bg-transparent"></span></div></div><h3 class="text-xl font-headline font-semibold text-on-surface mb-1.5">Élite &amp; Grands Marathons</h3><p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Pour marathons métropolitains, circuits nationaux et épreuves d'affluence majeure.</p><div class="p-3 rounded-lg bg-surface neo-inset mb-5"><div class="flex justify-between items-center text-[11px] mb-1.5"><span class="text-on-surface-variant font-medium">Jauge coureurs</span><span class="font-bold text-on-surface">Illimité (+5 000)</span></div><div class="h-2 w-full rounded-full bg-surface-container-high overflow-hidden p-0.5"><div class="h-full rounded-full bg-primary" style="width: 100%;"></div></div></div><div class="mb-5 pb-5 border-b border-outline-variant/10"><div class="flex items-baseline gap-1.5"><span class="text-3xl font-headline font-bold text-on-surface plan-price" data-annual="98 000" data-edition="42 000">42 000</span><span class="text-xs font-semibold text-on-surface-variant">DZD <span class="plan-period">/ édition</span></span></div><p class="text-[11px] text-on-surface-variant mt-1">+ 2.2% par dossard vendu</p></div><ul class="space-y-2.5 text-xs text-on-surface-variant mb-6"><li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span><span>API Chronométrage RFID en direct</span></li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span><span>Conseiller technique dédié sur le terrain</span></li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span><span>Génération automatisée des attestations HD</span></li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[16px]">check_circle</span><span>Postes d'émargement illimités</span></li></ul></div><div class="pt-2"><button class="w-full py-2.5 rounded-lg bg-surface neo-raised-sm text-xs font-semibold text-on-surface hover:text-primary active:neo-inset transition-all" type="button">Choisir Élite</button></div></div><div class="snap-center shrink-0 w-[290px] sm:w-[310px] lg:w-[325px] cursor-pointer rounded-xl bg-surface neo-raised p-6 flex flex-col justify-between transition-all duration-200 hover:scale-[1.01] relative border border-dashed border-outline-variant/40" style="box-shadow: rgba(0, 0, 0, 0.04) 6px 8px 18px, rgba(255, 255, 255, 0.8) 0px 1px 1px inset;"><div><div class="flex items-center justify-between mb-4"><span class="text-xs font-semibold uppercase tracking-wider text-tertiary">04 • Sur Mesure</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-surface neo-inset font-bold text-tertiary">Fédérations</span></div><h3 class="text-xl font-headline font-semibold text-on-surface mb-1.5">Ligue &amp; Fédération</h3><p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Pour calendriers complets de ligue, championnats nationaux multi-étapes et championnats scolaires.</p><div class="p-3 rounded-lg bg-surface neo-inset mb-5"><div class="flex justify-between items-center text-[11px] mb-1.5"><span class="text-tertiary font-medium">Capacité &amp; Épreuves</span><span class="font-bold text-tertiary">Multi-wilayas</span></div><div class="h-2 w-full rounded-full bg-surface-container-high overflow-hidden p-0.5"><div class="h-full rounded-full bg-tertiary" style="width: 100%;"></div></div></div><div class="mb-5 pb-5 border-b border-outline-variant/10"><div class="flex items-baseline gap-1.5"><span class="text-2xl font-headline font-bold text-on-surface">Convention</span><span class="text-xs font-semibold text-on-surface-variant">annuelle</span></div><p class="text-[11px] text-on-surface-variant mt-1">Tarifs dégressifs &amp; audit personnalisé</p></div><ul class="space-y-2.5 text-xs text-on-surface-variant mb-6"><li class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary text-[16px]">domain</span><span>Contrat cadre multi-clubs affiliés</span></li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary text-[16px]">integration_instructions</span><span>Interconnexion base licences sportives</span></li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary text-[16px]">receipt_long</span><span>Facturation centralisée &amp; mandat public</span></li><li class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary text-[16px]">support</span><span>Astreinte dédiée 24/7 durant les courses</span></li></ul></div><div class="pt-2"><a href="mailto:organisateurs@coursedz.com?subject=Demande%20Convention%20Federation" class="w-full block text-center py-2.5 rounded-lg bg-surface neo-raised-sm text-xs font-semibold text-tertiary hover:neo-inset transition-all">Demander un devis ligue</a></div></div></div><div class="flex items-center justify-center gap-2 pt-2"><button type="button" onclick="document.getElementById('card-plan-club').scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'})" class="h-2 w-6 rounded-full bg-primary/30 hover:bg-primary transition-all cursor-pointer" aria-label="Aller à la formule Club"></button><button type="button" onclick="document.getElementById('card-plan-pro').scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'})" class="h-2 w-8 rounded-full bg-primary transition-all cursor-pointer" aria-label="Aller à la formule Pro"></button><button type="button" onclick="document.getElementById('card-plan-elite').scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'})" class="h-2 w-6 rounded-full bg-primary/30 hover:bg-primary transition-all cursor-pointer" aria-label="Aller à la formule Elite"></button></div></div>
+</section>
+<!-- SECTION 3: SIMULATEUR DYNAMIQUE (Core UX Component) -->
+<section class="mb-16">
+<div class="rounded-xl bg-surface neo-raised p-6 sm:p-8 lg:p-10" style="box-shadow: rgba(99, 102, 241, 0.08) 12px 18px 40px, rgba(0, 0, 0, 0.05) 4px 8px 20px, rgba(255, 255, 255, 0.95) 0px 1px 2px inset; border: 1px solid rgba(255, 255, 255, 0.7); position: relative; overflow: hidden;"><div class="absolute inset-0 pointer-events-none -z-0 opacity-40 overflow-hidden"><svg class="w-full h-full min-h-[460px] preserve-3d" viewBox="0 0 1100 520" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M-20 280 C 180 320, 260 160, 480 230 C 680 290, 740 180, 1120 210" stroke="url(#flowGrad1)" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"></path><path d="M-40 330 C 160 370, 310 200, 520 270 C 720 330, 790 220, 1140 250" stroke="url(#flowGrad2)" stroke-width="2" stroke-linecap="round" opacity="0.65"></path><path d="M0 380 C 220 420, 350 260, 580 320 C 780 370, 830 270, 1130 300" stroke="url(#flowGrad1)" stroke-width="1.5" stroke-linecap="round" opacity="0.4"></path><defs><linearGradient id="flowGrad1" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#818cf8" stop-opacity="0.1"></stop><stop offset="45%" stop-color="#6366f1" stop-opacity="0.6"></stop><stop offset="75%" stop-color="#7c3aed" stop-opacity="0.8"></stop><stop offset="100%" stop-color="#6366f1" stop-opacity="0.2"></stop></linearGradient><linearGradient id="flowGrad2" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.1"></stop><stop offset="50%" stop-color="#818cf8" stop-opacity="0.5"></stop><stop offset="100%" stop-color="#a78bfa" stop-opacity="0.15"></stop></linearGradient></defs></svg></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-[22px]">calculate</span>
+<h2 class="text-2xl font-headline font-bold text-on-surface">Simulateur de Recettes Nettes</h2>
+</div>
+<p class="text-xs text-on-surface-variant">Modifiez les paramètres de votre course pour calculer en direct votre versement bancaire ou CCP.</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs text-on-surface-variant font-medium">Formule active :</span>
+<span class="px-3 py-1 rounded-lg bg-surface neo-inset text-xs font-bold text-primary" id="simulator-plan-tag">Pro &amp; Semi-Marathon (3.2%)</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Controls Panel (Left: 7 cols) -->
+<div class="lg:col-span-7 space-y-7">
+<!-- Slider 1: Participants -->
+<div class="p-5 rounded-xl bg-surface neo-raised-sm">
+<div class="flex justify-between items-center mb-3">
+<label class="text-xs font-semibold uppercase tracking-wider text-on-surface flex items-center gap-2" for="input-runners">
+<span class="material-symbols-outlined text-primary text-[16px]">groups</span>
+                  Nombre de participants
+                </label>
+<div class="px-3 py-1 rounded-lg bg-surface neo-inset font-headline font-bold text-base text-primary">
+<span id="val-runners">1 500</span> coureurs
+                </div>
+</div>
+<div class="relative py-2">
+<input class="w-full h-2.5 rounded-lg bg-surface neo-inset appearance-none cursor-pointer accent-indigo-600 focus:outline-none" id="input-runners" max="5000" min="100" step="50" type="range" value="1500">
+</div>
+<div class="flex justify-between text-[11px] text-on-surface-variant font-medium mt-1">
+<button class="hover:text-primary cursor-pointer" onclick="setRunners(500)" type="button">500 min</button>
+<button class="hover:text-primary cursor-pointer font-bold text-on-surface" onclick="setRunners(1500)" type="button">1 500 (Moyenne)</button>
+<button class="hover:text-primary cursor-pointer" onclick="setRunners(3000)" type="button">3 000</button>
+<button class="hover:text-primary cursor-pointer" onclick="setRunners(5000)" type="button">5 000 max</button>
+</div>
+</div>
+<!-- Slider 2: Average Ticket Price -->
+<div class="p-5 rounded-xl bg-surface neo-raised-sm">
+<div class="flex justify-between items-center mb-3">
+<label class="text-xs font-semibold uppercase tracking-wider text-on-surface flex items-center gap-2" for="input-price">
+<span class="material-symbols-outlined text-primary text-[16px]">confirmation_number</span>
+                  Frais d'inscription par dossard
+                </label>
+<div class="px-3 py-1 rounded-lg bg-surface neo-inset font-headline font-bold text-base text-primary">
+<span id="val-price">2 500</span> DZD
+                </div>
+</div>
+<div class="relative py-2">
+<input class="w-full h-2.5 rounded-lg bg-surface neo-inset appearance-none cursor-pointer accent-indigo-600 focus:outline-none" id="input-price" max="5000" min="500" step="100" type="range" value="2500">
+</div>
+<div class="flex justify-between text-[11px] text-on-surface-variant font-medium mt-1">
+<span>500 DZD</span>
+<span class="font-bold text-on-surface">2 500 DZD (Prix moyen national)</span>
+<span>5 000 DZD</span>
+</div>
+</div>
+<!-- Segmented Payment Ratio Toggle (Online vs Cash) -->
+<div class="p-5 rounded-xl bg-surface neo-raised-sm">
+<div class="flex justify-between items-center mb-3">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[16px]">payments</span>
+                  Répartition des encaissements
+                </span>
+<span class="text-xs font-semibold text-on-surface" id="label-split">80% BaridiMob / 20% Guichet</span>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<button class="ratio-btn px-3 py-2 rounded-lg bg-surface neo-raised text-xs font-medium text-on-surface-variant hover:text-on-surface" onclick="setOnlineRatio(0.6)" type="button">
+                  60% En ligne
+                </button>
+<button class="ratio-btn ratio-btn-active px-3 py-2 rounded-lg bg-surface neo-inset text-xs font-semibold text-primary" onclick="setOnlineRatio(0.8)" type="button">
+                  80% En ligne (Standard)
+                </button>
+<button class="ratio-btn px-3 py-2 rounded-lg bg-surface neo-raised text-xs font-medium text-on-surface-variant hover:text-on-surface" onclick="setOnlineRatio(1.0)" type="button">
+                  100% 100% Digital
+                </button>
+</div>
+</div>
+</div>
+<!-- Synthetic Result Display (Right: 5 cols - Following Rule C2) -->
+<div class="lg:col-span-5 flex flex-col justify-between rounded-xl bg-surface neo-inset p-6 sm:p-7" style="box-shadow: rgba(0, 0, 0, 0.07) 3px 3px 10px inset, rgba(255, 255, 255, 0.85) -3px -3px 8px inset, rgba(99, 102, 241, 0.12) 0px 8px 24px -8px; border: 1px solid rgba(255, 255, 255, 0.5); backdrop-filter: blur(4px);">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">Versement Net Estimé</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
+<span class="material-symbols-outlined text-[14px]">account_balance</span>
+                  CCP / Compte Bancaire
+                </span>
+</div>
+<!-- Main Synthetic Net Figure (RULE C2) -->
+<div class="mb-4">
+<div class="text-3xl sm:text-4xl lg:text-5xl font-headline font-bold text-on-surface tracking-tight" id="result-net-total">3 558 000 <span class="text-xl sm:text-2xl font-normal text-on-surface-variant">DZD</span></div>
+<div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface neo-raised-sm text-xs font-semibold text-primary" id="result-per-runner-badge">
+<span class="material-symbols-outlined text-[14px]">savings</span>
+<span>Soit <strong id="result-per-runner">2 372 DZD</strong> net / coureur (<span id="result-retention">94.9%</span> conservé)</span>
+</div>
+</div>
+<!-- Inline Chart Sparkline / Visual Balance -->
+<div class="py-4 my-2">
+<div class="flex justify-between text-[11px] text-on-surface-variant mb-1.5">
+<span>Part Organisateur</span>
+<span class="font-semibold text-primary" id="chart-pct-label">94.9%</span>
+</div>
+<div class="h-3 w-full rounded-full bg-surface neo-inset p-0.5 overflow-hidden flex">
+<div class="h-full rounded-full bg-primary transition-all duration-300" id="chart-bar-net" style="width: 94.9%;"></div>
+</div>
+<div class="flex justify-between text-[10px] text-on-surface-variant mt-1.5">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span> Recette directe</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-outline"></span> Frais combinés SATIM + Plateforme</span>
+</div>
+</div>
+<!-- Primary Gross Comparison -->
+<div class="pt-3 border-t-0 space-y-2 text-xs">
+<div class="flex justify-between text-on-surface-variant">
+<span>Volume Brut Inscriptions :</span>
+<span class="font-semibold text-on-surface" id="result-gross-total">3 750 000 DZD</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Total déductions estimées :</span>
+<span class="font-semibold text-error" id="result-deductions-total">- 192 000 DZD</span>
+</div>
+</div>
+</div>
+<!-- Transparency Accordion Trigger -->
+<div class="mt-6 pt-4">
+<button class="w-full flex items-center justify-between px-4 py-2.5 rounded-lg bg-surface neo-raised text-xs font-semibold text-on-surface cursor-pointer hover:text-primary transition-all" id="btn-toggle-details" type="button">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                  Voir le détail transparent des retenues
+                </span>
+<span class="material-symbols-outlined text-[16px] transition-transform duration-200" id="accordion-arrow">expand_more</span>
+</button>
+<!-- Collapsible Breakdown Content -->
+<div class="hidden mt-3 p-4 rounded-xl bg-surface neo-raised-sm space-y-2.5 text-xs" id="details-accordion-content">
+<div class="flex justify-between items-center text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span>Commission CourseDZ</span>
+<span class="text-[10px] px-1.5 py-0.2 rounded bg-surface neo-inset font-bold text-primary" id="breakdown-coursedz-rate">3.2%</span>
+</div>
+<span class="font-medium text-on-surface" id="breakdown-coursedz-val">120 000 DZD</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span>Frais Monétique SATIM / CIB</span>
+<span class="text-[10px] px-1.5 py-0.2 rounded bg-surface neo-inset">1.8% en ligne</span>
+</div>
+<span class="font-medium text-on-surface" id="breakdown-satim-val">54 000 DZD</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Coût formule sélectionnée</span>
+<span class="font-medium text-on-surface" id="breakdown-plan-cost">18 000 DZD</span>
+</div>
+<div class="pt-2 border-t border-outline-variant/20 flex justify-between items-center text-[11px] text-primary">
+<span class="flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">task_alt</span>
+                    OCR certificats &amp; QR sécurisés
+                  </span>
+<span class="font-bold">0 DZD Inclus</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: MATRICE COMPARATIVE ÉPURÉE (Minimalist Silk Grid) -->
+<section class="mb-16">
+<div class="text-center max-w-2xl mx-auto mb-8">
+<h2 class="text-xl sm:text-2xl font-headline font-bold text-on-surface">Ce qui est inclus dans chaque pack</h2>
+<p class="text-xs text-on-surface-variant mt-1">Conçu en partenariat avec les ligues et chronométreurs algériens</p>
+</div>
+<div class="rounded-xl bg-surface neo-raised overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse text-xs">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant uppercase text-[10px] tracking-wider">
+<th class="py-4 px-6 font-bold">Fonctionnalité &amp; Outils</th>
+<th class="py-4 px-4 font-bold text-center">Club &amp; Petite Course</th>
+<th class="py-4 px-4 font-bold text-center text-primary">Pro &amp; Semi-Marathon</th>
+<th class="py-4 px-4 font-bold text-center">Élite &amp; Marathons</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10 text-on-surface">
+<tr>
+<td class="py-3.5 px-6 font-medium">Capacité maximale de participants</td>
+<td class="py-3.5 px-4 text-center text-on-surface-variant">500 coureurs</td>
+<td class="py-3.5 px-4 text-center font-semibold text-primary">2 500 coureurs</td>
+<td class="py-3.5 px-4 text-center font-bold">Illimité</td>
+</tr>
+<tr>
+<td class="py-3.5 px-6 font-medium">Paiement BaridiMob &amp; Dahabia SATIM</td>
+<td class="py-3.5 px-4 text-center text-primary"><span class="material-symbols-outlined text-[18px]">check</span></td>
+<td class="py-3.5 px-4 text-center text-primary"><span class="material-symbols-outlined text-[18px]">check</span></td>
+<td class="py-3.5 px-4 text-center text-primary"><span class="material-symbols-outlined text-[18px]">check</span></td>
+</tr>
+<tr>
+<td class="py-3.5 px-6 font-medium">Contrôle OCR des certificats médicaux FAA</td>
+<td class="py-3.5 px-4 text-center text-on-surface-variant">—</td>
+<td class="py-3.5 px-4 text-center text-primary"><span class="material-symbols-outlined text-[18px]">check</span></td>
+<td class="py-3.5 px-4 text-center text-primary"><span class="material-symbols-outlined text-[18px]">check</span></td>
+</tr>
+<tr>
+<td class="py-3.5 px-6 font-medium">Console émargement Jour-J hors-ligne</td>
+<td class="py-3.5 px-4 text-center text-on-surface-variant">1 poste mobile</td>
+<td class="py-3.5 px-4 text-center font-semibold text-primary">5 postes synchronisés</td>
+<td class="py-3.5 px-4 text-center font-bold">Postes illimités</td>
+</tr>
+<tr>
+<td class="py-3.5 px-6 font-medium">Export compatible puces &amp; puces RFID</td>
+<td class="py-3.5 px-4 text-center text-on-surface-variant">Export Excel basique</td>
+<td class="py-3.5 px-4 text-center font-semibold text-primary">Générateur compatible GM / RaceResult</td>
+<td class="py-3.5 px-4 text-center font-bold">Passerelle API Live</td>
+</tr>
+<tr>
+<td class="py-3.5 px-6 font-medium">Assistance &amp; Présence technique locale</td>
+<td class="py-3.5 px-4 text-center text-on-surface-variant">Email 48h</td>
+<td class="py-3.5 px-4 text-center font-semibold text-primary">Hotline directe 7j/7</td>
+<td class="py-3.5 px-4 text-center font-bold">Ingénieur sur site Jour J</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- SECTION 5: PERSISTENT CALL-TO-ACTION BAR (Tactile Sticky Banner) -->
+<div class="sticky bottom-4 z-40 w-full mt-8">
+<div class="rounded-xl bg-surface neo-raised p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface neo-inset flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs uppercase font-bold tracking-wider text-on-surface-variant">Votre simulation actuelle :</span>
+<span class="text-xs font-bold text-primary" id="sticky-plan-name">Pro &amp; Semi-Marathon</span>
+</div>
+<p class="text-sm font-headline font-bold text-on-surface">
+              Recette nette estimée : <span class="text-primary font-bold" id="sticky-net-value">3 558 000 DZD</span>
+</p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+<div class="text-center sm:text-right hidden xl:block">
+<p class="text-[11px] font-semibold text-on-surface">Sans engagement immédiat</p>
+<p class="text-[10px] text-on-surface-variant">Configuration gratuite de votre épreuve</p>
+</div>
+<a class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-surface neo-raised text-sm font-bold text-primary hover:scale-[0.98] active:neo-inset transition-all cursor-pointer" data-path="devenir-organisateur" href="#">
+<span class="material-symbols-outlined mr-2 text-[20px]">rocket_launch</span>
+            Créer mon compte organisateur
+          </a>
+</div>
+</div>
+<!-- Micro-Trust Assurances -->
+<div class="flex flex-wrap items-center justify-center gap-6 mt-3 text-[11px] font-medium text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[14px]">lock</span>
+          Reversements garantis sous 72h ouvrées
+        </span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[14px]">approval</span>
+          Contrat d'intermédiation VAD SATIM certifié
+        </span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[14px]">headset_mic</span>
+          Support opérationnel dans les 58 Wilayas
+        </span>
+</div>
+</div>
+</div>
+<!-- INTERACTION ENGINE (Silk Micro-interactions) -->
+<script>
+    (function() {
+      // Configuration & state
+      const plans = {
+        club: {
+          name: "Club & Petite Course",
+          baseEdition: 0,
+          baseAnnual: 24000,
+          rate: 0.045, // 4.5%
+          labelRate: "4.5%"
+        },
+        pro: {
+          name: "Pro & Semi-Marathon",
+          baseEdition: 18000,
+          baseAnnual: 45000,
+          rate: 0.032, // 3.2%
+          labelRate: "3.2%"
+        },
+        elite: {
+          name: "Élite & Grands Marathons",
+          baseEdition: 42000,
+          baseAnnual: 98000,
+          rate: 0.022, // 2.2%
+          labelRate: "2.2%"
+        }
+      };
+
+      let currentPlanKey = "pro";
+      let isAnnual = false;
+      let onlineRatio = 0.8; // 80% online payments, 20% on-site cash
+
+      // DOM Elements
+      const runnersInput = document.getElementById("input-runners");
+      const priceInput = document.getElementById("input-price");
+      const valRunners = document.getElementById("val-runners");
+      const valPrice = document.getElementById("val-price");
+      
+      const resNetTotal = document.getElementById("result-net-total");
+      const resPerRunner = document.getElementById("result-per-runner");
+      const resRetention = document.getElementById("result-retention");
+      const resGrossTotal = document.getElementById("result-gross-total");
+      const resDeductionsTotal = document.getElementById("result-deductions-total");
+      const chartBarNet = document.getElementById("chart-bar-net");
+      const chartPctLabel = document.getElementById("chart-pct-label");
+      
+      const simulatorPlanTag = document.getElementById("simulator-plan-tag");
+      const breakdownCoursedzRate = document.getElementById("breakdown-coursedz-rate");
+      const breakdownCoursedzVal = document.getElementById("breakdown-coursedz-val");
+      const breakdownSatimVal = document.getElementById("breakdown-satim-val");
+      const breakdownPlanCost = document.getElementById("breakdown-plan-cost");
+
+      const stickyPlanName = document.getElementById("sticky-plan-name");
+      const stickyNetValue = document.getElementById("sticky-net-value");
+
+      const btnToggleAnnual = document.getElementById("toggle-annual");
+      const btnToggleEdition = document.getElementById("toggle-edition");
+      
+      const accordionBtn = document.getElementById("btn-toggle-details");
+      const accordionContent = document.getElementById("details-accordion-content");
+      const accordionArrow = document.getElementById("accordion-arrow");
+
+      // Format Numbers to Algerian DZD Standard
+      function formatDZD(num) {
+        return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      }
+
+      // Recalculate Simulator Values
+      function recalculate() {
+        const runners = parseInt(runnersInput.value, 10);
+        const price = parseInt(priceInput.value, 10);
+        const plan = plans[currentPlanKey];
+
+        // Total gross revenue
+        const gross = runners * price;
+
+        // Plan fixed cost
+        const fixedCost = isAnnual ? (plan.baseAnnual / 2) : plan.baseEdition; // Estimated amortized for edition comparison
+
+        // CourseDZ commission
+        const coursedzFee = gross * plan.rate;
+
+        // SATIM fee (applied only to online portion: 1.8% average for CIB/Dahabia)
+        const satimOnlineGross = gross * onlineRatio;
+        const satimFee = satimOnlineGross * 0.018;
+
+        const totalDeductions = fixedCost + coursedzFee + satimFee;
+        const net = Math.max(0, gross - totalDeductions);
+        const netPerRunner = Math.round(net / runners);
+        const retentionRate = gross > 0 ? ((net / gross) * 100).toFixed(1) : 0;
+
+        // Update UI
+        valRunners.textContent = formatDZD(runners);
+        valPrice.textContent = formatDZD(price);
+
+        resNetTotal.innerHTML = `${formatDZD(net)} <span class="text-xl sm:text-2xl font-normal text-on-surface-variant">DZD</span>`;
+        resPerRunner.textContent = `${formatDZD(netPerRunner)} DZD`;
+        resRetention.textContent = `${retentionRate}%`;
+        resGrossTotal.textContent = `${formatDZD(gross)} DZD`;
+        resDeductionsTotal.textContent = `- ${formatDZD(totalDeductions)} DZD`;
+
+        chartBarNet.style.width = `${Math.min(100, Math.max(0, retentionRate))}%`;
+        chartPctLabel.textContent = `${retentionRate}%`;
+
+        breakdownCoursedzRate.textContent = plan.labelRate;
+        breakdownCoursedzVal.textContent = `${formatDZD(coursedzFee)} DZD`;
+        breakdownSatimVal.textContent = `${formatDZD(satimFee)} DZD`;
+        breakdownPlanCost.textContent = `${formatDZD(fixedCost)} DZD`;
+
+        stickyPlanName.textContent = plan.name;
+        stickyNetValue.textContent = `${formatDZD(net)} DZD`;
+      }
+
+      // Plan selection handler
+      window.selectPlan = function(planKey) {
+        currentPlanKey = planKey;
+        const cards = {
+          club: document.getElementById("card-plan-club"),
+          pro: document.getElementById("card-plan-pro"),
+          elite: document.getElementById("card-plan-elite")
+        };
+
+        Object.keys(cards).forEach(key => {
+          const card = cards[key];
+          const indicator = card.querySelector(".plan-radio-indicator span");
+          if (key === planKey) {
+            card.classList.add("ring-2", "ring-primary/40");
+            indicator.className = "w-2.5 h-2.5 rounded-full bg-primary";
+          } else {
+            card.classList.remove("ring-2", "ring-primary/40");
+            indicator.className = "w-2.5 h-2.5 rounded-full bg-transparent";
+          }
+        });
+
+        simulatorPlanTag.textContent = `${plans[planKey].name} (${plans[planKey].labelRate})`;
+        recalculate();
+      };
+
+      // Set runners quick presets
+      window.setRunners = function(amount) {
+        runnersInput.value = amount;
+        recalculate();
+      };
+
+      // Split toggle
+      window.setOnlineRatio = function(ratio) {
+        onlineRatio = ratio;
+        const buttons = document.querySelectorAll(".ratio-btn");
+        buttons.forEach((btn, index) => {
+          btn.classList.remove("neo-inset", "text-primary", "font-semibold");
+          btn.classList.add("neo-raised", "text-on-surface-variant");
+        });
+
+        const label = document.getElementById("label-split");
+        if (ratio === 0.6) {
+          label.textContent = "60% BaridiMob / 40% Guichet";
+          buttons[0].classList.replace("neo-raised", "neo-inset");
+          buttons[0].classList.add("text-primary", "font-semibold");
+        } else if (ratio === 0.8) {
+          label.textContent = "80% BaridiMob / 20% Guichet";
+          buttons[1].classList.replace("neo-raised", "neo-inset");
+          buttons[1].classList.add("text-primary", "font-semibold");
+        } else {
+          label.textContent = "100% En Ligne BaridiMob / CIB";
+          buttons[2].classList.replace("neo-raised", "neo-inset");
+          buttons[2].classList.add("text-primary", "font-semibold");
+        }
+
+        recalculate();
+      };
+
+      // Event Listeners for inputs
+      runnersInput.addEventListener("input", recalculate);
+      priceInput.addEventListener("input", recalculate);
+
+      // Billing Cycle toggle logic
+      btnToggleAnnual.addEventListener("click", () => {
+        isAnnual = true;
+        btnToggleAnnual.classList.remove("text-on-surface-variant");
+        btnToggleAnnual.classList.add("bg-surface", "neo-raised", "text-primary");
+        btnToggleEdition.classList.remove("bg-surface", "neo-raised", "text-primary");
+        btnToggleEdition.classList.add("text-on-surface-variant");
+
+        // Update card labels
+        document.querySelectorAll(".plan-price").forEach(el => {
+          el.textContent = formatDZD(el.getAttribute("data-annual"));
+        });
+        document.querySelectorAll(".plan-period").forEach(el => {
+          el.textContent = "/ an";
+        });
+        recalculate();
+      });
+
+      btnToggleEdition.addEventListener("click", () => {
+        isAnnual = false;
+        btnToggleEdition.classList.remove("text-on-surface-variant");
+        btnToggleEdition.classList.add("bg-surface", "neo-raised", "text-primary");
+        btnToggleAnnual.classList.remove("bg-surface", "neo-raised", "text-primary");
+        btnToggleAnnual.classList.add("text-on-surface-variant");
+
+        // Update card labels
+        document.querySelectorAll(".plan-price").forEach(el => {
+          el.textContent = formatDZD(el.getAttribute("data-edition"));
+        });
+        document.querySelectorAll(".plan-period").forEach(el => {
+          el.textContent = "/ édition";
+        });
+        recalculate();
+      });
+
+      // Accordion toggle
+      accordionBtn.addEventListener("click", () => {
+        const isHidden = accordionContent.classList.contains("hidden");
+        if (isHidden) {
+          accordionContent.classList.remove("hidden");
+          accordionArrow.style.transform = "rotate(180deg)";
+        } else {
+          accordionContent.classList.add("hidden");
+          accordionArrow.style.transform = "rotate(0deg)";
+        }
+      });
+
+      // Initial execution
+      recalculate();
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface pt-16 pb-12 mt-12 border-t border-outline-variant/30"><div class="max-w-7xl mx-auto px-6 lg:px-12"><div class="p-8 rounded-xl bg-surface neo-raised-sm mb-12 flex flex-col md:flex-row items-center justify-between gap-6"><div class="flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-surface neo-inset flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[26px]">verified_user</span></div><div><p class="font-headline font-semibold text-on-surface text-sm">Cadre &amp; Réassurance Officielle Algérie</p><p class="text-xs text-on-surface-variant">Conformité Fédérations &amp; DGSN • Protocoles sécurisés Wilayas</p></div></div><div class="flex items-center gap-6"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">credit_card</span><span class="text-xs font-medium text-on-surface-variant">SATIM &amp; CIB</span></div><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">account_balance_wallet</span><span class="text-xs font-medium text-on-surface-variant">BaridiMob</span></div><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">support_agent</span><span class="text-xs font-medium text-on-surface-variant">Support 58 Wilayas</span></div></div></div><div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10"><div class="space-y-3"><div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-surface neo-raised-sm flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[16px]">timer</span></div><span class="font-headline font-bold text-on-surface">CourseDZ</span></div><p class="text-xs text-on-surface-variant leading-relaxed">L'infrastructure nationale dédiée au chronométrage, inscriptions numériques et homologations sportives en Algérie.</p></div><div><h4 class="font-headline text-xs font-bold uppercase tracking-wider text-on-surface mb-3">Navigation</h4><ul class="space-y-2 text-xs text-on-surface-variant"><li class="hover:text-on-surface transition-colors"><a data-path="pourquoi-coursedz" href="#">Pourquoi CourseDZ</a></li><li class="hover:text-on-surface transition-colors"><a data-path="comment-ca-marche" href="#">Comment ça marche</a></li><li class="hover:text-on-surface transition-colors"><a data-path="tarifs-et-simulateur" href="#">Tarifs &amp; Simulateur</a></li><li class="hover:text-on-surface transition-colors"><a data-path="faq-organisateurs" href="#">FAQ Organisateur</a></li></ul></div><div><h4 class="font-headline text-xs font-bold uppercase tracking-wider text-on-surface mb-3">Solutions</h4><ul class="space-y-2 text-xs text-on-surface-variant"><li class="hover:text-on-surface transition-colors">Chronométrage RFID &amp; Dossards</li><li class="hover:text-on-surface transition-colors">Billetterie &amp; Paiement Local</li><li class="hover:text-on-surface transition-colors">Gestion Bénévoles &amp; Ravitaillement</li><li class="hover:text-on-surface transition-colors">Attestations &amp; Résultats Live</li></ul></div><div><h4 class="font-headline text-xs font-bold uppercase tracking-wider text-on-surface mb-3">Contact &amp; Support</h4><p class="text-xs text-on-surface-variant mb-2">Cellule Partenariats &amp; Événements</p><p class="text-xs font-semibold text-primary mb-1">organisateurs@coursedz.com</p><p class="text-xs text-on-surface-variant">Alger • Oran • Constantine • Sud</p></div></div><div class="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-on-surface-variant border-t border-outline-variant/30 gap-4"><p>© 2025 CourseDZ — Course Algérie. Tous droits réservés.</p><div class="flex items-center gap-6"><span>Mentions Légales</span><span>Protection des Données</span><span>Conditions Générales</span></div></div></div></footer>
+
+
+
+<script src="nav.js"></script></body></html>

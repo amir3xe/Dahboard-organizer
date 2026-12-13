@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<!-- Copie noir et blanc de Workflow-Stitch/originaux/20.html. L'original n'est pas modifie. -->
+
+<html lang="fr"><head><meta charset="utf-8"/><title>Logistique Retrait des Dossards — copie noir &amp; blanc | Nejri</title><meta name="description" content="Copie noir et blanc de originaux/20.html"/><link rel="icon" href="data:,"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "primary": "#f7f7f7",
+          "on-tertiary-fixed": "#f7f7f7",
+          "on-tertiary-container": "#f7f7f7",
+          "on-error": "#181818",
+          "inverse-surface": "#f7f7f7",
+          "tertiary": "#d6d6d6",
+          "on-secondary-fixed": "#f7f7f7",
+          "tertiary-fixed-dim": "#3a3a3a",
+          "surface-container": "#202020",
+          "error": "#f7f7f7",
+          "on-primary-container": "#f7f7f7",
+          "surface-variant": "#2a2a2a",
+          "surface-tint": "#f7f7f7",
+          "surface-container-lowest": "#111111",
+          "on-background": "#f7f7f7",
+          "background": "#181818",
+          "outline": "#8a8a8a",
+          "surface-container-highest": "#2e2e2e",
+          "secondary-fixed": "#2e2e2e",
+          "inverse-primary": "#181818",
+          "surface-container-low": "#1c1c1c",
+          "surface-dim": "#111111",
+          "primary-fixed": "#2e2e2e",
+          "on-primary-fixed-variant": "#b8b8b8",
+          "surface-bright": "#2a2a2a",
+          "tertiary-fixed": "#2a2a2a",
+          "on-primary": "#181818",
+          "on-secondary-fixed-variant": "#b8b8b8",
+          "on-tertiary-fixed-variant": "#b8b8b8",
+          "on-secondary-container": "#d6d6d6",
+          "primary-fixed-dim": "#3a3a3a",
+          "surface": "#181818",
+          "secondary-container": "#2e2e2e",
+          "tertiary-container": "#2a2a2a",
+          "on-surface": "#f7f7f7",
+          "on-secondary": "#181818",
+          "error-container": "#2e2e2e",
+          "on-tertiary": "#181818",
+          "secondary": "#d6d6d6",
+          "surface-container-high": "#262626",
+          "primary-container": "#2e2e2e",
+          "secondary-fixed-dim": "#3a3a3a",
+          "on-primary-fixed": "#f7f7f7",
+          "on-error-container": "#f7f7f7",
+          "outline-variant": "#3a3a3a",
+          "on-surface-variant": "#b8b8b8",
+          "inverse-on-surface": "#181818"
+        ,slate:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},gray:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},zinc:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},neutral:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},stone:{"50":"#fafafa","100":"#f0f0f0","200":"#e8e8e8","300":"#d6d6d6","400":"#a3a3a3","500":"#737373","600":"#505050","700":"#3a3a3a","800":"#2a2a2a","900":"#181818","950":"#111111"},red:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},orange:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},amber:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},yellow:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},lime:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},green:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},emerald:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},teal:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},cyan:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},sky:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},blue:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},indigo:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},violet:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},purple:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},fuchsia:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},pink:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"},rose:{"50":"#1c1c1c","100":"#242424","200":"#2e2e2e","300":"#3a3a3a","400":"#8a8a8a","500":"#b8b8b8","600":"#d6d6d6","700":"#e4e4e4","800":"#f0f0f0","900":"#f7f7f7","950":"#ffffff"}},
+        "borderRadius": {
+          "DEFAULT": "0.5rem",
+          "lg": "1rem",
+          "xl": "1.5rem",
+          "full": "9999px"
+        },
+        "spacing": {},
+        "fontFamily": {
+          "headline": [
+            "Segoe UI"
+          ],
+          "display": [
+            "Segoe UI"
+          ],
+          "body": [
+            "Segoe UI"
+          ],
+          "label": [
+            "Segoe UI"
+          ]
+        },
+        "fontSize": {}
+      }
+    }
+  }</script><style id="nb-overrides">
+/* Couche N&B appliquee apres Tailwind : surfaces plates, aucune couleur. */
+html,body{max-width:100%}
+body{font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.neo-raised,.neo-raised-sm{box-shadow:none!important;border:1px solid rgba(255,255,255,.18)!important;background-color:#232323!important}
+.neo-inset{box-shadow:none!important}
+[class*="shadow-"]{box-shadow:none!important}
+[class*="brightness-"] , [class*="hover\:brightness"]{filter:none!important}
+.animate-pulse,.animate-ping,.animate-bounce{animation:none!important}
+.rounded-3xl,.rounded-2xl{border-radius:10px!important}
+:focus-visible{outline:2px solid #f7f7f7;outline-offset:2px}
+input[type="checkbox"],input[type="radio"],input[type="range"],progress{accent-color:#f7f7f7}
+::selection{background:#3a3a3a;color:#f7f7f7}
+[class*="bg-error-container"]{border-inline-start:3px solid #f7f7f7!important}
+[class*="bg-amber-500/10"],[class*="bg-amber-100"]{border-inline-start:3px dashed #b8b8b8!important}
+.text-\[9px\]{font-size:10px!important}.text-\[10px\]{font-size:11px!important}.text-\[11px\]{font-size:12px!important}
+.nb-badge{position:fixed;left:14px;bottom:14px;z-index:60;display:none;gap:8px;align-items:center;padding:7px 10px;border:1px solid rgba(255,255,255,.18);border-radius:8px;background:#232323;color:#b8b8b8;font:600 11px/1 "Segoe UI",Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.nb-badge a{color:#f7f7f7;text-decoration:none}.nb-badge a:hover{text-decoration:underline}
+@media (min-width:1024px){.nb-badge{display:flex}}
+@media (max-width:1024px){
+aside.fixed{position:static!important;width:100%!important;height:auto!important;padding:16px!important}
+.pl-72{padding-left:0!important}
+header.fixed{position:static!important;left:auto!important;right:auto!important;height:auto!important;flex-wrap:wrap;gap:10px;padding:12px 16px!important}
+main.pt-16{padding-top:0!important;padding-left:16px!important;padding-right:16px!important}
+nav[data-active-classes]{flex-direction:row!important;flex-wrap:wrap;gap:4px!important}
+nav[data-active-classes] a{white-space:nowrap}
+}
+</style>
+</head><body class="bg-surface font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface z-50 flex flex-col pt-5 pb-6 overflow-y-auto shadow-[6px_0_16px_rgba(0,0,0,0.03),-2px_0_8px_rgba(255,255,255,0.7)]"><div class="px-6 mb-7 flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-surface flex items-center justify-center shadow-[4px_4px_8px_rgba(0,0,0,0.08),-4px_-4px_8px_rgba(255,255,255,0.7)]"><span class="material-symbols-outlined text-primary text-2xl">sprint</span></div><div><span class="text-lg font-headline font-bold tracking-tight text-on-surface block leading-none">Course<span class="text-primary">DZ</span></span><span class="text-[11px] font-medium text-on-surface-variant uppercase tracking-wider block mt-1">Organisateur</span></div></div></div><nav class="flex-1 px-4 space-y-6" data-active-classes="shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] text-primary font-semibold"><div class="space-y-1.5"><div class="px-3 text-[11px] font-semibold uppercase tracking-wider text-secondary flex items-center gap-1.5"><span class="material-symbols-outlined text-xs">edit_note</span>1. Création</div><a class="flex items-center px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all gap-3" data-path="creation-identite" href="#"><span class="material-symbols-outlined text-[18px]">badge</span>Étape 1 : Identité</a><a class="flex items-center px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all gap-3" data-path="creation-formats" href="#"><span class="material-symbols-outlined text-[18px]">straighten</span>Étape 2 : Formats</a><a class="flex items-center px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all gap-3" data-path="creation-sas-vagues" href="#"><span class="material-symbols-outlined text-[18px]">waves</span>Étape 3 : SAS &amp; Vagues</a></div><div class="space-y-1.5"><div class="px-3 text-[11px] font-semibold uppercase tracking-wider text-secondary flex items-center gap-1.5"><span class="material-symbols-outlined text-xs">rocket_launch</span>2. Publication</div><a class="flex items-center px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all gap-3" data-path="publication-validation" href="#"><span class="material-symbols-outlined text-[18px]">publish</span>Mise en ligne immédiate</a></div><div class="space-y-1.5"><div class="px-3 text-[11px] font-semibold uppercase tracking-wider text-secondary flex items-center gap-1.5"><span class="material-symbols-outlined text-xs">tune</span>3. Flux Opérationnels</div><a aria-current="page" class="flex items-center px-3.5 py-2.5 rounded-xl transition-all gap-3 shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] text-primary font-semibold" data-path="logistique-dossards" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span>Retrait Dossards</a><a class="flex items-center px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all gap-3" data-path="recompenses-dotations" href="#"><span class="material-symbols-outlined text-[18px]">military_tech</span>Récompenses &amp; Dotations</a><a class="flex items-center px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all gap-3" data-path="staff-benevoles" href="#"><span class="material-symbols-outlined text-[18px]">group</span>Staff &amp; Bénévoles</a><a class="flex items-center px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all gap-3" data-path="inscriptions-dossiers" href="#"><span class="material-symbols-outlined text-[18px]">how_to_reg</span>Inscriptions &amp; Dossiers</a><a class="flex items-center px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all gap-3" data-path="jour-j-scan" href="#"><span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>Jour J &amp; Scan</a><a class="flex items-center px-3.5 py-2.5 rounded-xl text-sm text-on-surface-variant hover:text-on-surface transition-all gap-3" data-path="finances-payout" href="#"><span class="material-symbols-outlined text-[18px]">payments</span>Finances &amp; Payout</a></div></nav><div class="px-4 mt-6"><div class="p-3.5 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.05),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-center justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">support_agent</span><span class="text-xs font-medium text-on-surface-variant">Support Orga DZ</span></div><span class="text-[11px] font-semibold text-primary uppercase">Aide</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-md z-40 flex items-center justify-between px-8 shadow-[0_4px_12px_rgba(0,0,0,0.03)]"><div class="flex items-center gap-4"><div class="flex items-center gap-3 px-4 py-2 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.6)] cursor-pointer"><span class="material-symbols-outlined text-primary text-xl">event</span><div class="flex flex-col text-left"><span class="text-xs font-bold text-on-surface leading-tight">Semi-Marathon des Zianides</span><span class="text-[10px] text-on-surface-variant leading-tight">Tlemcen • Édition 2025</span></div><span class="material-symbols-outlined text-on-surface-variant text-base">expand_more</span></div><div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]"><span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="text-xs font-medium text-on-tertiary-container">Brouillon prêt à publier</span></div></div><div class="flex items-center gap-4"><a class="px-3.5 py-1.5 rounded-xl bg-surface shadow-[3px_3px_6px_rgba(0,0,0,0.06),-3px_-3px_6px_rgba(255,255,255,0.6)] text-xs font-semibold text-on-surface-variant hover:text-primary transition-all flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-sm">visibility</span>Aperçu coureur</a><div class="flex items-center gap-3 pl-3 border-l-0"><div class="flex flex-col text-right"><span class="text-xs font-bold text-on-surface leading-tight">Rachid B.</span><span class="text-[10px] text-on-surface-variant leading-tight">Directeur de Course</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[2px_2px_5px_rgba(0,0,0,0.1),-2px_-2px_5px_rgba(255,255,255,0.6)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface px-8"><div class="flex flex-col w-full pb-16 space-y-8">
+<!-- En-tête & Statut Global -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pt-4">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-semibold tracking-wider text-primary uppercase bg-surface px-2.5 py-1 rounded-full shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.7)] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+          Module Opérationnel Actif
+        </span>
+<span class="text-xs text-on-surface-variant font-medium">Flux N°3.1 • Tlemcen 2025</span>
+</div>
+<h1 class="text-2xl lg:text-3xl font-headline font-bold text-on-surface tracking-tight">
+        Logistique &amp; Retrait des Dossards
+      </h1>
+<p class="text-sm text-on-surface-variant max-w-2xl font-normal">
+        Gérez les dates, lieux de retrait physique, créneaux horaires, documents exigés et la liaison directe par SAS.
+      </p>
+</div>
+<!-- Quick Actions & Global Stats -->
+<div class="flex flex-wrap items-center gap-3.5">
+<div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface shadow-[6px_6px_12px_rgba(0,0,0,0.07),-6px_-6px_12px_rgba(255,255,255,0.65)]">
+<div class="relative w-8 h-8 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90 text-surface-container-highest" viewbox="0 0 36 36">
+<path class="stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3.5"></path>
+<path class="stroke-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="82, 100" stroke-linecap="round" stroke-width="3.8"></path>
+</svg>
+<span class="absolute text-[10px] font-bold text-primary">82%</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-on-surface">Créneaux réservés</span>
+<span class="text-[10px] text-on-surface-variant">2 050 / 2 500 inscrits</span>
+</div>
+</div>
+<button class="group flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface text-primary font-semibold text-xs tracking-tight transition-all duration-200 shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.65)] active:shadow-[inset_3px_3px_6px_rgba(0,0,0,0.08),inset_-3px_-3px_6px_rgba(255,255,255,0.6)]" type="button">
+<span class="material-symbols-outlined text-base transition-transform group-hover:rotate-90">add_location_alt</span>
+<span>+ Ajouter un Lieu ou Créneau</span>
+</button>
+</div>
+</div>
+<!-- Grille Principale : Lieux & Créneaux (Neomorphic tactile) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+<!-- Colonne Gauche : Carte et Liste des Lieux Configurés -->
+<div class="xl:col-span-8 space-y-6">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-xl">storefront</span>
+<h2 class="text-base font-semibold text-on-surface">Points Physiques d’Émargement</h2>
+</div>
+<span class="text-xs text-on-surface-variant font-medium">2 Sites configurés</span>
+</div>
+<!-- Site 1 : Tlemcen Centre -->
+<div class="p-6 rounded-2xl bg-surface shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] space-y-6">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface flex items-center justify-center text-primary shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex-shrink-0">
+<span class="material-symbols-outlined text-2xl">museum</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="text-base font-bold text-on-surface">Palais de la Culture Abdelkrim Dali</span>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-surface text-primary shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">Village Départ</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">pin_drop</span>
+                Boulevard Pasteur, Imama, Tlemcen Centre
+              </p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-start">
+<button class="w-9 h-9 rounded-xl bg-surface flex items-center justify-center text-secondary hover:text-primary transition-all shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.6)] active:shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]" title="Modifier le lieu">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="w-9 h-9 rounded-xl bg-surface flex items-center justify-center text-secondary hover:text-primary transition-all shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.6)] active:shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]" title="Guichets d'émargement">
+<span class="material-symbols-outlined text-lg">desktop_windows</span>
+</button>
+</div>
+</div>
+<!-- Dates de distribution -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+<div class="p-3.5 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.05),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">event_available</span>
+<div>
+<span class="text-xs font-semibold text-on-surface block">Vendredi 24 Octobre</span>
+<span class="text-[11px] text-on-surface-variant font-medium">10:00 - 19:00 • Journée Continue</span>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.05),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-xl">wb_twilight</span>
+<div>
+<span class="text-xs font-semibold text-on-surface block">Samedi 25 Octobre (Veille/Matin)</span>
+<span class="text-[11px] text-on-surface-variant font-medium">07:00 - 12:00 • Clôture impérative</span>
+</div>
+</div>
+</div>
+<!-- Créneaux & Association SAS -->
+<div class="space-y-3 pt-2">
+<div class="flex items-center justify-between text-xs text-on-surface-variant font-medium px-1">
+<span>Créneaux Horaires Définis &amp; Filtrage par SAS</span>
+<span>Remplissage / Capacité</span>
+</div>
+<!-- Créneau A -->
+<div class="p-4 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.6)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<span class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-surface text-primary shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)] flex-shrink-0">
+                10h - 13h
+              </span>
+<div class="space-y-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="text-xs font-bold text-on-surface">Créneau A • Matinée VIP &amp; Élite</span>
+<span class="text-[10px] text-on-primary bg-primary px-2 py-0.5 rounded-full font-semibold">Prioritaire</span>
+</div>
+<div class="flex items-center gap-2 pt-0.5">
+<span class="text-[11px] text-on-surface-variant font-medium">Accès restreint à :</span>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-surface text-on-surface shadow-[2px_2px_4px_rgba(0,0,0,0.06),-2px_-2px_4px_rgba(255,255,255,0.6)]">SAS 1 Élite</span>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-surface text-on-surface shadow-[2px_2px_4px_rgba(0,0,0,0.06),-2px_-2px_4px_rgba(255,255,255,0.6)]">SAS 2 Confirmé</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 min-w-[200px] justify-between md:justify-end">
+<div class="w-32 space-y-1">
+<div class="flex justify-between text-[11px] font-semibold text-on-surface">
+<span>280 <span class="text-on-surface-variant font-normal">/ 300 kits</span></span>
+<span class="text-primary font-bold">93%</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface shadow-[inset_2px_2px_3px_rgba(0,0,0,0.08),inset_-2px_-2px_3px_rgba(255,255,255,0.6)] overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 93%;"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-sm">lock</span>
+</div>
+</div>
+<!-- Créneau B -->
+<div class="p-4 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.6)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<span class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-surface text-secondary shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)] flex-shrink-0">
+                14h - 17h
+              </span>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-on-surface">Créneau B • Après-midi Peloton</span>
+</div>
+<div class="flex items-center gap-2 pt-0.5">
+<span class="text-[11px] text-on-surface-variant font-medium">Accès restreint à :</span>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-surface text-primary shadow-[2px_2px_4px_rgba(0,0,0,0.06),-2px_-2px_4px_rgba(255,255,255,0.6)]">SAS 3 Populaire / Open</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 min-w-[200px] justify-between md:justify-end">
+<div class="w-32 space-y-1">
+<div class="flex justify-between text-[11px] font-semibold text-on-surface">
+<span>620 <span class="text-on-surface-variant font-normal">/ 800 kits</span></span>
+<span class="text-primary font-bold">77%</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface shadow-[inset_2px_2px_3px_rgba(0,0,0,0.08),inset_-2px_-2px_3px_rgba(255,255,255,0.6)] overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 77%;"></div>
+</div>
+</div>
+<button class="text-secondary hover:text-primary"><span class="material-symbols-outlined text-sm">tune</span></button>
+</div>
+</div>
+<!-- Créneau C -->
+<div class="p-4 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.6)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<span class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-surface text-secondary shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)] flex-shrink-0">
+                17h - 19h
+              </span>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-on-surface">Créneau C • Session Étendue &amp; Retardataires</span>
+</div>
+<div class="flex items-center gap-2 pt-0.5">
+<span class="text-[11px] text-on-surface-variant font-medium">Ouverture :</span>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-surface text-tertiary shadow-[2px_2px_4px_rgba(0,0,0,0.06),-2px_-2px_4px_rgba(255,255,255,0.6)]">Tous SAS &amp; Dossiers Litigieux</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 min-w-[200px] justify-between md:justify-end">
+<div class="w-32 space-y-1">
+<div class="flex justify-between text-[11px] font-semibold text-on-surface">
+<span>340 <span class="text-on-surface-variant font-normal">/ 500 kits</span></span>
+<span class="text-primary font-bold">68%</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface shadow-[inset_2px_2px_3px_rgba(0,0,0,0.08),inset_-2px_-2px_3px_rgba(255,255,255,0.6)] overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 68%;"></div>
+</div>
+</div>
+<button class="text-secondary hover:text-primary"><span class="material-symbols-outlined text-sm">tune</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Site 2 : Antenne Alger (Retrait Anticipé) -->
+<div class="p-6 rounded-2xl bg-surface shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] space-y-5">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface flex items-center justify-center text-tertiary shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex-shrink-0">
+<span class="material-symbols-outlined text-2xl">location_city</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="text-base font-bold text-on-surface">Esplanade Riad El Feth (OREF)</span>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-surface text-tertiary shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">Antenne Délocalisée Alger</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">pin_drop</span>
+                Niveau 108, Hamma - El Madania, Wilaya 16
+              </p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-start">
+<span class="text-[11px] font-bold text-tertiary px-3 py-1.5 rounded-xl bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">
+              Retrait Anticipé
+            </span>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.05),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-xl">event_upcoming</span>
+<div>
+<span class="text-xs font-semibold text-on-surface block">Mercredi 22 Octobre (J-3)</span>
+<span class="text-[11px] text-on-surface-variant font-medium">14:00 - 20:00 • Guichet Mobile Express</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-primary">groups</span>
+<span>Wilayas 16, 09, 35, 42 autorisées • <strong>Tous SAS</strong></span>
+</div>
+</div>
+<!-- Progress & Statut acheminement -->
+<div class="p-4 rounded-xl bg-surface shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.6)] flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-2xl">local_shipping</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">500 Dossards pré-acheminés</span>
+<span class="text-[11px] text-on-surface-variant">Scellés et livrés au point relais Alger</span>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+<span class="text-xs font-bold text-on-surface">410 / 500 réservations (82%)</span>
+<span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-surface text-primary shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">
+              Clôture dans 48h
+            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Colonne Droite : Documents Obligatoires & Règles Tiers (Procuration) -->
+<div class="xl:col-span-4 space-y-6">
+<!-- Documents Obligatoires Coureur -->
+<div class="p-6 rounded-2xl bg-surface shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] space-y-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center text-primary shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">
+<span class="material-symbols-outlined text-lg">verified</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-on-surface">Documents Exigés du Coureur</h3>
+<p class="text-[10px] text-on-surface-variant">Protocole de vérification physique</p>
+</div>
+</div>
+<div class="space-y-2.5 pt-1">
+<div class="p-3 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.05),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg mt-0.5">qr_code_2</span>
+<div>
+<span class="text-xs font-semibold text-on-surface block">QR Code d’émargement CourseDZ</span>
+<span class="text-[10px] text-on-surface-variant block mt-0.5">Sur smartphone ou imprimé depuis l'espace coureur</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.05),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg mt-0.5">badge</span>
+<div>
+<span class="text-xs font-semibold text-on-surface block">Pièce d'identité originale</span>
+<span class="text-[10px] text-on-surface-variant block mt-0.5">CNI biométrique, Permis de conduire ou Passeport</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.05),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg mt-0.5">health_and_safety</span>
+<div>
+<span class="text-xs font-semibold text-on-surface block">Certificat Médical validé</span>
+<span class="text-[10px] text-on-surface-variant block mt-0.5">Aptitude à la course à pied en compétition (&lt; 1 an)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Règles du Retrait par un Tiers (Procuration) -->
+<div class="p-6 rounded-2xl bg-surface shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] space-y-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center text-tertiary shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">
+<span class="material-symbols-outlined text-lg">supervisor_account</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-on-surface">Retrait par un Tiers</h3>
+<p class="text-[10px] text-on-surface-variant">Règles de procuration &amp; sécurité</p>
+</div>
+</div>
+<!-- Neomorphic Switch -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="toggle-tiers" type="checkbox"/>
+<div class="w-12 h-6 rounded-full bg-surface shadow-[inset_2px_2px_4px_rgba(0,0,0,0.1),inset_-2px_-2px_4px_rgba(255,255,255,0.7)] peer peer-checked:after:translate-x-6 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-primary after:rounded-full after:h-5 after:w-5 after:shadow-[2px_2px_4px_rgba(0,0,0,0.2)] after:transition-all"></div>
+</label>
+</div>
+<p class="text-xs text-on-surface font-medium">
+          Autoriser les proches à récupérer le dossard sous conditions strictes d'audit et de traçabilité.
+        </p>
+<!-- Conditions imposées -->
+<div class="space-y-3 pt-1">
+<span class="text-[11px] font-semibold text-secondary uppercase tracking-wider block">Conditions requises au guichet :</span>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-base mt-0.5">check_circle</span>
+<span class="text-xs text-on-surface leading-tight">Présentation de la pièce d'identité originale du tiers présent.</span>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-base mt-0.5">check_circle</span>
+<span class="text-xs text-on-surface leading-tight">Copie ou photo lisible de la CNI de l'athlète titulaire.</span>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-base mt-0.5">check_circle</span>
+<span class="text-xs text-on-surface leading-tight">QR Code officiel d'inscription envoyé par SMS / E-mail.</span>
+</div>
+</div>
+<!-- Option scanner traçabilité -->
+<div class="p-3.5 rounded-xl bg-surface shadow-[inset_3px_3px_6px_rgba(0,0,0,0.06),inset_-3px_-3px_6px_rgba(255,255,255,0.6)] flex items-start gap-3 mt-4">
+<div class="pt-0.5">
+<div class="w-5 h-5 rounded-md bg-surface shadow-[inset_2px_2px_3px_rgba(0,0,0,0.1),inset_-2px_-2px_3px_rgba(255,255,255,0.7)] flex items-center justify-center text-primary font-bold">
+<span class="material-symbols-outlined text-sm font-bold">done</span>
+</div>
+</div>
+<div>
+<span class="text-xs font-bold text-on-surface block leading-tight">Preuve photo obligatoire sur l'App Scanner</span>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-snug">
+              Le bénévole prend en photo la pièce du mandataire lors de la remise du kit pour opposabilité légale immédiate.
+            </p>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-xl bg-surface text-xs font-semibold text-on-surface-variant hover:text-on-surface shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.6)] active:shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)] flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-sm">tune</span>
+          Configurer les modèles de procuration
+        </button>
+</div>
+</div>
+</div>
+<!-- Matrice de Synchronisation avec les SAS -->
+<div class="p-6 lg:p-8 rounded-2xl bg-surface shadow-[6px_6px_12px_rgba(0,0,0,0.08),-6px_-6px_12px_rgba(255,255,255,0.6)] space-y-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">hub</span>
+<h2 class="text-base lg:text-lg font-headline font-bold text-on-surface">
+            Matrice de Synchronisation SAS &amp; Guichets Physiques
+          </h2>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">
+          Cartographie en temps réel des accès par sas pour garantir 0 embouteillage aux tables d'émargement.
+        </p>
+</div>
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 text-xs text-on-surface-variant font-medium">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span> Guichet Dédié
+        </span>
+<span class="inline-flex items-center gap-1.5 text-xs text-on-surface-variant font-medium">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span> File Mixte
+        </span>
+<span class="inline-flex items-center gap-1.5 text-xs text-on-surface-variant font-medium">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-variant"></span> Inaccessible
+        </span>
+</div>
+</div>
+<!-- Table Responsive Neomorphique -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[11px] font-semibold text-secondary uppercase tracking-wider">
+<th class="py-3 px-4">SAS de Départ</th>
+<th class="py-3 px-4">Athlètes Prévus</th>
+<th class="py-3 px-4">Guichet Affecté (Tlemcen)</th>
+<th class="py-3 px-4">Guichet Alger (J-3)</th>
+<th class="py-3 px-4">Dossards Édités</th>
+<th class="py-3 px-4 text-right">Statut Distribution</th>
+</tr>
+</thead>
+<tbody class="text-xs font-medium space-y-2">
+<!-- Row 1 -->
+<tr class="rounded-xl shadow-[2px_2px_5px_rgba(0,0,0,0.03),-2px_-2px_5px_rgba(255,255,255,0.5)]">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="font-bold text-on-surface">SAS 1 — Élite (&lt; 1h20)</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-on-surface-variant">120 coureurs</td>
+<td class="py-3.5 px-4">
+<span class="px-2.5 py-1 rounded-lg bg-surface text-primary font-semibold shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">
+                Guichet 01 • Fast-Track
+              </span>
+</td>
+<td class="py-3.5 px-4">
+<span class="px-2.5 py-1 rounded-lg bg-surface text-secondary shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">
+                Guichet A1
+              </span>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-on-surface font-semibold">120 / 120 (100%)</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="text-primary font-bold flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                Prêt
+              </span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="rounded-xl shadow-[2px_2px_5px_rgba(0,0,0,0.03),-2px_-2px_5px_rgba(255,255,255,0.5)]">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="font-bold text-on-surface">SAS 2 — Confirmé (&lt; 1h45)</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-on-surface-variant">380 coureurs</td>
+<td class="py-3.5 px-4">
+<span class="px-2.5 py-1 rounded-lg bg-surface text-primary font-semibold shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">
+                Guichets 02 &amp; 03
+              </span>
+</td>
+<td class="py-3.5 px-4">
+<span class="px-2.5 py-1 rounded-lg bg-surface text-secondary shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">
+                Guichet A1 &amp; A2
+              </span>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-on-surface font-semibold">380 / 380 (100%)</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="text-primary font-bold flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                Prêt
+              </span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="rounded-xl shadow-[2px_2px_5px_rgba(0,0,0,0.03),-2px_-2px_5px_rgba(255,255,255,0.5)]">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="font-bold text-on-surface">SAS 3 — Populaire / Open</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-on-surface-variant">1 800 coureurs</td>
+<td class="py-3.5 px-4">
+<span class="px-2.5 py-1 rounded-lg bg-surface text-tertiary font-semibold shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">
+                Guichets 04 à 09 (6 lignes)
+              </span>
+</td>
+<td class="py-3.5 px-4">
+<span class="px-2.5 py-1 rounded-lg bg-surface text-tertiary font-semibold shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">
+                Guichets A3 &amp; A4
+              </span>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-on-surface font-semibold">1 750 / 1 800 (97%)</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="text-tertiary font-bold flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-sm animate-spin">sync</span>
+                Impression en cours
+              </span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="rounded-xl shadow-[2px_2px_5px_rgba(0,0,0,0.03),-2px_-2px_5px_rgba(255,255,255,0.5)]">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-bold text-on-surface">Dossiers Incomplets &amp; Litiges</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-on-surface-variant">200 inscrits en attente</td>
+<td class="py-3.5 px-4">
+<span class="px-2.5 py-1 rounded-lg bg-surface text-on-surface font-semibold shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)]">
+                Guichet 10 • Résolution Médicale
+              </span>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-on-surface-variant text-[11px] italic">Non disponible à Alger</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-on-surface-variant">—</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="text-secondary font-bold flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                Sur place
+              </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Actions du bas -->
+<div class="flex flex-col sm:flex-row items-center justify-between pt-4 border-t-0 gap-4">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-primary">sync</span>
+<span>Synchronisation bidirectionnelle active avec l'application bénévole CourseDZ Scan v2.4</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-xl bg-surface text-xs font-semibold text-on-surface hover:text-primary transition-all shadow-[4px_4px_8px_rgba(0,0,0,0.06),-4px_-4px_8px_rgba(255,255,255,0.6)] active:shadow-[inset_2px_2px_4px_rgba(0,0,0,0.06),inset_-2px_-2px_4px_rgba(255,255,255,0.6)] flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-base">print</span>
+          Fiches de Poste &amp; Guichets (PDF)
+        </button>
+<button class="px-5 py-2 rounded-xl bg-surface text-xs font-bold text-primary transition-all shadow-[4px_4px_8px_rgba(0,0,0,0.08),-4px_-4px_8px_rgba(255,255,255,0.7)] active:shadow-[inset_2px_2px_5px_rgba(0,0,0,0.08),inset_-2px_-2px_5px_rgba(255,255,255,0.7)] flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-base">save</span>
+          Enregistrer les Attributions
+        </button>
+</div>
+</div>
+</div>
+<script>
+    // Interaction douce pour le toggle des tiers
+    const toggleTiers = document.getElementById('toggle-tiers');
+    if (toggleTiers) {
+      toggleTiers.addEventListener('change', function() {
+        const statusText = this.checked ? 'Autorisé' : 'Désactivé';
+        console.log('Régime de retrait tiers mis à jour :', statusText);
+      });
+    }
+  </script>
+</div></main></div><script src="nav.js"></script><div class="nb-badge"><span>Copie N&amp;B</span><a href="../originaux/20.html">original</a><span aria-hidden="true">/</span><a href="../index.html">planche</a></div>
+</body></html>
