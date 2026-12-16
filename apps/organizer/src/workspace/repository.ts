@@ -9,6 +9,7 @@ const accountSchema = z.object({
   email: z.string(),
   phone: z.string(),
   city: z.string(),
+  avatar: z.string().default(''),
 });
 export type Account = z.infer<typeof accountSchema>;
 export interface Catalog {
@@ -21,6 +22,7 @@ const originalAccount: Account = {
   email: 'salima@example.org',
   city: 'Alger',
   phone: '',
+  avatar: '',
 };
 const channelName = 'nejri-organizer-catalog';
 let database: Promise<IDBDatabase> | undefined;

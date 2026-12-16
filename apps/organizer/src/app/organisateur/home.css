@@ -106,10 +106,10 @@
 .dashboard-profile-heading button:hover, .dashboard-section-title button:hover { background: var(--color-hover); }
 .dashboard-profile-person { display: flex; align-items: center; gap: var(--space-3); }
 .dashboard-profile-person div:last-child { min-width: 0; overflow-wrap: anywhere; }
-.dashboard-profile-person strong, .dashboard-profile-person span { display: block; }
+.dashboard-profile-person strong, .dashboard-profile-person div:last-child span { display: block; }
 .dashboard-profile-person strong { font-size: var(--type-subheading); }
 .dashboard-profile-person span { color: var(--color-ink-muted); }
-.dashboard-initials { display: grid; place-items: center; flex: none; width: 3.35rem; height: 3.35rem; border-radius: 50%; background: var(--color-selection); font-weight: var(--weight-semibold); }
+.dashboard-profile-heading h2 a { color: inherit; text-underline-offset: .2em; }
 .dashboard-profile dl > div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-2); padding-block: var(--space-2); border-top: var(--border); font-size: var(--type-control); }
 .dashboard-profile dt { color: var(--color-ink-muted); }
 .dashboard-profile dd { overflow-wrap: anywhere; }
@@ -150,7 +150,6 @@
 .dashboard-agenda-list time strong { font-variant-numeric: tabular-nums; }
 .dashboard-agenda-list a > span > strong { font-size: var(--type-control); }
 .organizer-dashboard p.dashboard-empty, .notification-empty { margin: var(--space-2) 0 0; color: var(--color-ink-muted); padding: var(--space-4) 0; }
-
 .workspace-notifications {
   position: relative;
   min-width: var(--target-size);

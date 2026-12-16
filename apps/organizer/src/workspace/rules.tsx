@@ -1,6 +1,7 @@
 import { ArrowRight, ChevronDown, Flag, Plus, Route, SlidersHorizontal } from 'lucide-react';
 import { useRef, useState } from 'react';
 
+import { CourseElevation } from './course-elevation';
 import { EditorForm } from './dialog';
 import { effectiveRules, type Rules, type Save, type Workspace } from './model';
 import { RaceEditor, Trace } from './race-editor';
@@ -164,6 +165,7 @@ export function RuleScreen({
               {wave.target && ' · Objectif ' + wave.target}
             </p>}
             <Trace race={race} />
+            {race.track && <CourseElevation track={race.track} />}
             <div className="course-preview-actions">
               <button onClick={() => setEdit('edit')}>Modifier le parcours{race.waves.length ? ' et les SAS' : ''}</button>
               {race.track && <a download={race.track.name}

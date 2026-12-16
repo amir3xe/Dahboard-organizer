@@ -1,9 +1,11 @@
 import { useState } from 'react';
 
 import { effectiveRules, status } from './model';
+import { ProfileAvatar } from './organizer-profile';
 import { RegistrationTrend } from './registration-trend';
 import { eventLink } from './scope';
 import { EditForm, textField } from './wireframe-forms';
+import { coverPhoto } from './uploads';
 
 import type { Account, Catalog } from './repository';
 export type Update = (change: (c: Catalog) => void) => Promise<void>;
@@ -11,9 +13,33 @@ export function AccountPanel({
   account,
   update,
   close,
-}: Readonly<{ account: Account; update: Update; close: () => void }>) {
-  return <EditForm close={close} title="Mon compte" saveLabel="Enregistrer mon compte" steps={[
+  title = 'Mon compte',
+}: Readonly<{ account: Account; update: Update; close: () => void; title?: string }>) {
+  const [avatar, setAvatar] = useState(account.avatar);
+  const [reading, setReading] = useState(false);
+  const [error, setError] = useState('');
+
+  async function importAvatar(file: File) {
+    setReading(true);
+    setError('');
+    try { setAvatar(await coverPhoto(file)); }
+    catch (problem) { setError(problem instanceof Error ? problem.message : 'Photo illisible.'); }
+    finally { setReading(false); }
+  }
+
+  return <EditForm close={close} title={title} saveLabel="Enregistrer mon compte" busy={reading} steps={[
     { title: 'Responsable', fields: <>
+      <div className="organizer-profile-photo-field">
+        <ProfileAvatar account={{ ...account, avatar }} size={64} />
+        <label>Photo de profil<input type="file" accept="image/jpeg,image/png,image/webp" disabled={reading} onChange={event => {
+          const file = event.target.files?.[0];
+          event.target.value = '';
+          if (file) void importAvatar(file);
+        }} /></label>
+      </div>
+      {avatar && <button type="button" disabled={reading} onClick={() => { setAvatar(''); setError(''); }}>Retirer la photo</button>}
+      {reading && <p role="status">Préparation de la photo…</p>}
+      {error && <p className="alert" role="alert">{error}</p>}
       <label>Nom du responsable<input name="name" defaultValue={account.name} /></label>
       <label>Adresse e-mail<input name="email" type="email" defaultValue={account.email} /></label>
       <label>Téléphone<input name="phone" type="tel" defaultValue={account.phone} /></label>
@@ -24,7 +50,7 @@ export function AccountPanel({
     </> },
   ]} onSave={async fields => {
     await update(current => {
-      current.account = { ...account, name: textField(fields, 'name') || 'Responsable sans nom', email: textField(fields, 'email'),
+      current.account = { ...current.account, avatar, name: textField(fields, 'name') || 'Responsable sans nom', email: textField(fields, 'email'),
         phone: String(fields.get('phone') ?? ''), organization: textField(fields, 'organization') || 'Organisation sans nom', city: String(fields.get('city') ?? '') };
     });
     close();

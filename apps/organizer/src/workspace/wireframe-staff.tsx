@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import type { Workspace } from './model';
 import {
-  allWireCourses, staffLink, upsertById, wireframeLink,
+  allWireCourses, scopeMatches, staffLink, upsertById, wireframeLink,
   type ChangeWireEdition, type WireEdition, type WireMember, type WirePost, type WireRequest, type WireScope,
 } from './wireframe-data';
 import { ConfirmRemoval, EditForm, ScopeFields, textField } from './wireframe-forms';
@@ -145,18 +145,22 @@ export function WireStaff({ events, eventId, postId, editions, update }: StaffPr
   </div>;
 }
 
-export function WireTeam({ eventId, postId, edition, update }: {
+export function WireTeam({ eventId, postId, edition, update, scope }: {
+  scope: WireScope;
   eventId: string; postId: string; edition: WireEdition; update: ChangeWireEdition;
 }) {
   const [memberId, select] = useState('');
   const editor = useItemEditor<WireMember>();
   const [assigning, setAssigning] = useState(false);
   const [unassigning, setUnassigning] = useState<WirePost>();
-  const target = edition.posts.find(post => post.id === postId)?.memberId;
+  const posts = edition.posts.filter(post => scopeMatches(scope, post, true));
+  const activePost = posts.find(post => post.id === postId);
+  const target = activePost?.memberId ?? posts.find(post => post.waveId === scope.waveId && post.memberId)?.memberId;
   const selected = edition.members.find(member => member.id === (memberId || target)) ?? edition.members[0];
-  const assignments = edition.posts.filter(post => post.memberId === selected?.id && selected);
+  const assignments = posts.filter(post => post.memberId === selected?.id && selected);
 
   return <div className="wire-layout">
+    <div className="wire-inspector">
     <Section title="Membres et accès" action={<AddAction label="Ajouter un membre" action={editor.add} />}>
       {edition.members.length ? <ul className="wire-selection-list">{edition.members.map(member => <li key={member.id}>
         <button type="button" aria-pressed={selected?.id === member.id} onClick={() => select(member.id)}>
@@ -164,6 +168,16 @@ export function WireTeam({ eventId, postId, edition, update }: {
         </button>
       </li>)}</ul> : <p className="wire-empty-note">Aucun membre dans cet événement.</p>}
     </Section>
+      <Section title="Postes du périmètre" action={<a className="wire-link" href={staffLink(eventId, activePost?.id)}>
+      Voir les postes dans Staff <ArrowUpRight size={16} /></a>}>
+      <ul className="wire-selection-list">{posts.map(post => <li key={post.id}>
+        <a href={staffLink(eventId, post.id)} aria-current={activePost?.id === post.id ? 'true' : undefined}>
+          <span>{post.name}<small>{postScope(edition, post)}</small></span>
+          <PostStatus member={edition.members.find(member => member.id === post.memberId)} />
+        </a>
+      </li>)}</ul>
+    </Section>
+    </div>
     {selected && <div className="wire-inspector wire-context">
       <Section title={selected.name} action={<RowActions name={selected.name} edit={() => editor.edit(selected)} remove={() => editor.remove(selected)} />}>
         <dl className="wire-detail-list">
@@ -171,7 +185,7 @@ export function WireTeam({ eventId, postId, edition, update }: {
           {selected.email && <div><dt>E-mail</dt><dd>{selected.email}</dd></div>}
         </dl>
       </Section>
-      <Section title="Affectations" action={edition.posts.some(post => !post.memberId) &&
+      <Section title="Affectations" action={posts.some(post => !post.memberId) &&
         <AddAction label="Affecter à un poste" action={() => setAssigning(true)} />}>
         {assignments.length ? <ul className="wire-selection-list wire-manage-list">{assignments.map(post => <li key={post.id}>
           <a href={staffLink(eventId, post.id)}>
@@ -181,12 +195,11 @@ export function WireTeam({ eventId, postId, edition, update }: {
           <button type="button" className="wire-unassign" aria-label={'Retirer l’affectation · ' + post.name}
             onClick={() => { select(selected.id); setUnassigning(post); }}>Retirer</button>
         </li>)}</ul> : <p className="wire-empty-note">Aucun poste affecté.</p>}
-        <a className="wire-link" href={staffLink(eventId)}>Voir les postes dans Staff <ArrowUpRight size={16} aria-hidden="true" /></a>
       </Section>
     </div>}
     {assigning && selected && <EditForm title={'Affecter ' + selected.name} close={() => setAssigning(false)} steps={[
       { title: 'Choix du poste', review: [['Membre', selected.name]], fields: <label>Poste<select name="post"><option value="">Choisir un poste</option>
-        {edition.posts.filter(post => !post.memberId).map(post => <option key={post.id} value={post.id}>{post.name}</option>)}
+        {posts.filter(post => !post.memberId).map(post => <option key={post.id} value={post.id}>{post.name}</option>)}
       </select></label> },
     ]} onSave={fields => {
       const id = textField(fields, 'post');

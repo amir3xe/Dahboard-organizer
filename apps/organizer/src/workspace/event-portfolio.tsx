@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { byEventDate, hasEnded, todayInAlgeria } from './event-timing';
 import { editionDate, normalize, type Workspace } from './model';
 import type { Catalog } from './repository';
+import type { WireEdition } from './wireframe-data';
 import { eventLink } from './scope';
 
 const filters = [
@@ -48,8 +49,9 @@ function EventMetadata({ event }: { event: Workspace }) {
   );
 }
 
-export function Portfolio({ catalog, onCreate, state, setState, remember, showFeatured = true }: {
+export function Portfolio({ catalog, editions, onCreate, state, setState, remember, showFeatured = true }: {
   catalog: Catalog;
+  editions?: Record<string, WireEdition>;
   onCreate?: () => void;
   showFeatured?: boolean;
   state: PortfolioState;
@@ -60,7 +62,7 @@ export function Portfolio({ catalog, onCreate, state, setState, remember, showFe
   const all = catalog.events.map(event => ({ event, status: status(event, today) }));
   const search = normalize(state.query);
   const matches = all.filter(({ event }) => normalize([
-    event.edition.name, event.edition.city, event.edition.region, ...event.races.map(race => race.name),
+    event.edition.name, event.edition.city, event.edition.region, ...(editions?.[event.id]?.courses ?? event.races).map(race => race.name),
   ].join(' ')).includes(search));
   const display = matches.filter(entry => state.filter === 'all' || entry.status === state.filter);
   display.sort((a, b) => {
@@ -84,7 +86,8 @@ export function Portfolio({ catalog, onCreate, state, setState, remember, showFe
     <div className="event-portfolio">
       <header className="portfolio-heading">
         <h1>Mes événements</h1>
-        {onCreate && <button className="primary portfolio-create" onClick={onCreate}><Plus size={18} aria-hidden="true" />Créer un événement</button>}
+        {onCreate && <button className="primary portfolio-create" title="Créer un événement" aria-label="Créer un événement" onClick={onCreate}>
+          <Plus size={18} aria-hidden="true" />{editions ? 'Bouton' : 'Créer un événement'}</button>}
       </header>
       <div className="portfolio-toolbar">
         <div className="portfolio-filters" role="group" aria-label="Filtrer les événements">
@@ -146,7 +149,8 @@ export function Portfolio({ catalog, onCreate, state, setState, remember, showFe
                   onClick={click => { if (!click.metaKey && !click.ctrlKey && !click.shiftKey && !click.altKey) remember(id); }}>
                   <EventArtwork edition={event.edition} />
                   <div className="portfolio-row-name"><strong>{event.edition.name}</strong>
-                    {event.races.length > 0 && <small>{event.races.map(race => race.km.toLocaleString('fr-FR') + ' km').join(' · ')}</small>}
+                    {editions ? <small>{editions[event.id].courses.map(course => course.distance ? course.distance + ' km' : course.name).join(' · ')}</small>
+                      : event.races.length > 0 && <small>{event.races.map(race => race.km.toLocaleString('fr-FR') + ' km').join(' · ')}</small>}
                   </div>
                   <div className="portfolio-meta"><EventMetadata event={event} /></div>
                   <span className="portfolio-status" data-status={status}>{labels[status]}</span>

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Panel } from './dialog';
 import { byEventDate, hasEnded } from './event-timing';
 import type { Workspace } from './model';
+import { isEnrolled, matchesQueue, paymentStatus, type WireEdition } from './wireframe-data';
 import { eventLink } from './scope';
 
 export type Notice = {
@@ -15,7 +16,7 @@ export type Notice = {
   priority: number;
 };
 
-export function eventNotices(events: Workspace[], today: string) {
+export function eventNotices(events: Workspace[], today: string, editions?: Record<string, WireEdition>) {
   const notices: Notice[] = [];
   for (const event of [...events].sort(byEventDate)) {
     function add(kind: string, title: string, href: string, Icon: typeof Flag, priority: number, items: string[] = []) {
@@ -26,8 +27,9 @@ export function eventNotices(events: Workspace[], today: string) {
         title, href, Icon, priority,
       });
     }
-    const waiting = event.runners.filter(runner => runner.decision === 'À examiner');
-    const payments = event.runners.filter(runner => runner.paid === 'En attente' && runner.decision !== 'Refusé');
+    const wire = editions?.[event.id];
+    const waiting = wire ? wire.participants.filter(item => isEnrolled(item) && matchesQueue(wire, item, 'dossiers')) : event.runners.filter(runner => runner.decision === 'À examiner');
+    const payments = wire ? wire.participants.filter(item => isEnrolled(item) && paymentStatus(wire, item) === 'En attente') : event.runners.filter(runner => runner.paid === 'En attente' && runner.decision !== 'Refusé');
     if (waiting.length) add(
       'dossiers', waiting.length + (waiting.length === 1 ? ' dossier à examiner' : ' dossiers à examiner'),
       eventLink(event.id, 'inscriptions', '', 'dossiers'), ClipboardList, 0, waiting.map(runner => runner.id)
@@ -37,9 +39,9 @@ export function eventNotices(events: Workspace[], today: string) {
       eventLink(event.id, 'inscriptions', '', 'paiements'), Ticket, 1, payments.map(runner => runner.id)
     );
     if (hasEnded(event, today)) continue;
-    if (!event.races.length) add('course', 'Ajouter la première course', eventLink(event.id, 'courses'), Flag, 2);
-    else if (!event.sessions.length) add('retrait', 'Préparer le retrait des dossards', eventLink(event.id, 'retraits'), CalendarClock, 2);
-    else if (!event.team.some(member => member.role === 'Terrain')) add(
+    if (!(wire?.courses ?? event.races).length) add('course', 'Ajouter la première course', eventLink(event.id, 'courses'), Flag, 2);
+    else if (!(wire?.pickups ?? event.sessions).length) add('retrait', 'Préparer le retrait des dossards', eventLink(event.id, 'retraits'), CalendarClock, 2);
+    else if (!(wire?.members ?? event.team).some(member => member.role === 'Terrain')) add(
       'terrain', 'Affecter l’équipe terrain', eventLink(event.id, 'equipe'), Users, 2
     );
   }

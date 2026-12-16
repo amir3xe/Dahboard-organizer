@@ -1,4 +1,4 @@
-import type { Race } from './model';
+import type { Race, TrackProfile } from './model';
 export async function coverPhoto(file: File) {
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 12_000_000)
     throw Error('Choisissez une photo JPEG, PNG ou WebP de moins de 12 Mo.');
@@ -40,20 +40,24 @@ function readPoint(node: Element): Point {
     Math.abs(Number(lon)) > 180
   )
     throw Error('Coordonnées GPS incorrectes.');
-  const elevation = node.querySelector('ele')?.textContent;
+  const elevation = node.querySelector('ele')?.textContent?.trim();
   return {
     lat: Number(lat),
     lon: Number(lon),
     ele: elevation && Number.isFinite(Number(elevation)) ? Number(elevation) : null,
   };
 }
-export async function readTrack(file: File): Promise<Pick<Race, 'track' | 'km' | 'up' | 'down'> & { hasElevation: boolean }> {
+export async function readTrack(file: File) {
   if (file.size > 8_000_000) throw Error('Le fichier GPX doit peser moins de 8 Mo.');
-  const xml = await file.text();
+  return parseTrack(await file.text(), file.name);
+}
+
+function parseTrack(xml: string, name: string): Pick<Race, 'track' | 'km' | 'up' | 'down'> & { hasElevation: boolean } {
   const doc = new DOMParser().parseFromString(xml, 'application/xml');
   if (doc.documentElement.localName !== 'gpx')
     throw Error('Ce fichier ne contient pas de trace GPX valide.');
   const segments: Point[][] = [];
+  const elevationSegments: TrackProfile['segments'] = [];
   let distance = 0,
     up = 0,
     down = 0;
@@ -64,6 +68,11 @@ export async function readTrack(file: File): Promise<Pick<Race, 'track' | 'km' |
     south = Infinity;
   for (const group of doc.querySelectorAll('trkseg,rte')) {
     const points: Point[] = [];
+    let elevations: TrackProfile['segments'][number] = [];
+    function finishElevationSegment() {
+      if (elevations.length > 1) elevationSegments.push(sampleElevations(elevations));
+      elevations = [];
+    }
     for (const node of group.querySelectorAll('trkpt,rtept')) {
       const p = readPoint(node);
       const prev = points.at(-1);
@@ -76,24 +85,51 @@ export async function readTrack(file: File): Promise<Pick<Race, 'track' | 'km' |
           down += Math.max(0, -d);
         }
       }
+      if (p.ele === null) finishElevationSegment();
+      else elevations.push({ distance, altitude: p.ele });
       west = Math.min(west, p.lon);
       east = Math.max(east, p.lon);
       north = Math.max(north, p.lat);
       south = Math.min(south, p.lat);
       points.push(p);
     }
+    finishElevationSegment();
     if (points.length > 1) segments.push(points);
   }
   if (!segments.length || distance <= 0)
     throw Error('La trace doit contenir au moins deux points GPS distincts.');
   const lines = plotLines(segments, west, east, north, south);
   return {
-    track: { name: file.name, xml, lines },
+    track: { name, xml, lines, profile: { distance, segments: elevationSegments } },
     km: Math.max(0.001, Math.round(distance) / 1000),
     up: Math.round(up),
     down: Math.round(down),
     hasElevation,
   };
+}
+
+function sampleElevations(points: TrackProfile['segments'][number]) {
+  const stride = Math.ceil(points.length / 350);
+  if (stride === 1) return points;
+  const sampled = [points[0]];
+  for (let start = 1; start < points.length - 1; start += stride) {
+    let low = start;
+    let high = start;
+    for (let index = start + 1; index < Math.min(start + stride, points.length - 1); index++) {
+      if (points[index].altitude < points[low].altitude) low = index;
+      if (points[index].altitude > points[high].altitude) high = index;
+    }
+    sampled.push(points[Math.min(low, high)]);
+    if (low !== high) sampled.push(points[Math.max(low, high)]);
+  }
+  sampled.push(points[points.length - 1]);
+  return sampled;
+}
+
+export function readSavedProfile(track: { profile?: TrackProfile; xml?: string; name: string }) {
+  if (track.profile || !track.xml || typeof DOMParser === 'undefined') return track.profile;
+  try { return parseTrack(track.xml, track.name).track?.profile; }
+  catch { return undefined; }
 }
 
 function plotLines(segments: Point[][], west: number, east: number, north: number, south: number) {

@@ -1,6 +1,7 @@
 import { Flag, Mountain, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 
+import { CourseElevation } from './course-elevation';
 import { EditorForm, Panel } from './dialog';
 import { effectiveRules, type Race, type Save, type Workspace } from './model';
 import { applyCourse, type RaceDraft, type WaveDraft } from './race-config';
@@ -173,6 +174,7 @@ export function RaceEditor({
           {race.track && (
             <>
               <Trace race={race} />
+              <CourseElevation track={race.track} />
               <button type="button" onClick={() => field('track', null)}>
                 Retirer le tracé
               </button>

@@ -25,6 +25,11 @@ export const editionDate = (day: string) =>
   }) : 'Date à annoncer';
 export const courses = ['Semi-marathon', '10 km', '5 km'] as const;
 export const waves = ['Performance', 'Découverte'] as const;
+const trackProfileSchema = z.object({
+  distance: z.number().nonnegative(),
+  segments: z.array(z.array(z.object({ distance: z.number().nonnegative(), altitude: z.number() }))),
+});
+export type TrackProfile = z.infer<typeof trackProfileSchema>;
 export const raceSchema = z.object({
   id: z.string(),
   name: z.string().min(1),
@@ -39,7 +44,7 @@ export const raceSchema = z.object({
   km: z.number().nonnegative(),
   up: z.number().nonnegative(),
   down: z.number().nonnegative(),
-  track: z.object({ name: z.string(), xml: z.string(), lines: z.array(z.string()) }).nullable(),
+  track: z.object({ name: z.string(), xml: z.string(), lines: z.array(z.string()), profile: trackProfileSchema.optional() }).nullable(),
   waves: z.array(
     z.object({
       name: z.string().min(1),
@@ -118,6 +123,9 @@ export const workspaceSchema = z.object({
       name: z.string().min(1),
       city: z.string().min(1),
       endDay: z.iso.date().or(z.literal('')).optional(),
+      registrationDay: z.iso.date().or(z.literal('')).optional(),
+      checkInDay: z.iso.date().or(z.literal('')).optional(),
+      eventSize: z.string().optional(),
       address: z.string().default(''),
       region: z.string().default(''),
       contact: z.string().default(''),

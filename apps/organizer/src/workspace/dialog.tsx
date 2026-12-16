@@ -35,7 +35,7 @@ export function Panel({
       }}>
       <header className="panel-head">
         <h2>{title}</h2>
-        <button aria-label="Fermer" className="icon" onClick={close}>
+        <button type="button" aria-label="Fermer" className="icon" onClick={close}>
           <X size={18} />
         </button>
       </header>
